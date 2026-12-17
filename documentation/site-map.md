@@ -172,7 +172,7 @@ Main action: write to me or book a call.
 | # | Block | Source |
 |---|---|---|
 | 1 | Lead service: AI adoption for organisations (AI governance, AI SDLC, setup of an internal AI marketplace, help with GitHub Copilot Enterprise, Claude and Claude Code). Training and workshops are its entry format. Shown only when its switch is on. | `services` |
-| 2 | Proof beside the lead service: my background (architecture, security, finance sector, team lead years), my own AI work and content, the school workshop slides with no school name. Day job shown as role and sector only. | `profile`, `catalog` |
+| 2 | Proof beside the lead service: my background (architecture, security, finance sector, team lead years), my own AI work and content, the school workshop slides with no school name. | `profile`, `catalog` |
 | 3 | PKM coaching. | `services` |
 | 4 | Fractional CTO, as an advisory slot. | `services` |
 | 5 | One line for software architecture and development on request. | `services` |
@@ -275,7 +275,7 @@ Main action: none. Reference page.
 | 2 | Contact: the email address. | `contact` |
 | 3 | Links to the privacy policy, the terms and the accessibility statement. | fixed |
 
-The bank account number stays in the PDF files only, unless the legal check says otherwise. The same data feeds the structured data of the organisation.
+The same data feeds the structured data of the organisation.
 
 ### 3.10 Privacy policy
 
@@ -383,8 +383,8 @@ Plausible, through the first-party proxy, with events for clicks on the email ad
 8. The page "support my open source work" (GitHub Sponsors) is a section of the Open source family, plus a link in the footer (proposal), not a page of its own. Confirm.
 9. Legal pages as four separate pages (proposal), not one page with sections.
 10. Dev Concepts: two volumes sit in the store feed (live) and the series is on hold. Show it once, as an on-hold item under Books, and drop the volumes from Products? Or show both?
-11. Whether Knowii Platform and Knowii AI OS (public repositories, not live products) show in the Community and Open source families.
-12. The theme and mode defaults: follow the system mode, or always light first.
+11. Decided: what is not live yet waits for the "In the works" section. The Knowii Platform is a candidate for it. Knowii AI OS stays out.
+12. Decided: the themes and modes behave as on the notes website. Aurora is the default theme, and the mode follows the system setting.
 13. Whether the terms of 2023 cover the four service formats. Set aside for now.
 14. The hand numbers and their dates, the media kit material, the legal block and the privacy review are inputs that the build waits for.
-15. The affiliate link: the page on dsebastien.net. Confirm it is the one to keep over the older Gumroad affiliates page.
+15. Decided: one affiliate link, to the page on dsebastien.net.
