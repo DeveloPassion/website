@@ -1,0 +1,128 @@
+/*
+ * The theme `aurora`, the default theme: layers of light on a deep indigo
+ * night (dark) or a lilac white (light). Values only: components never read
+ * these variables; the token contract is `../tokens.css`. The values come
+ * from the notes website (see ORIGIN.md) and the approved mockups
+ * (`documentation/design/mockups/site.css`). `src/styles/design.spec.ts`
+ * checks the contrast of the pairs in both modes.
+ */
+
+:root,
+[data-theme='dark'] {
+    color-scheme: dark;
+    --theme-background: #151a2c;
+    --theme-surface: #1d2338;
+    --theme-surface-elevated: #262d46;
+    --theme-well: #10131f;
+    --theme-overlay: rgb(8 10 20 / 0.7);
+    --theme-primary: #f3f4fb;
+    --theme-muted: #aeb3cc;
+    --theme-secondary: #e5007d;
+    --theme-secondary-hover: #c7006c;
+    --theme-secondary-text: #ff4fa8;
+    --theme-on-secondary: #ffffff;
+    --theme-link: #f9a8d4;
+    --theme-link-decoration: #ff4fa8;
+    --theme-link-decoration-end: #a78bfa;
+    --theme-link-hover: #ffffff;
+    --theme-nav-hover: #f9a8d4;
+    --theme-focus: #c4b5fd;
+    --theme-eyebrow: #c4b5fd;
+    --theme-glow: #2a1d40;
+    --theme-brand: #3ecbcc;
+    --theme-slogan: #3ecbcc;
+    --theme-violet: #a78bfa;
+    --theme-card-edge-hover: #a78bfa;
+    --theme-border: rgb(196 181 253 / 0.14);
+    --theme-border-strong: rgb(196 181 253 / 0.3);
+    --theme-shadow-raised: 0 24px 60px -20px rgb(0 0 0 / 0.85);
+    --theme-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 40px -20px rgb(0 0 0 / 0.8);
+    --theme-shadow-card-hover:
+        inset 0 1px 0 rgb(255 255 255 / 0.08), 0 20px 44px -16px rgb(167 139 250 / 0.45),
+        0 0 0 1px rgb(255 79 168 / 0.35);
+    --theme-shadow-header: 0 10px 30px -16px rgb(0 0 0 / 0.8);
+    --theme-hero-glow-a: rgb(124 58 237 / 0.4);
+    --theme-hero-glow-b: rgb(229 0 125 / 0.3);
+}
+
+[data-theme='light'] {
+    color-scheme: light;
+    --theme-background: #f6f5fc;
+    --theme-surface: #ffffff;
+    --theme-surface-elevated: #efedfb;
+    --theme-well: #e9e6f7;
+    --theme-overlay: rgb(23 22 43 / 0.45);
+    --theme-primary: #17162b;
+    --theme-muted: #55567a;
+    --theme-secondary: #d10070;
+    --theme-secondary-hover: #ad005a;
+    --theme-secondary-text: #b0005f;
+    --theme-on-secondary: #ffffff;
+    --theme-link: #b0005f;
+    --theme-link-decoration: #e5007d;
+    --theme-link-decoration-end: #7c3aed;
+    --theme-link-hover: #6d28d9;
+    --theme-nav-hover: #6d28d9;
+    --theme-focus: #7c3aed;
+    --theme-eyebrow: #6d28d9;
+    --theme-glow: #f7e4f3;
+    --theme-brand: #00787d;
+    --theme-slogan: #006b70;
+    --theme-violet: #7c3aed;
+    --theme-card-edge-hover: #c4b5fd;
+    --theme-border: rgb(23 22 43 / 0.08);
+    --theme-border-strong: rgb(23 22 43 / 0.2);
+    --theme-shadow-raised: 0 24px 60px -20px rgb(76 29 149 / 0.35);
+    --theme-shadow-card: 0 1px 2px rgb(23 22 43 / 0.06), 0 12px 32px -16px rgb(76 29 149 / 0.25);
+    --theme-shadow-card-hover:
+        0 1px 2px rgb(23 22 43 / 0.06), 0 20px 40px -16px rgb(124 58 237 / 0.35),
+        0 0 0 1px rgb(229 0 125 / 0.25);
+    --theme-shadow-header: 0 8px 24px -16px rgb(76 29 149 / 0.35);
+    --theme-hero-glow-a: rgb(124 58 237 / 0.16);
+    --theme-hero-glow-b: rgb(229 0 125 / 0.12);
+}
+
+:root {
+    --theme-font-sans:
+        'Noto Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --theme-font-eyebrow: var(--theme-font-sans);
+    --theme-display-weight: 800;
+    --theme-display-tracking: -0.04em;
+    --theme-radius-control: 0.625rem;
+    --theme-radius-card: 1.125rem;
+    --theme-radius-pill: 0.375rem;
+    --theme-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+    --theme-duration-quick: 200ms;
+    --theme-duration-sweep: 320ms;
+    --theme-duration-ambient: 14s;
+    --theme-link-line: none;
+    --theme-link-fill: linear-gradient(
+        90deg,
+        var(--theme-link-decoration),
+        var(--theme-link-decoration-end)
+    );
+    --theme-link-fill-size: 2px;
+    --theme-link-shadow-hover: inset 0 -4px 0 var(--theme-link-decoration-end);
+    --theme-page-fill:
+        radial-gradient(70rem 40rem at 0% -10rem, var(--theme-glow), transparent 70%),
+        radial-gradient(60rem 36rem at 100% -6rem, var(--theme-glow), transparent 70%),
+        var(--theme-background);
+    --theme-band-fill:
+        radial-gradient(60rem 24rem at 0% 0%, var(--theme-glow), transparent 70%),
+        linear-gradient(180deg, var(--theme-surface), var(--theme-background));
+    --theme-card-fill: linear-gradient(
+        160deg,
+        var(--theme-surface-elevated),
+        var(--theme-surface) 55%
+    );
+    --theme-card-pad: 1.5rem;
+    --theme-strip-height: 2px;
+    --theme-strip-fill: linear-gradient(
+        90deg,
+        var(--theme-secondary),
+        var(--theme-violet),
+        var(--theme-link-decoration),
+        var(--theme-secondary)
+    );
+    --theme-eyebrow-marker: 1rem;
+}

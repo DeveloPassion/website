@@ -1,0 +1,27 @@
+---
+// One hand number with its label and its date (or its period).
+import type { HandNumber } from '../data/numbers.ts'
+import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
+import { fill, UI } from '../i18n/ui.ts'
+
+interface Props {
+    number: HandNumber
+    lang: Lang
+}
+
+const { number, lang } = Astro.props
+const period = UI[lang].period
+const when =
+    number.period === undefined
+        ? formatDate(number.checked, lang)
+        : number.period.to === undefined
+          ? fill(period.since, { from: number.period.from })
+          : fill(period.range, { from: number.period.from, to: number.period.to })
+---
+
+<div class="stat" data-number={number.id}>
+    <dt>{formatNumber(number.value, lang, number.plus)}</dt>
+    <dd>
+        {number.label[lang]}<span class="date">{when}</span>
+    </dd>
+</div>

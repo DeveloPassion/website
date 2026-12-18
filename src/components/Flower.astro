@@ -1,0 +1,12 @@
+---
+// The flower of the favicon, drawn in the brand token: the mark beside the
+// site name in the header. Its path comes from `public/favicon.svg`.
+import favicon from '../../public/favicon.svg?raw'
+
+const path = /<path fill="[^"]+" d="([^"]+)"/u.exec(favicon)?.[1]
+if (path === undefined) {
+    throw new Error('public/favicon.svg has no flower path')
+}
+---
+
+<svg viewBox="4 4 56 56" aria-hidden="true" focusable="false"><path d={path}></path></svg>

@@ -1,0 +1,31 @@
+---
+// A page of the route table whose content comes in a later step: its title
+// and its layout, so that every link of the site works.
+import { PAGES_COPY } from '../copy/pages.ts'
+import { CONTACT } from '../data/contact.ts'
+import type { Lang } from '../i18n/lang.ts'
+import type { PageId } from '../i18n/routes.ts'
+import { UI } from '../i18n/ui.ts'
+
+interface Props {
+    lang: Lang
+    page: PageId
+}
+
+const { lang, page } = Astro.props
+const meta = PAGES_COPY[lang][page]
+const ui = UI[lang]
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{meta.title}</span>
+        <h1 class="display">{meta.heading}</h1>
+        <p class="lead">{meta.description}</p>
+        <div class="cta-row placeholder-note">
+            <p>{ui.placeholder}</p>
+            <a class="button mail" href={`mailto:${CONTACT.email}`}>{ui.actions.write}</a>
+            <a class="button-quiet" href={CONTACT.booking.href}>{ui.actions.book}</a>
+        </div>
+    </div>
+</section>

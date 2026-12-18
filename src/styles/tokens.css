@@ -1,0 +1,133 @@
+/*
+ * The token contract. A theme (`themes/*.css`) gives each `--theme-*` value,
+ * in a dark and a light mode. Components read only the names of this file:
+ * the short names below in CSS (`var(--surface)`), or the Tailwind
+ * utilities that `@theme` makes (`bg-surface`, `text-muted`,
+ * `rounded-card`). Never a raw color, never a `--theme-*` variable.
+ */
+
+/* The modes: the attribute `data-theme` of the page. */
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
+/* The default palette, fonts, radii and shadows of Tailwind are switched off. */
+@theme {
+    --color-*: initial;
+    --font-*: initial;
+    --radius-*: initial;
+    --shadow-*: initial;
+}
+
+@theme inline {
+    --color-background: var(--theme-background);
+    --color-surface: var(--theme-surface);
+    --color-surface-elevated: var(--theme-surface-elevated);
+    --color-well: var(--theme-well);
+    --color-overlay: var(--theme-overlay);
+    --color-primary: var(--theme-primary);
+    --color-muted: var(--theme-muted);
+    --color-secondary: var(--theme-secondary);
+    --color-secondary-hover: var(--theme-secondary-hover);
+    /* Large or decorative text only: it fails AA for normal text in the dark mode. */
+    --color-secondary-text: var(--theme-secondary-text);
+    --color-on-secondary: var(--theme-on-secondary);
+    --color-link: var(--theme-link);
+    --color-link-hover: var(--theme-link-hover);
+    --color-nav-hover: var(--theme-nav-hover);
+    --color-focus: var(--theme-focus);
+    --color-eyebrow: var(--theme-eyebrow);
+    --color-brand: var(--theme-brand);
+    --color-border: var(--theme-border);
+    --color-border-strong: var(--theme-border-strong);
+
+    --font-sans: var(--theme-font-sans);
+    --font-eyebrow: var(--theme-font-eyebrow);
+
+    --radius-control: var(--theme-radius-control);
+    --radius-card: var(--theme-radius-card);
+    --radius-pill: var(--theme-radius-pill);
+
+    --shadow-raised: var(--theme-shadow-raised);
+    --shadow-card: var(--theme-shadow-card);
+    --shadow-card-hover: var(--theme-shadow-card-hover);
+    --shadow-header: var(--theme-shadow-header);
+
+    --ease-standard: var(--theme-ease-standard);
+    --default-transition-duration: var(--quick);
+    --default-transition-timing-function: var(--theme-ease-standard);
+}
+
+/*
+ * The names that the components read in CSS. They are set again on any
+ * element with `data-theme`, so that a part of a page can show the other mode.
+ */
+:root,
+[data-theme] {
+    /* Surfaces, from the page to a raised card. */
+    --bg: var(--theme-background);
+    --surface: var(--theme-surface);
+    --surface-up: var(--theme-surface-elevated);
+    --well: var(--theme-well);
+    --overlay: var(--theme-overlay);
+    /* Text. */
+    --text: var(--theme-primary);
+    --muted: var(--theme-muted);
+    /* The accent: fills, borders and decoration. `--accent-text` is for large text only. */
+    --accent: var(--theme-secondary);
+    --accent-hover: var(--theme-secondary-hover);
+    --accent-text: var(--theme-secondary-text);
+    --on-accent: var(--theme-on-secondary);
+    /* Links and focus rings pass contrast on every surface. */
+    --link: var(--theme-link);
+    --link-deco: var(--theme-link-decoration);
+    --link-deco-end: var(--theme-link-decoration-end);
+    --link-hover: var(--theme-link-hover);
+    --nav-hover: var(--theme-nav-hover);
+    --focus: var(--theme-focus);
+    /* The small title over a section, and the glow of a band. */
+    --eyebrow: var(--theme-eyebrow);
+    --glow: var(--theme-glow);
+    /* The turquoise of the flower (a graphic, 3:1), and of the slogan in the band (text, 4.5:1). */
+    --brand: var(--theme-brand);
+    --slogan: var(--theme-slogan);
+    /* The second accent: violet in Aurora, magenta in Signal. */
+    --violet: var(--theme-violet);
+    --card-edge-hover: var(--theme-card-edge-hover);
+    --border: var(--theme-border);
+    --border-strong: var(--theme-border-strong);
+    --shadow-raised: var(--theme-shadow-raised);
+    --shadow-card: var(--theme-shadow-card);
+    --shadow-card-hover: var(--theme-shadow-card-hover);
+    --shadow-header: var(--theme-shadow-header);
+    --hero-glow-a: var(--theme-hero-glow-a);
+    --hero-glow-b: var(--theme-hero-glow-b);
+
+    /* Type. */
+    --font: var(--theme-font-sans);
+    --font-eyebrow: var(--theme-font-eyebrow);
+    --display-weight: var(--theme-display-weight);
+    --display-tracking: var(--theme-display-tracking);
+    /* Shape. */
+    --r-control: var(--theme-radius-control);
+    --r-card: var(--theme-radius-card);
+    --r-pill: var(--theme-radius-pill);
+    /* Motion: a state change, a sweep (the fill of a link), a slow ambient drift. */
+    --ease: var(--theme-ease-standard);
+    --quick: var(--theme-duration-quick);
+    --sweep: var(--theme-duration-sweep);
+    --ambient: var(--theme-duration-ambient);
+    /* The link: its line, a gradient fill under the text, an inner shadow under the pointer. */
+    --link-line: var(--theme-link-line);
+    --link-fill: var(--theme-link-fill);
+    --link-fill-size: var(--theme-link-fill-size);
+    --link-shadow-hover: var(--theme-link-shadow-hover);
+    /* The fills of the page, of a band and of a card. */
+    --page-fill: var(--theme-page-fill);
+    --band-fill: var(--theme-band-fill);
+    --card-fill: var(--theme-card-fill);
+    --card-pad: var(--theme-card-pad);
+    /* The strip at the bottom edge of the header, and the marker before an eyebrow. */
+    --strip-height: var(--theme-strip-height);
+    --strip-fill: var(--theme-strip-fill);
+    --eyebrow-marker: var(--theme-eyebrow-marker);
+}

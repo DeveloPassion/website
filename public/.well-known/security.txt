@@ -1,0 +1,4 @@
+Contact: mailto:security@developassion.be
+Expires: 2027-12-18T00:00:00.000Z
+Preferred-Languages: en, fr
+Canonical: https://www.developassion.be/.well-known/security.txt

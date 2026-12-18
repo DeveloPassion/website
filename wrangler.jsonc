@@ -1,0 +1,15 @@
+// Local run of the built site as a Cloudflare Worker with static assets only
+// (no Worker script). `bun run build`, then `bun run preview`.
+// This file has no account, no route and no deploy settings on purpose.
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "developassion-website",
+    "compatibility_date": "2026-11-26",
+    "assets": {
+        "directory": "./dist",
+        // `/about` answers with a redirect to `/about/`.
+        "html_handling": "auto-trailing-slash",
+        // An unknown path gets the nearest `404.html` (`/fr/404.html` under `/fr/`) with the status 404.
+        "not_found_handling": "404-page"
+    }
+}

@@ -1,62 +1,41 @@
-# DeveloPassion's Website
+# developassion.be
 
-This is the code behind DeveloPassion's official Website: https://www.developassion.be.
+The website of DeveloPassion, the company of Sébastien Dubois: the place to work with him, and the source of truth about the company for people and for AI agents. English at the root, French under `/fr/`.
 
-## Build
+The site is a static Astro site, served as a Cloudflare Worker with static assets. The specification is `documentation/site-map.md`; the approved design is `documentation/design/mockups/`.
 
--   execute `yarn install`
--   execute `npm run build` to run the development version locally
--   execute `npm run build:prod` to build the production version (put under public/)
+## Requirements
 
-GraphiQL: http://localhost:8000/___graphql
+- Bun (version in `package.json`, field `packageManager`)
+- Node.js 24 (`.nvmrc`): the Astro command line runs on it
 
-## Publish
+## Commands
 
--   `git tag <version>`
--   `git push --tags`
--   Netlify: `git push` ;-)
--   Old way: Github pages
-    -   execute `npm run deploy`
+| Command | What it does |
+|---|---|
+| `bun install` | Installs the dependencies. |
+| `bun run dev` | Starts the dev server at http://localhost:4321/. |
+| `bun run build` | Builds the site into `dist/`. |
+| `bun run preview` | Serves `dist/` with the local Worker runtime (`wrangler dev`), with the real 404 handling and trailing slash redirects. |
+| `bun run tsc` | Type check of the TypeScript files. |
+| `bun run check` | Astro check of the `.astro` files. |
+| `bun run test` | The tests (`bun test`). |
 
-## Metadata
+`?mode=light` or `?mode=dark` shows a mode without storing it, and `?design=signal` chooses the Signal theme. Both help for reviews and screenshots.
 
-Adapt metadata.js
+## Structure
 
-## Conditions
+| Path | Holds |
+|---|---|
+| `src/i18n/routes.ts` | The route table: each page with its English and French path. |
+| `src/i18n/ui.ts` | The labels of the header, the footer and the controls, in both languages. |
+| `src/copy/` | The copy of each page, in both languages. |
+| `src/data/` | The data files: profile, contact, legal, profiles, values, services, topics, media kit, catalog, numbers, support. |
+| `src/styles/` | The tokens, the Aurora and Signal themes, the components. |
+| `src/components/`, `src/layouts/`, `src/pages/` | The pages. |
+| `public/` | Files served as they are: the terms PDF files, `.well-known/`, the icons. |
+| `wrangler.jsonc` | The Worker settings for a local run. |
 
--   Add new PDF to `static`
--   Adapt metadata
--   Update `terms.tsx`
+## License
 
-## Images
-
-Loaded through GraphQL with Gatsby Image. Generates various sizes etc automatically.
-
-Plugin used:
-
--   https://www.gatsbyjs.org/packages/gatsby-image/
--   https://codebushi.com/using-gatsby-image/
--   https://using-gatsby-image.gatsbyjs.org/
--   https://www.gatsbyjs.org/packages/gatsby-plugin-sharp/
-
-SVGs:
-
--   Under `src/assets/images/svg`
--   Loaded using a require call and a specific Webpack loader (requires a tslint ignore)
-
-## TODO
-
--   Add GreenKeeper
--   Improve 404, add image
-    -   link \*\*\* import {Link} from 'gatsby';
-    -   <Link to="/" className="logo" aria-label="DeveloPassion company logo"><strong>DeveloPassion</strong></Link>
--   SEO: https://www.gatsbyjs.org/docs/add-seo-component/
--   Add testing: https://www.gatsbyjs.org/docs/testing/
--   Add typechecking for graphql queries: https://www.gatsbyjs.org/docs/static-query/
-    -   do it using io-ts
--   Add "tslint-sonarts", to tslint.json once this is fixed: https://github.com/AdamLeBlanc/gatsby-plugin-ts-loader/issues/2
-    -   and adapt package.json tslint script
-    -   and remove tslint-npm.json
--   add keyboard support on services page (go from one block to the next): https://www.npmjs.com/package/react-hotkeys)
--   Condense a bit (reduce top/bottom margins on desktop)
--   CSP: remove unsafe-inline on styles
+MIT. See `LICENSE` and `ORIGIN.md`.

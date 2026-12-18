@@ -1,0 +1,36 @@
+---
+// Every page of the route table, in both languages (`src/i18n/routes.ts`).
+// The home page has its blocks; the other pages are placeholders until their
+// own step.
+import type { GetStaticPaths } from 'astro'
+import HomePage from '../components/HomePage.astro'
+import Placeholder from '../components/Placeholder.astro'
+import { PAGES_COPY } from '../copy/pages.ts'
+import { LANGS, type Lang } from '../i18n/lang.ts'
+import { ROUTES, type PageId } from '../i18n/routes.ts'
+import Base from '../layouts/Base.astro'
+
+export const getStaticPaths = (() =>
+    ROUTES.flatMap((route) =>
+        LANGS.map((lang) => {
+            const path = route[lang].replace(/^\/|\/$/gu, '')
+            return {
+                params: { path: path === '' ? undefined : path },
+                props: { page: route.id, lang, alternates: { en: route.en, fr: route.fr } }
+            }
+        })
+    )) satisfies GetStaticPaths
+
+interface Props {
+    page: PageId
+    lang: Lang
+    alternates: Readonly<Record<Lang, string>>
+}
+
+const { page, lang, alternates } = Astro.props
+const meta = PAGES_COPY[lang][page]
+---
+
+<Base lang={lang} title={meta.title} description={meta.description} page={page} alternates={alternates}>
+    {page === 'home' ? <HomePage lang={lang} /> : <Placeholder lang={lang} page={page} />}
+</Base>

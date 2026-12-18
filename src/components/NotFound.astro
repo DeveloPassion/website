@@ -1,0 +1,30 @@
+---
+// The not found page of a language: a short message and links to the main
+// pages of that language. The search of the command palette comes later.
+import { NOT_FOUND_COPY } from '../copy/not-found.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import { UI } from '../i18n/ui.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = NOT_FOUND_COPY[lang]
+const ui = UI[lang]
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.eyebrow}</span>
+        <h1 class="display">{copy.heading}</h1>
+        <p class="lead">{copy.lead}</p>
+        <div class="actions">
+            <a class="button" href={pathOf('home', lang)}>{ui.pages.home}</a>
+            <a class="button-quiet" href={pathOf('work-with-me', lang)}>{ui.nav['work-with-me']}</a>
+            <a class="button-quiet" href={pathOf('what-i-make', lang)}>{ui.nav['what-i-make']}</a>
+            <a class="button-quiet" href={pathOf('contact', lang)}>{ui.nav.contact}</a>
+        </div>
+    </div>
+</section>

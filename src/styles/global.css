@@ -1,0 +1,15 @@
+/*
+ * The style sheet of every page. No Tailwind reset: the base rules of
+ * `base.css` are the ones of the approved mockups. Tailwind gives the theme
+ * and the utilities, from the files of `src/` only.
+ */
+@layer theme, base, components, utilities;
+
+@import '@fontsource-variable/noto-sans';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source('../');
+@import './tokens.css';
+@import './themes/aurora.css';
+@import './themes/signal.css';
+@import './base.css';
+@import './components.css';
