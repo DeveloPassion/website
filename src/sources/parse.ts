@@ -45,18 +45,21 @@ function text(value: unknown): value is string {
     return typeof value === 'string' && value.trim() !== ''
 }
 
-/** Control characters (line breaks included), the line and paragraph separators and the bidirectional controls. */
-const UNSAFE_RUN =
-    /\s*[\p{Cc}\p{Zl}\p{Zp}\u200E\u200F\u202A-\u202E\u2066-\u2069][\s\p{Cc}\p{Zl}\p{Zp}\u200E\u200F\u202A-\u202E\u2066-\u2069]*/gu
+/** A run of white space that holds a control character (line breaks included) or a line or paragraph separator. */
+const BREAK_RUN = /\s*[\p{Cc}\p{Zl}\p{Zp}][\s\p{Cc}\p{Zl}\p{Zp}]*/gu
+
+/** Invisible format characters: zero-width spaces and joiners, the bidirectional controls, soft hyphens, tag characters. */
+const FORMAT = /\p{Cf}/gu
 
 /**
- * A name or a label from an outside source, on one line: each run of white
- * space that holds a control character becomes one space, and the ends are
- * trimmed. Such a text cannot add a heading or a list item to the Markdown
- * files for agents. `undefined` for a value that is not a string.
+ * A name or a label from an outside source, on one line: the invisible
+ * format characters are dropped, each run of white space that holds a control
+ * character becomes one space, and the ends are trimmed. Such a text cannot
+ * add a heading or a list item to the Markdown files for agents, nor hide
+ * text from a reader. `undefined` for a value that is not a string.
  */
 export function plainText(value: unknown): string | undefined {
-    return typeof value === 'string' ? value.replace(UNSAFE_RUN, ' ').trim() : undefined
+    return typeof value === 'string' ? value.replace(FORMAT, '').replace(BREAK_RUN, ' ').trim() : undefined
 }
 
 /** A link of the store feed: https, on one of `STORE_LINK_HOSTS`, with no user name or port, and in its plain form. */

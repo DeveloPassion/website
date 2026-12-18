@@ -81,6 +81,23 @@ describe('parsers', () => {
         expect(snapshot.plugins[0]?.name).toBe('X # H')
     })
 
+    test('outside names lose invisible format characters, and keep the spaces of French text', () => {
+        const hidden = String.fromCodePoint(0xe0001, 0xe0049, 0xe0067, 0xe007f)
+        const [product] = parseStoreFeed({
+            products: [
+                {
+                    id: 'a',
+                    name: `Kno\u200Bwii\u200C\u200D Kit\u2060\u061C\u00AD${hidden}\uFEFF`,
+                    href: 'https://store.dsebastien.net/product/a',
+                    mainCategory: 'x'
+                }
+            ]
+        })
+        expect(product?.name).toBe('Knowii Kit')
+        const [plugin] = parsePluginList([{ id: 'x', name: `Mise\u00A0à jour\u202F: l\u2019heure${hidden}`, author: '', repo: 'dsebastien/obsidian-x' }])
+        expect(plugin?.name).toBe('Mise\u00A0à jour\u202F: l\u2019heure')
+    })
+
     test('a store link is a plain https URL on a host of the owner, or the build stops and names the source', () => {
         const feed = (href: string): unknown => ({ products: [{ id: 'a', name: 'A', href, mainCategory: 'x' }] })
         for (const href of [

@@ -6,14 +6,18 @@ import { absolute } from './paths.ts'
 /** A run of white space that holds a line break or another control character. */
 const BREAK = /\s*[\p{Cc}\p{Zl}\p{Zp}][\s\p{Cc}\p{Zl}\p{Zp}]*/gu
 
+/** Invisible format characters: zero-width spaces and joiners, the bidirectional controls, soft hyphens, tag characters. */
+const FORMAT = /\p{Cf}/gu
+
 /**
- * A text as inline Markdown text: on one line (a line break, with the white
- * space around it, becomes one space, or nothing at an end), and the signs
- * that would start markup are escaped.
+ * A text as inline Markdown text: with no invisible format character, on one
+ * line (a line break, with the white space around it, becomes one space, or
+ * nothing at an end), and the signs that would start markup are escaped.
  */
 export function text(value: string): string {
-    return value
-        .replace(BREAK, (run: string, at: number) => (at === 0 || at + run.length === value.length ? '' : ' '))
+    const visible = value.replace(FORMAT, '')
+    return visible
+        .replace(BREAK, (run: string, at: number) => (at === 0 || at + run.length === visible.length ? '' : ' '))
         .replace(/[\\`*_[\]<>]/gu, (sign) => `\\${sign}`)
         .replace(/^([#>+-]|\d+\.)(?=\s)/u, '\\$1')
 }

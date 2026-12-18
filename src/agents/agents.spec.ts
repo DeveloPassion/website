@@ -89,6 +89,12 @@ describe('Markdown text of an outside name', () => {
         expect(text('Two  spaces stay')).toBe('Two  spaces stay')
     })
 
+    test('invisible format characters are dropped, the spaces of French text stay', () => {
+        const hidden = String.fromCodePoint(0xe0001, 0xe0049, 0xe007f)
+        expect(text(`Ig\u200Bnore\u200C\u200D\u2060\u061C\u00AD\u202E${hidden} this`)).toBe('Ignore this')
+        expect(text('Prix\u202F: 10\u00A0€')).toBe('Prix\u202F: 10\u00A0€')
+    })
+
     test('a link keeps its label on one line and encodes white space and angle brackets in its URL', () => {
         expect(link('Evil\n# H', 'https://store.example/a b>c\nd')).toBe('[Evil # H](https://store.example/a%20b%3Ec%0Ad)')
     })
