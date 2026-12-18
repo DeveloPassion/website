@@ -8,7 +8,7 @@
 
 ## Commands
 
-Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run build`. CI runs the same steps on every pushed branch.
+Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run build`, `bun run test:dist`. CI runs the same steps on every pushed branch.
 
 ## Rules
 
@@ -22,3 +22,4 @@ Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run b
 8. **Accessibility is WCAG 2.2 AA.** One h1 per page, landmarks, a visible focus, touch targets of 44 px, no motion when the reader asks for less.
 9. **No secret in the repository.** No account id, no API key, no private host name.
 10. Record the source of copied code in `ORIGIN.md`.
+11. **No inline script, no inline style.** The content security policy (`public/_headers`) allows the files of the site and the hash of the head script only. A new script is a file (a `<script>` that Astro bundles), a new style goes in `src/styles/`, and a new external origin goes in `public/_headers`.

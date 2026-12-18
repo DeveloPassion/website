@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
 import { dataCheck } from './src/integrations/data-check.ts'
 import { notFoundPages } from './src/integrations/not-found-pages.ts'
+import { securityHeaders } from './src/integrations/security-headers.ts'
 import { SITE_ORIGIN } from './src/site.ts'
 
 export default defineConfig({
@@ -10,8 +11,13 @@ export default defineConfig({
     output: 'static',
     // Each page is a folder with an `index.html`, and each link ends with a slash.
     trailingSlash: 'always',
-    build: { format: 'directory' },
+    // No inline style sheet: the content security policy allows the files of the site only.
+    build: { format: 'directory', inlineStylesheets: 'never' },
     // A text of a data file without one of its languages stops the dev server and the build.
     // The French not found page becomes `fr/404.html`, which the host serves under `/fr/`.
-    integrations: [dataCheck(), notFoundPages()]
+    // `dist/_headers` gets the hash of the head script and the analytics origin.
+    integrations: [dataCheck(), notFoundPages(), securityHeaders()],
+    // No inline script and no inline asset: every script is a file of the
+    // site. The one inline script is the head script (`src/lib/theme.ts`).
+    vite: { build: { assetsInlineLimit: 0 } }
 })

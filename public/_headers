@@ -1,0 +1,18 @@
+# The headers of every response of the static assets (Cloudflare Workers
+# static assets: https://developers.cloudflare.com/workers/static-assets/headers/).
+# This file is a template: the build (src/integrations/security-headers.ts)
+# writes dist/_headers with its marks filled:
+#   {head-script}  the hash of the one inline script, the head script that
+#                  shows the mode and the theme before the first paint;
+#   {analytics}    the origin of the analytics proxy, from the environment
+#                  variable ANALYTICS_ORIGIN at build time, or nothing.
+# Every other script and every style sheet is a file of the site ('self').
+# The newsletter form posts to https://www.dsebastien.net.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' {head-script} {analytics}; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' {analytics}; form-action 'self' https://www.dsebastien.net; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=(), browsing-topics=()
+  Strict-Transport-Security: max-age=31536000
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin

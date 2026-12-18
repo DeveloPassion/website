@@ -19,9 +19,17 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 | `bun run preview` | Serves `dist/` with the local Worker runtime (`wrangler dev`), with the real 404 handling and trailing slash redirects. |
 | `bun run tsc` | Type check of the TypeScript files. |
 | `bun run check` | Astro check of the `.astro` files. |
-| `bun run test` | The tests (`bun test`). |
+| `bun run test` | The tests (`bun test`), except the tests of the built site. |
+| `bun run test:dist` | The tests of the built site (`tests/dist.spec.ts`): run it after `bun run build`. |
 
 `?mode=light` or `?mode=dark` shows a mode, and `?design=signal` shows the Signal theme, for that page view only: a query stores nothing. Only the switches of the header store a choice. Both help for reviews and screenshots.
+
+## Security headers
+
+`public/_headers` holds the headers of every response: the content security policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `X-Frame-Options` and `Cross-Origin-Opener-Policy`. The build fills its marks in `dist/_headers` (`src/integrations/security-headers.ts`):
+
+1. The hash of the one inline script, the head script that shows the mode and the theme before the first paint. The build reads it from the built pages, and it stops when a page holds another inline script. Every other script and every style sheet is a file of the site.
+2. The origin of the analytics proxy, from the environment variable `ANALYTICS_ORIGIN` at build time (for example `ANALYTICS_ORIGIN=https://stats.example.com bun run build`). Without it, the policy names no analytics origin.
 
 ## Structure
 

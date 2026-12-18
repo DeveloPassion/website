@@ -13,7 +13,8 @@
         "preview": "wrangler dev",
         "check": "astro check --minimumFailingSeverity warning",
         "tsc": "tsc --noEmit",
-        "test": "bun test",
+        "test": "bun test --path-ignore-patterns=tests/dist.spec.ts",
+        "test:dist": "bun test ./tests/dist.spec.ts",
         "blockers": "bun tools/blockers.ts"
     },
     "dependencies": {
