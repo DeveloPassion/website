@@ -1,5 +1,8 @@
 import { describe, expect, test } from 'bun:test'
+import { readdirSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { FAMILIES, ITEMS, itemCount } from './catalog.ts'
+import { DATA, DATA_FILES } from './check.ts'
 import { HOME_BAND, NUMBERS, numberById } from './numbers.ts'
 import { PROFILES } from './profiles.ts'
 import { enabledServices, FORMATS, SERVICES } from './services.ts'
@@ -56,5 +59,21 @@ describe('data files', () => {
 
     test('the footer shows the eight official profiles', () => {
         expect(PROFILES.filter((profile) => profile.footer)).toHaveLength(8)
+    })
+
+    test('the data check reads every data file and every export of it', async () => {
+        const files = readdirSync(fileURLToPath(new URL('.', import.meta.url)))
+            .filter((file) => file.endsWith('.ts') && !file.endsWith('.spec.ts') && file !== 'check.ts')
+            .map((file) => file.slice(0, -'.ts'.length))
+            .sort()
+        expect(Object.keys(DATA_FILES).sort()).toEqual(files)
+        for (const file of files) {
+            const exports = (await import(`./${file}.ts`)) as Record<string, unknown>
+            for (const [name, value] of Object.entries(exports)) {
+                if (typeof value !== 'function') {
+                    expect(DATA[`${file}.${name}`], `${file}.${name}`).toBe(value)
+                }
+            }
+        }
     })
 })

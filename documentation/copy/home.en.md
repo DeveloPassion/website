@@ -1,6 +1,6 @@
 # Home (English)
 
-Copy for `/`. Source: `documentation/design/mockups/src/home.html`, hero variant A (the portrait, design decision 1 of 2026-12-18; variant B is dropped). The labels are the same in `home.fr.md`.
+Copy for `/`. Source: `documentation/design/mockups/src/home.html`, hero variant A (the portrait). The labels are the same in `home.fr.md`.
 
 Conventions: text between `*` is the `<em>` of the title. A line marked "(data)" comes from a data file at build time; the value here is the one of the mockup. A line marked "(not in the mockup)" is a string that the build needs but the mockup does not show.
 

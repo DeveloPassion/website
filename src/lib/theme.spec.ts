@@ -23,4 +23,25 @@ describe('mode and theme', () => {
     test('the head script is valid JavaScript with no free name of this module', () => {
         expect(() => new Function(headScript)).not.toThrow()
     })
+
+    test.each([
+        ['?mode=light&design=signal', null, 'light', 'signal'],
+        ['?mode=dark', 'signal', 'dark', 'signal'],
+        ['', 'signal', 'dark', 'signal'],
+        ['?design=unknown', null, 'dark', undefined]
+    ] as const)('the query %p shows a mode and a theme and stores nothing', (search, storedDesign, mode, design) => {
+        const writes: string[] = []
+        const storage = {
+            getItem: (key: string) => (key === 'design' ? storedDesign : null),
+            setItem: (key: string) => writes.push(key),
+            removeItem: (key: string) => writes.push(key)
+        }
+        const root = { dataset: {} as Record<string, string> }
+        const page = { documentElement: root, querySelectorAll: () => [] }
+        const run = new Function('localStorage', 'location', 'matchMedia', 'document', headScript)
+        run(storage, { search }, () => ({ matches: false }), page)
+        expect(writes).toEqual([])
+        expect(root.dataset['theme']).toBe(mode)
+        expect(root.dataset['design']).toBe(design)
+    })
 })

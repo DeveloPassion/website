@@ -3,6 +3,7 @@
 // `hreflang` pair, Open Graph, theme-color, icon), the inline script that
 // shows the mode and the theme before the first paint, the skip link, the
 // header, the main landmark and the footer.
+import notoSansLatin from '@fontsource-variable/noto-sans/files/noto-sans-latin-wght-normal.woff2?url'
 import '../styles/global.css'
 import Analytics from '../components/Analytics.astro'
 import Footer from '../components/Footer.astro'
@@ -57,6 +58,7 @@ const canonical = new URL(alternates[lang], SITE_ORIGIN).href
         <meta name="theme-color" content={BAR_COLORS.dark} media={BAR_MEDIA.dark} data-mode="dark" />
         <meta name="theme-color" content={BAR_COLORS.light} media={BAR_MEDIA.light} data-mode="light" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="preload" href={notoSansLatin} as="font" type="font/woff2" crossorigin />
         <script is:inline set:html={headScript} />
         <Analytics />
     </head>

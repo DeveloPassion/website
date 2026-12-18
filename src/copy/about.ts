@@ -5,6 +5,7 @@
 // date, a book title, a link.
 
 import type { Lang } from '../i18n/lang.ts'
+import { fillCopy } from './data-marks.ts'
 
 const en = {
     head: {
@@ -23,7 +24,7 @@ const en = {
         title: 'My story',
         p1: "I've been writing code for more than 30 years. In {years} years in IT, I wore many hats: developer, technical lead, software, solution and infrastructure architect, team leader, IT security expert and DevSecOps architect.",
         p2: "I started DeveloPassion in {month}. The same year, the startup I worked on failed miserably. In 2020, I focused entirely on knowledge management. Since then, I've written hundreds of articles and newsletters, and more than {readers} people get my newsletter by email {readersDate}. In 2022, I released the Obsidian Starter Kit, a 1:1 copy of my own Obsidian system, used by more than {owners} people {ownersDate}. I also coach people one to one. In 2025, I put the Knowii Community at the center of my business, and it has more than {members} members {membersDate}.",
-        p3: "I've published four books: {typescript}, two volumes of {devConcepts}, and {searchHandbook}. I also build tools: the Obsidian community site lists {plugins} of my plugins {pluginsDate}, and I built more, closed source, for myself and my customers.",
+        p3: "I've published {bookCount} books: {typescript}, {devConceptsVolumes} volumes of {devConcepts}, and {searchHandbook}. I also build tools: the Obsidian community site lists {plugins} of my plugins {pluginsDate}, and I built more, closed source, for myself and my customers.",
         p4: 'Today, I work half time on DeveloPassion, my company (a Belgian SRL), and half time as an IT solution architect for a large financial organization in Belgium.'
     },
     strengths: {
@@ -45,7 +46,7 @@ const en = {
     },
     values: {
         eyebrow: 'What I care about',
-        title: 'Nine things I hold to'
+        title: '{valueCount} things I hold to'
     },
     outside: {
         title: 'Outside work',
@@ -80,7 +81,7 @@ const fr: AboutCopy = {
         title: 'Mon parcours',
         p1: "J'écris du code depuis plus de 30 ans. En {years} ans d'informatique, j'ai porté beaucoup de casquettes\u202F: développeur, responsable technique, architecte logiciel, de solutions et d'infrastructure, chef d'équipe, expert en sécurité informatique, architecte DevSecOps.",
         p2: "J'ai fondé DeveloPassion en {month}. La même année, la startup sur laquelle je travaillais a échoué lamentablement. En 2020, je me suis consacré entièrement à la gestion des connaissances. Depuis, j'ai écrit des centaines d'articles et de newsletters, et plus de {readers} personnes reçoivent ma newsletter par e-mail {readersDate}. En 2022, j'ai sorti l'Obsidian Starter Kit, la copie conforme de mon propre système Obsidian\u202F; plus de {owners} personnes l'utilisent {ownersDate}. J'accompagne aussi des personnes en coaching individuel. En 2025, j'ai placé la Knowii Community au centre de mon activité, et elle compte plus de {members} membres {membersDate}.",
-        p3: "J'ai publié quatre livres\u202F: {typescript}, deux volumes de {devConcepts} et {searchHandbook}. Je construis aussi des outils\u202F: le site de la communauté Obsidian liste {plugins} de mes plugins {pluginsDate}, et j'en ai créé d'autres, en code fermé, pour moi et pour mes clients.",
+        p3: "J'ai publié {bookCount} livres\u202F: {typescript}, {devConceptsVolumes} volumes de {devConcepts} et {searchHandbook}. Je construis aussi des outils\u202F: le site de la communauté Obsidian liste {plugins} de mes plugins {pluginsDate}, et j'en ai créé d'autres, en code fermé, pour moi et pour mes clients.",
         p4: "Aujourd'hui, je travaille à mi-temps pour DeveloPassion, mon entreprise (une SRL belge), et à mi-temps comme architecte de solutions informatiques dans une grande organisation financière belge."
     },
     strengths: {
@@ -102,7 +103,7 @@ const fr: AboutCopy = {
     },
     values: {
         eyebrow: 'Ce qui compte pour moi',
-        title: 'Neuf choses auxquelles je tiens'
+        title: '{valueCount} choses auxquelles je tiens'
     },
     outside: {
         title: 'En dehors du travail',
@@ -118,4 +119,4 @@ const fr: AboutCopy = {
     }
 }
 
-export const ABOUT_COPY: Readonly<Record<Lang, AboutCopy>> = { en, fr }
+export const ABOUT_COPY: Readonly<Record<Lang, AboutCopy>> = fillCopy({ en, fr })

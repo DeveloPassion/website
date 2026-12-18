@@ -1,6 +1,6 @@
 // What I speak about, the three doors of "Work with me", my audiences and the
-// kinds of deal I accept. `confirmed: false` marks a line that the owner has
-// not confirmed yet (design decisions of 2026-12-18): the line still shows.
+// kinds of deal I accept. `confirmed: false` marks a line that is not
+// confirmed yet: the line still shows, and `bun run blockers` lists it.
 
 import type { Text } from '../i18n/lang.ts'
 import type { AnchorId } from '../i18n/routes.ts'

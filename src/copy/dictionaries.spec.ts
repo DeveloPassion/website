@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { checkData, keyDifferences, keyPaths, missingLanguages } from '../data/check.ts'
+import { CATALOG_LINE_WARNING, checkData, keyDifferences, keyPaths, missingLanguages } from '../data/check.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { UI } from '../i18n/ui.ts'
 import { COPY } from './index.ts'
@@ -46,7 +46,7 @@ describe('data files', () => {
         const { errors, warnings } = checkData()
         expect(errors).toEqual([])
         for (const warning of warnings) {
-            expect(warning).toMatch(/^catalog\.items\[\d+\]\.line: no fr text$/u)
+            expect(warning).toMatch(CATALOG_LINE_WARNING)
         }
     })
 
@@ -54,5 +54,17 @@ describe('data files', () => {
         expect(missingLanguages({ title: { en: 'Hello' } }, 'sample')).toEqual(['sample.title: no fr text'])
         expect(missingLanguages([{ en: 'Hello', fr: ' ' }], 'list')).toEqual(['list[0]: no fr text'])
         expect(missingLanguages({ title: { en: 'Hello', fr: 'Bonjour' }, href: '/x/' }, 'ok')).toEqual([])
+    })
+
+    test('an object with one language is a text: a missing language or another key is an error', () => {
+        expect(missingLanguages({ title: { fr: 'Bonjour' } }, 'sample')).toEqual(['sample.title: no en text'])
+        expect(missingLanguages({ title: { en: 'Hello', fr: 'Bonjour', de: 'Hallo' } }, 'sample')).toEqual([
+            'sample.title: the key de is not a language'
+        ])
+        expect(missingLanguages({ title: { en: 'Hello', note: 'x' } }, 'sample')).toEqual([
+            'sample.title: no fr text',
+            'sample.title: the key note is not a language'
+        ])
+        expect(missingLanguages({ title: { en: 'Hello', fr: 3 } }, 'sample')).toEqual(['sample.title: no fr text'])
     })
 })

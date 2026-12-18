@@ -17,7 +17,7 @@ import { CONTACT } from '../data/contact.ts'
 import { numberById, type HandNumber } from '../data/numbers.ts'
 import { profileById } from '../data/profiles.ts'
 import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
-import { pathOf } from '../i18n/routes.ts'
+import { pathOf, sectionHash, sectionId } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
 import { pieces } from '../lib/marks.ts'
 
@@ -85,7 +85,7 @@ const openSource = copy.families['open-source']
                 {
                     FAMILIES.map((family) => (
                         <li>
-                            <a href={`#${family.id}`}>
+                            <a href={sectionHash(family.id)}>
                                 {family.name[lang]} <span>{countOf(family).value}</span>
                             </a>
                         </li>
@@ -143,7 +143,7 @@ const openSource = copy.families['open-source']
                         )
                     }
                     return (
-                        <section class="family" id={family.id} aria-labelledby={`${family.id}-title`}>
+                        <section class="family" id={sectionId(family.id)} aria-labelledby={`${family.id}-title`}>
                             <div class="family-head">
                                 <h2 class="display" id={`${family.id}-title`}>
                                     {family.name[lang]}
@@ -164,7 +164,7 @@ const openSource = copy.families['open-source']
                                     'text' in piece ? (
                                         piece.text
                                     ) : (
-                                        <a class="link" href={`#${communityItem.family}`}>
+                                        <a class="link" href={sectionHash(communityItem.family)}>
                                             {communityItem.name}
                                         </a>
                                     )

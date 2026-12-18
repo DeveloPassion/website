@@ -1,7 +1,5 @@
-// My official profiles. `footer: true`: in the footer and in the data for
+// The official profiles. `footer: true`: in the footer and in the data for
 // agents. `footer: false`: in the catalog and the data for agents only.
-// Source of the links: my profile note and my process for social accounts
-// (decision of 2026-12-17). The links of the old site are not a source.
 
 export type ProfileIcon =
     | 'github'

@@ -1,0 +1,227 @@
+// Tests of the built site (`dist/`): run them after `bun run build`, with
+// `bun run test:dist`. `bun run test` leaves them out, as the build comes after it.
+
+import { describe, expect, test } from 'bun:test'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
+import { join, sep } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { ROUTES } from '../src/i18n/routes.ts'
+import { inlineScripts, scriptHash } from '../src/integrations/security-headers.ts'
+import { headScript } from '../src/lib/theme.ts'
+import { SITE_ORIGIN } from '../src/site.ts'
+
+const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
+
+if (!existsSync(join(DIST, 'index.html'))) {
+    throw new Error('No built site in dist/: run `bun run build` first')
+}
+
+/** The built HTML files, as site paths (`/about/index.html`). */
+const HTML_FILES = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
+    .filter((file) => file.endsWith('.html'))
+    .map((file) => `/${file.split(sep).join('/')}`)
+    .sort()
+
+const read = (path: string): string => readFileSync(join(DIST, path), 'utf8')
+
+describe('content security policy', () => {
+    const headers = read('/_headers')
+    const policy = /^\s*Content-Security-Policy:\s*(.+)$/mu.exec(headers)?.[1] ?? ''
+    const directive = (name: string): string[] =>
+        policy
+            .split(';')
+            .map((part) => part.trim().split(/\s+/u))
+            .find(([key]) => key === name)
+            ?.slice(1) ?? []
+
+    // The text of the head script comes from `headScript` (`src/lib/theme.ts`);
+    // the functions in it are written out by the runtime of the build, so the
+    // test reads the built text instead of comparing it with this runtime's.
+    const headScripts = new Set(HTML_FILES.flatMap((file) => inlineScripts(read(file))))
+    const [builtHeadScript = ''] = headScripts
+
+    test('every page holds one inline script: the head script', () => {
+        for (const file of HTML_FILES) {
+            expect(inlineScripts(read(file)), file).toHaveLength(1)
+        }
+        expect(headScripts.size).toBe(1)
+        expect(builtHeadScript).toContain('prefers-color-scheme: light')
+        expect(headScript).toContain('prefers-color-scheme: light')
+    })
+
+    test('the hash of the head script in _headers matches the built script', () => {
+        const hashes = directive('script-src').filter((source) => source.startsWith("'sha256-"))
+        expect(hashes).toEqual([scriptHash(builtHeadScript)])
+    })
+
+    test('_headers has no mark left and sets the security headers', () => {
+        expect(headers.split('\n').filter((line) => !line.trimStart().startsWith('#')).join('\n')).not.toMatch(/\{[\w-]+\}/u)
+        for (const name of [
+            'X-Content-Type-Options: nosniff',
+            'Referrer-Policy:',
+            'Permissions-Policy:',
+            'Strict-Transport-Security:',
+            'X-Frame-Options: DENY'
+        ]) {
+            expect(headers).toContain(name)
+        }
+        expect(directive('frame-ancestors')).toEqual(["'none'"])
+        expect(directive('style-src')).toEqual(["'self'"])
+        expect(directive('form-action')).toContain('https://www.dsebastien.net')
+    })
+
+    test('no inline style, no style attribute and no event handler attribute', () => {
+        for (const file of HTML_FILES) {
+            const html = read(file)
+            expect(html, file).not.toMatch(/<style\b/iu)
+            expect(html, file).not.toMatch(/\sstyle\s*=/iu)
+            expect(html, file).not.toMatch(/<[a-z][^>]*\son[a-z]+\s*=/iu)
+        }
+    })
+})
+
+/** The attributes of the tags of a name: `[{ rel: 'canonical', href: '/' }]`. */
+function tags(html: string, name: string): Record<string, string>[] {
+    return [...html.matchAll(new RegExp(`<${name}\\b([^>]*)>`, 'giu'))].map(([, attributes = '']) =>
+        Object.fromEntries(
+            [...attributes.matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/gu)].map(
+                ([, key = '', double, single, bare]) => [key.toLowerCase(), double ?? single ?? bare ?? '']
+            )
+        )
+    )
+}
+
+/** The built file of a site path: `/about/` is `/about/index.html`. */
+function fileOf(path: string): string {
+    return path.endsWith('/') ? `${path}index.html` : path
+}
+
+/** The ids of a built page. */
+function idsOf(html: string): Set<string> {
+    return new Set([...html.matchAll(/\sid\s*=\s*"([^"]+)"/gu)].map(([, id = '']) => id))
+}
+
+const PAGES = ROUTES.flatMap((route) =>
+    (['en', 'fr'] as const).map((lang) => ({ route, lang, path: route[lang], file: fileOf(route[lang]) }))
+)
+
+describe('pages', () => {
+    test('every page of the route table is built, and both not found pages', () => {
+        for (const page of PAGES) {
+            expect(HTML_FILES, page.path).toContain(page.file)
+        }
+        expect(HTML_FILES).toContain('/404.html')
+        expect(HTML_FILES).toContain('/fr/404.html')
+    })
+
+    test.each(PAGES.map((page) => [page.path, page] as const))('%s: one h1, its language, canonical and hreflang on the apex host', (_path, page) => {
+        const html = read(page.file)
+        expect(html.match(/<h1\b/giu)?.length).toBe(1)
+        expect(tags(html, 'html')[0]?.['lang']).toBe(page.lang)
+        const links = tags(html, 'link')
+        expect(links.filter((link) => link['rel'] === 'canonical').map((link) => link['href'])).toEqual([`${SITE_ORIGIN}${page.path}`])
+        const alternates = Object.fromEntries(
+            links.filter((link) => link['rel'] === 'alternate' && link['hreflang'] !== undefined).map((link) => [link['hreflang'], link['href']])
+        )
+        expect(alternates).toEqual({
+            en: `${SITE_ORIGIN}${page.route.en}`,
+            fr: `${SITE_ORIGIN}${page.route.fr}`,
+            'x-default': `${SITE_ORIGIN}${page.route.en}`
+        })
+    })
+
+    test.each(PAGES.map((page) => [page.path, page] as const))('%s: the language switcher points to the pair of the page', (_path, page) => {
+        const other = page.lang === 'en' ? 'fr' : 'en'
+        const switchers = tags(read(page.file), 'a').filter((a) => a['hreflang'] !== undefined && a['class'] === undefined)
+        expect(switchers.length).toBeGreaterThan(0)
+        for (const link of switchers) {
+            expect(link['hreflang']).toBe(other)
+            expect(link['href']).toBe(page.route[other])
+        }
+    })
+
+    test.each([
+        ['/404.html', 'en'],
+        ['/fr/404.html', 'fr']
+    ] as const)('%s: one h1, its language, no index', (file, lang) => {
+        const html = read(file)
+        expect(html.match(/<h1\b/giu)?.length).toBe(1)
+        expect(tags(html, 'html')[0]?.['lang']).toBe(lang)
+        expect(tags(html, 'meta').some((meta) => meta['name'] === 'robots' && meta['content'] === 'noindex')).toBe(true)
+    })
+})
+
+describe('no other host for fonts, styles and scripts', () => {
+    const external = (url: string | undefined): boolean => url !== undefined && /^(?:[a-z]+:)?\/\//iu.test(url) && !url.startsWith(SITE_ORIGIN)
+
+    test('the pages load their scripts, styles, fonts and icons from the site', () => {
+        for (const file of HTML_FILES) {
+            const html = read(file)
+            for (const script of tags(html, 'script')) {
+                expect(external(script['src']), `${file}: ${String(script['src'])}`).toBe(false)
+            }
+            for (const link of tags(html, 'link').filter((tag) => tag['rel'] !== 'canonical' && tag['rel'] !== 'alternate')) {
+                expect(external(link['href']), `${file}: ${String(link['href'])}`).toBe(false)
+            }
+        }
+    })
+
+    test('the style sheets and scripts of the build import nothing from another host', () => {
+        const assets = readdirSync(join(DIST, '_astro')).filter((file) => /\.(?:css|js)$/u.test(file))
+        expect(assets.length).toBeGreaterThan(0)
+        for (const asset of assets) {
+            const text = readFileSync(join(DIST, '_astro', asset), 'utf8')
+            const urls = [
+                ...[...text.matchAll(/url\(\s*["']?([^"')]+)/gu)].map(([, url = '']) => url),
+                ...[...text.matchAll(/@import\s+(?:url\()?["']([^"']+)/gu)].map(([, url = '']) => url),
+                ...[...text.matchAll(/\bimport\s*\(\s*["']([^"']+)/gu)].map(([, url = '']) => url),
+                ...[...text.matchAll(/\bfrom\s*["']([^"']+)/gu)].map(([, url = '']) => url)
+            ]
+            for (const url of urls) {
+                expect(external(url), `${asset}: ${url}`).toBe(false)
+            }
+        }
+    })
+})
+
+describe('internal links', () => {
+    test('every internal href leads to a built file, and every fragment to an id of its page', () => {
+        const broken: string[] = []
+        for (const file of HTML_FILES) {
+            const html = read(file)
+            const base = new URL(file.replace(/index\.html$/u, ''), SITE_ORIGIN)
+            for (const tag of [...tags(html, 'a'), ...tags(html, 'link'), ...tags(html, 'area')]) {
+                const href = tag['href']
+                if (href === undefined || href === '' || /^(?:mailto|tel|data|javascript):/iu.test(href)) continue
+                const url = new URL(href, base)
+                if (url.origin !== SITE_ORIGIN) continue
+                const target = url.pathname === base.pathname && href.startsWith('#') ? file : fileOf(decodeURIComponent(url.pathname))
+                if (!existsSync(join(DIST, target))) {
+                    broken.push(`${file}: ${href} (no ${target})`)
+                    continue
+                }
+                const fragment = decodeURIComponent(url.hash.slice(1))
+                if (fragment !== '' && target.endsWith('.html') && !idsOf(read(target)).has(fragment)) {
+                    broken.push(`${file}: ${href} (no id "${fragment}" in ${target})`)
+                }
+            }
+        }
+        expect(broken).toEqual([])
+    })
+})
+
+describe('security.txt', () => {
+    // The build date: the time the build wrote the home page.
+    const built = statSync(join(DIST, 'index.html')).mtime
+    const expires = new Date(/^Expires: (.+)$/mu.exec(read('/.well-known/security.txt'))?.[1] ?? '')
+    const DAY = 24 * 60 * 60 * 1000
+
+    test('Expires is later than the build date, and less than a year after it', () => {
+        expect(expires.getTime()).toBeGreaterThan(built.getTime())
+        expect(expires.getTime() - built.getTime()).toBeLessThan(366 * DAY)
+        const left = Math.floor((expires.getTime() - built.getTime()) / DAY)
+        if (left < 60) {
+            console.warn(`security.txt expires in ${String(left)} days (${expires.toISOString()}): set a new Expires date.`)
+        }
+    })
+})

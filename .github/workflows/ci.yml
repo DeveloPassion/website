@@ -1,7 +1,7 @@
 name: CI
 
-# Each push to any branch runs the checks: type check, Astro check, tests and
-# the build. A step that fails fails the run. This workflow does not deploy.
+# Each push to any branch runs the checks: type check, Astro check, tests,
+# the build and the tests of the built site. A step that fails fails the run. This workflow does not deploy.
 on:
     push:
     workflow_dispatch:
@@ -45,3 +45,6 @@ jobs:
 
             - name: Build
               run: bun run build
+
+            - name: Tests of the built site
+              run: bun run test:dist

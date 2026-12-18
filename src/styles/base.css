@@ -1,4 +1,4 @@
-/* Base rules of the approved mockups (documentation/design/mockups/site.css). No Tailwind reset. */
+/* Base rules of the approved mockups (documentation/design/mockups/site.css). */
 @layer base {
 /* ---------- Base ---------- */
 *,
@@ -65,6 +65,9 @@ summary {
     position: absolute;
     width: 1px;
     height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
     overflow: hidden;
     clip-path: inset(50%);
     white-space: nowrap;

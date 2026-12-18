@@ -5,12 +5,13 @@
 // `{name}` marks a value that the page puts in.
 
 import type { Lang } from '../i18n/lang.ts'
+import { fillCopy } from './data-marks.ts'
 
 const en = {
     head: {
         eyebrow: 'Services',
         title: 'How I help organizations and people',
-        lead: 'AI adoption for organizations comes first. I also coach people on knowledge management, advise teams as a fractional CTO, and take software work on request. All in four fixed formats.'
+        lead: 'AI adoption for organizations comes first. I also coach people on knowledge management, advise teams as a fractional CTO, and take software work on request. All in {formatCount} fixed formats.'
     },
     jump: {
         label: 'On this page',
@@ -25,7 +26,7 @@ const en = {
         secondary: 'Book a call',
         formatsTitle: 'How it starts',
         formatsNote: 'A workshop or a training is the first step.',
-        formatsLink: 'See all four formats'
+        formatsLink: 'See all {formatCount} formats'
     },
     proof: {
         eyebrow: 'Why me',
@@ -63,8 +64,8 @@ const en = {
     },
     formats: {
         eyebrow: 'Formats',
-        title: 'Four fixed formats',
-        text: 'Every service fits one of these four.',
+        title: '{formatCount} fixed formats',
+        text: 'Every service fits one of these {formatCount}.',
         items: {
             workshop: {
                 length: 'Half a day',
@@ -97,7 +98,7 @@ const fr: ServicesCopy = {
     head: {
         eyebrow: 'Services',
         title: "J'aide les organisations, et les personnes",
-        lead: "L'adoption de l'IA dans les organisations passe en premier. Je propose aussi du coaching PKM, un rôle de CTO à temps partagé et, sur demande, de l'architecture et du développement logiciel. Le tout en quatre formats fixes."
+        lead: "L'adoption de l'IA dans les organisations passe en premier. Je propose aussi du coaching PKM, un rôle de CTO à temps partagé et, sur demande, de l'architecture et du développement logiciel. Le tout en {formatCount} formats fixes."
     },
     jump: {
         label: 'Sur cette page',
@@ -112,7 +113,7 @@ const fr: ServicesCopy = {
         secondary: 'Réserver un appel',
         formatsTitle: 'Par où commencer',
         formatsNote: "Un atelier ou une formation, c'est la première étape.",
-        formatsLink: 'Voir les quatre formats'
+        formatsLink: 'Voir les {formatCount} formats'
     },
     proof: {
         eyebrow: 'Pourquoi moi',
@@ -150,8 +151,8 @@ const fr: ServicesCopy = {
     },
     formats: {
         eyebrow: 'Formats',
-        title: 'Quatre formats fixes',
-        text: "Chaque service entre dans l'un de ces quatre formats.",
+        title: '{formatCount} formats fixes',
+        text: "Chaque service entre dans l'un de ces {formatCount} formats.",
         items: {
             workshop: {
                 length: 'Une demi-journée',
@@ -178,4 +179,4 @@ const fr: ServicesCopy = {
     }
 }
 
-export const SERVICES_COPY: Readonly<Record<Lang, ServicesCopy>> = { en, fr }
+export const SERVICES_COPY: Readonly<Record<Lang, ServicesCopy>> = fillCopy({ en, fr })
