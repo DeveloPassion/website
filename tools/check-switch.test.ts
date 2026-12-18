@@ -1,9 +1,11 @@
+import { jsonForHtml, structuredData } from '../src/agents/structured-data.ts'
 import { describe, expect, test } from 'bun:test'
 import {
     buildRecords,
     buildReport,
     compareDns,
     compareHashes,
+    DEFAULT_TARGET,
     exitCode,
     fromCloudflareNotNetlify,
     group,
@@ -13,6 +15,7 @@ import {
     hasOrganizationId,
     normalizeMx,
     normalizeTxt,
+    isLocalHost,
     parseArgs,
     pass,
     fail,
@@ -34,6 +37,10 @@ describe('parseArgs', () => {
     test('rejects bad input', () => {
         expect(() => parseArgs(['--phase', 'during'])).toThrow()
         expect(() => parseArgs(['--target', 'http://x.be'])).toThrow()
+        // `bun run preview` serves the built site over http on the local machine.
+        expect(parseArgs(['--target', 'http://localhost:8787/']).target).toBe('http://localhost:8787')
+        expect(parseArgs(['--target', 'http://127.0.0.1:8787']).target).toBe('http://127.0.0.1:8787')
+        expect(isLocalHost('developassion.be')).toBe(false)
         expect(() => parseArgs(['--nope'])).toThrow()
         expect(() => parseArgs(['--target'])).toThrow()
     })
@@ -93,6 +100,9 @@ describe('html checks', () => {
         const page = `<script type="application/ld+json">{"@graph":[{"@type":"Organization","@id":"${id}"}]}</script>`
         expect(hasOrganizationId(page, id)).toBe(true)
         expect(hasOrganizationId('<script type="application/ld+json">{"@id":"x"}</script>', id)).toBe(false)
+        // The block that the pages of the site hold (`src/agents/structured-data.ts`).
+        const built = `<script type="application/ld+json">${jsonForHtml(structuredData('home', 'en'))}</script>`
+        expect(hasOrganizationId(built, `${DEFAULT_TARGET}/#organization`)).toBe(true)
     })
     test('content signal', () => {
         expect(hasContentSignal('User-agent: *\nContent-Signal: search=yes')).toBe(true)

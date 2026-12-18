@@ -25,6 +25,8 @@ These must hold before and after the switch.
 
 Checks 1 and 5 test the `http` and `www` variants only for the production host. With another `--target` they test the target alone.
 
+`--target` takes an https URL, or http on `localhost` or `127.0.0.1` for a local run of the built site (`bun run build`, `bun run preview`, then `--target http://localhost:8787 --phase after`). On a local target, check 11 is SKIP: a local run is not served by Cloudflare.
+
 ### Checks of the `after` phase
 
 In the `before` phase they are SKIP ("expected after the switch").
