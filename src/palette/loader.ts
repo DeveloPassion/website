@@ -20,6 +20,9 @@ import type { PaletteHandle } from './palette.ts'
 /** The attribute of an element that opens the palette. */
 export const PALETTE_OPENER = 'data-palette-open'
 
+/** The DOM event that the document gets at each opening, with `{ via: 'button' | 'key' }`. */
+export const PALETTE_OPENED = 'palette-open'
+
 /** The attribute of a shortcut label, with the label for Apple devices as its value. */
 export const APPLE_SHORTCUT = 'data-shortcut-apple'
 
@@ -155,10 +158,22 @@ export function startPaletteLoader(
         )
     }
 
+    // Each opening tells the page, for the analytics (`src/analytics/track.ts`).
+    // It never stops an opening.
+    const opened = (via: 'button' | 'key'): void => {
+        try {
+            const view = document.defaultView
+            if (view !== null) document.dispatchEvent(new view.CustomEvent(PALETTE_OPENED, { detail: { via } }))
+        } catch {
+            // No count: the palette opens all the same.
+        }
+    }
+
     document.addEventListener('click', (event) => {
         const opener = elementOf(event.target)?.closest<HTMLElement>(`[${PALETTE_OPENER}]`)
         if (opener === null || opener === undefined) return
         event.preventDefault()
+        opened('button')
         open(opener)
     })
     document.addEventListener('keydown', (event) => {
@@ -176,6 +191,7 @@ export function startPaletteLoader(
         }
         if (!opensPalette(facts)) return
         event.preventDefault()
+        opened('key')
         const focused = document.activeElement
         open(focused === null || focused === document.body ? null : (focused as HTMLElement))
     })

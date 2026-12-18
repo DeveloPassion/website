@@ -4,6 +4,7 @@
 // shows the mode and the theme before the first paint, the skip link, the
 // header, the main landmark and the footer.
 import '../styles/global.css'
+import Analytics from '../components/Analytics.astro'
 import Footer from '../components/Footer.astro'
 import Header from '../components/Header.astro'
 import { DEFAULT_LANG, LANGS, OG_LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
@@ -57,8 +58,9 @@ const canonical = new URL(alternates[lang], SITE_ORIGIN).href
         <meta name="theme-color" content={BAR_COLORS.light} media={BAR_MEDIA.light} data-mode="light" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <script is:inline set:html={headScript} />
+        <Analytics />
     </head>
-    <body>
+    <body data-event-page={page ?? 'not-found'}>
         <a class="skip-link" href="#content">{ui.skip}</a>
         <Header lang={lang} current={page} alternates={alternates} />
         <main id="content">
