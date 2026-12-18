@@ -1,0 +1,13 @@
+---
+// A fact that the owner must still give, shown in a visible style. The marker
+// text is in English on both language versions.
+import { needLabel, type Need } from '../lib/need.ts'
+
+interface Props {
+    need: Need
+}
+
+const { need } = Astro.props
+---
+
+<span class="need" lang="en" data-need={need.page}>{needLabel(need)}</span>

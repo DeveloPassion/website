@@ -1,0 +1,8 @@
+- AI on top of your own notes: why context beats prompts
+- AI agents, skills and automations that run parts of your work
+- Owning your data when you use AI: local-first, no lock-in
+- Personal knowledge management: capture, organize and connect what you learn
+- Obsidian, from the basics to advanced workflows
+- Writing as a thinking tool
+- Knowledge sharing, documentation and systems thinking at work
+- Zen productivity: clarity and focus with simple systems, without burnout

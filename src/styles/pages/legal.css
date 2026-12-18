@@ -1,0 +1,43 @@
+/*
+ * Legal and Terms: the company details beside the links, one card for each PDF file.
+ * Ported from the approved mockups (`documentation/design/mockups/pages-a.css`
+ * and `pages-b.css`), with their inline styles turned into classes. Tokens only.
+ */
+@layer components {
+    /* ---------- Legal ---------- */
+    .legal-grid {
+        display: grid;
+        gap: 3rem;
+    }
+    @media (min-width: 60rem) {
+        .legal-grid {
+            grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+            gap: 4rem;
+            align-items: start;
+        }
+        .legal-grid .row-links a {
+            grid-template-columns: 1fr;
+        }
+    }
+    .identity {
+        padding-block: 0.5rem;
+    }
+    .identity .dl-row:first-child {
+        border-top: 0;
+    }
+    /* ---------- Terms: one card for each PDF file ---------- */
+    .doc {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem 1.5rem;
+    }
+    .doc p {
+        margin-top: 0.25rem;
+    }
+    .doc .tag {
+        margin-inline-start: 0.5rem;
+        vertical-align: middle;
+    }
+}

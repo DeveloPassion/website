@@ -1,0 +1,69 @@
+---
+// Terms (section 3.12 of the site map): the binding text is in French, in two
+// PDF files at fixed URLs. Both language versions link to the same files.
+import { TERMS_COPY } from '../copy/terms.ts'
+import { TERMS, TERMS_NAME } from '../data/legal.ts'
+import { LOCALE, type Lang } from '../i18n/lang.ts'
+import { fill } from '../i18n/ui.ts'
+import Fill from './Fill.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = TERMS_COPY[lang]
+/** The day a version took effect, in words: "29 September 2023". */
+const longDate = (date: string): string =>
+    new Intl.DateTimeFormat(LOCALE[lang], { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+        new Date(`${date}T00:00:00Z`)
+    )
+const french = lang === 'fr' ? undefined : 'fr'
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">
+            <Fill text={copy.head.title}>
+                <span slot="name" lang={french}>{TERMS_NAME}</span>
+            </Fill>
+        </h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="grid cols-2">
+            {
+                TERMS.map((terms) => {
+                    const texts = terms.current ? copy.current : copy.previous
+                    return (
+                        <div class="card doc">
+                            <div>
+                                <h2 class="card-title">
+                                    <Fill text={texts.title} values={{ version: terms.version }}>
+                                        <span slot="name" lang={french}>{TERMS_NAME}</span>
+                                    </Fill>
+                                    <span class="tag">{texts.tag}</span>
+                                </h2>
+                                <p>
+                                    {fill(texts.text, { date: terms.since === undefined ? '' : longDate(terms.since) })}
+                                </p>
+                            </div>
+                            <a
+                                class={terms.current ? 'button' : 'button-quiet'}
+                                href={terms.file}
+                                hreflang="fr"
+                                type="application/pdf"
+                            >
+                                {fill(texts.link, { version: terms.version })}
+                            </a>
+                        </div>
+                    )
+                })
+            }
+        </div>
+    </div>
+</div>

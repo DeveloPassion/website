@@ -1,0 +1,56 @@
+---
+// Accessibility statement (section 3.11 of the site map): the target and its
+// scope, the known gaps, and how to report a problem. Each missing fact shows
+// as a marker until the owner gives it.
+import { ACCESSIBILITY_COPY } from '../copy/accessibility.ts'
+import { CONTACT } from '../data/contact.ts'
+import type { Lang } from '../i18n/lang.ts'
+import Fill from './Fill.astro'
+import NeedMark from './NeedMark.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = ACCESSIBILITY_COPY[lang]
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="prose">
+            <h2 class="first">{copy.target.title}</h2>
+            <p>{copy.target.p1}</p>
+            <p>{copy.target.p2}</p>
+            <ul>
+                {copy.target.items.map((item) => <li>{item}</li>)}
+            </ul>
+
+            <h2>{copy.scope.title}</h2>
+            <p>{copy.scope.p1}</p>
+            <p>{copy.scope.p2}</p>
+            <p><NeedMark need={copy.scope.need} /></p>
+
+            <h2>{copy.gaps.title}</h2>
+            <p><NeedMark need={copy.gaps.need} /></p>
+
+            <h2>{copy.report.title}</h2>
+            <p>
+                <Fill text={copy.report.p1}>
+                    <a slot="email" class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+
+            <h2>{copy.statement.title}</h2>
+            <p><NeedMark need={copy.statement.need} /></p>
+        </div>
+    </div>
+</div>

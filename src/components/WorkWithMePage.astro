@@ -11,7 +11,6 @@ import {
     AUDIENCE,
     DEALS,
     FEATURE_FORMATS,
-    PUBLIC_NOTES,
     TOPICS
 } from '../data/topics.ts'
 import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
@@ -38,7 +37,7 @@ const reach = [
     { ...hand(numberById('newsletter-readers')), label: copy.sponsor.stats.newsletter },
     { ...hand(numberById('knowii-members')), label: copy.sponsor.stats.members },
     {
-        value: `${String(Math.round(PUBLIC_NOTES.value / 1000))}K`,
+        value: `${String(Math.round(numberById('public-notes').value / 1000))}K`,
         date: copy.sponsor.stats.notesDate,
         label: copy.sponsor.stats.notes
     }

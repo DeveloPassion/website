@@ -130,14 +130,3 @@ export const AFFILIATE_PROGRAM = {
     name: 'Knowii Affiliate Program',
     href: 'https://www.dsebastien.net/knowii-affiliate-program/'
 } as const
-
-/**
- * The public notes of notes.dsebastien.net, for "Who you reach" on the Work
- * with me page. The copy says that the number is computed at each build: a
- * later step reads it from the notes website. Until then, this is the value
- * of the copy (20K).
- */
-export const PUBLIC_NOTES = {
-    value: 20_000,
-    href: 'https://notes.dsebastien.net'
-} as const

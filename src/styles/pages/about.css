@@ -1,0 +1,65 @@
+/*
+ * About: the portrait and the facts beside the story, the nine values.
+ * Ported from the approved mockups (`documentation/design/mockups/pages-a.css`
+ * and `pages-b.css`), with their inline styles turned into classes. Tokens only.
+ */
+@layer components {
+    /* ---------- About ---------- */
+    .about-layout {
+        display: grid;
+        gap: 2rem;
+    }
+    .about-aside .portrait {
+        aspect-ratio: 4 / 5;
+        max-width: 18rem;
+    }
+    .facts {
+        margin-top: 1.5rem;
+        max-width: 24rem;
+    }
+    .facts .dl-row {
+        grid-template-columns: 1fr;
+        padding-block: 0.75rem;
+    }
+    .facts .dl-row:first-child {
+        border-top: 0;
+    }
+    @media (min-width: 60rem) {
+        .about-layout {
+            grid-template-columns: 18rem minmax(0, 1fr);
+            gap: 4rem;
+        }
+        .about-aside {
+            position: sticky;
+            top: 6rem;
+            align-self: start;
+        }
+    }
+    @media (max-width: 59.99rem) {
+        .about-aside .portrait {
+            aspect-ratio: 1;
+            max-width: 14rem;
+        }
+    }
+    .values.nine {
+        gap: 1.5rem;
+    }
+    .values.nine li {
+        font-size: 1rem;
+    }
+    /* The inline styles of the mockup, as classes. */
+    .prose > h2.first {
+        margin-top: 0;
+    }
+    .lead.wide {
+        max-width: 46rem;
+    }
+    .cta-row.spaced {
+        margin-top: 3rem;
+    }
+
+    /* Full-page screenshots (?shot=1): nothing sticks. */
+    [data-shot] .about-aside {
+        position: static;
+    }
+}

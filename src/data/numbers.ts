@@ -16,6 +16,7 @@ export type NumberId =
     | 'books'
     | 'github-repositories'
     | 'concepts'
+    | 'public-notes'
 
 export interface HandNumber {
     readonly id: NumberId
@@ -30,6 +31,8 @@ export interface HandNumber {
      */
     readonly period?: { readonly from: number; readonly to?: number }
     readonly confirmed: boolean
+    /** A short form of the number in each language, where the copy rounds it: "20K". */
+    readonly short?: Text
 }
 
 export const NUMBERS: readonly HandNumber[] = [
@@ -58,8 +61,8 @@ export const NUMBERS: readonly HandNumber[] = [
         value: 1000,
         plus: true,
         label: {
-            en: 'people have the Obsidian Starter Kit',
-            fr: "personnes ont l'Obsidian Starter Kit"
+            en: 'people use the Obsidian Starter Kit',
+            fr: "personnes utilisent l'Obsidian Starter Kit"
         },
         checked: '2026-12-18',
         confirmed: false
@@ -70,7 +73,7 @@ export const NUMBERS: readonly HandNumber[] = [
         plus: true,
         label: {
             en: 'members in the Knowii Community',
-            fr: 'membres dans la Knowii Community'
+            fr: 'membres de la Knowii Community'
         },
         checked: '2026-12-18',
         confirmed: false
@@ -116,6 +119,19 @@ export const NUMBERS: readonly HandNumber[] = [
         },
         checked: '2026-12-17',
         confirmed: true
+    },
+    {
+        // The public notes of notes.dsebastien.net: a later step computes it at each build.
+        id: 'public-notes',
+        value: 20000,
+        plus: false,
+        label: {
+            en: 'public notes on notes.dsebastien.net',
+            fr: 'notes publiques sur notes.dsebastien.net'
+        },
+        checked: '2026-12-18',
+        confirmed: true,
+        short: { en: '20K', fr: '20\u202F000' }
     }
 ]
 

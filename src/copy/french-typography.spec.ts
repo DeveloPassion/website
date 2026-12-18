@@ -12,19 +12,10 @@ const NARROW = '\u202F'
 const NO_BREAK = '\u00A0'
 
 /**
- * French texts that the other builder of the first release still has to fix
- * on its branch (profile, values, and the page descriptions of its pages).
- * Empty this list when the branches merge: the last test fails on a path
- * that passes, so that the list cannot grow old.
+ * French texts that may break the rules for now. Keep it empty: the last test
+ * fails on a path that passes, so that the list cannot grow old.
  */
-const PENDING: readonly string[] = [
-    'data.profile.bio.short.fr',
-    'data.profile.bio.long[2].fr',
-    'data.values[0].line.fr',
-    'data.values[0].home.fr',
-    'copy.pages.fr.what-i-make.description',
-    'copy.pages.fr.legal.description'
-]
+const PENDING: readonly string[] = []
 
 /** The problems of the typography of one French text. */
 export function frenchTypography(text: string): string[] {

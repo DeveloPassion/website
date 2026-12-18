@@ -3,11 +3,18 @@
 // The home page has its blocks; the other pages are placeholders until their
 // own step.
 import type { GetStaticPaths } from 'astro'
+import AboutPage from '../components/AboutPage.astro'
+import AccessibilityPage from '../components/AccessibilityPage.astro'
 import ContactPage from '../components/ContactPage.astro'
 import HomePage from '../components/HomePage.astro'
+import LegalPage from '../components/LegalPage.astro'
+import MediaKitPage from '../components/MediaKitPage.astro'
 import Placeholder from '../components/Placeholder.astro'
+import PrivacyPage from '../components/PrivacyPage.astro'
 import ServicesPage from '../components/ServicesPage.astro'
 import SupportPage from '../components/SupportPage.astro'
+import TermsPage from '../components/TermsPage.astro'
+import WhatIMakePage from '../components/WhatIMakePage.astro'
 import WorkWithMePage from '../components/WorkWithMePage.astro'
 import { PAGES_COPY } from '../copy/pages.ts'
 import { LANGS, type Lang } from '../i18n/lang.ts'
@@ -39,7 +46,14 @@ const PAGE_COMPONENTS: Partial<Record<PageId, typeof HomePage>> = {
     'work-with-me': WorkWithMePage,
     services: ServicesPage,
     contact: ContactPage,
-    support: SupportPage
+    support: SupportPage,
+    'what-i-make': WhatIMakePage,
+    about: AboutPage,
+    'media-kit': MediaKitPage,
+    legal: LegalPage,
+    privacy: PrivacyPage,
+    accessibility: AccessibilityPage,
+    terms: TermsPage
 }
 const Page = PAGE_COMPONENTS[page]
 ---

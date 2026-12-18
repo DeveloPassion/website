@@ -1,0 +1,216 @@
+---
+// Media kit (section 3.3 of the site map): the bios with copy buttons, the
+// portrait, the logos on the surface they are made for, the topics and the
+// contact. The bios and the topics are the text files of the kit, as they
+// are. Each download link carries `data-event="media_kit_download"` and the
+// file name in `data-event-file`, for the analytics.
+import { Image } from 'astro:assets'
+import portrait from '../assets/sebastien-dubois-portrait.jpg'
+import { MEDIA_KIT_COPY } from '../copy/media-kit.ts'
+import { CONTACT } from '../data/contact.ts'
+import { fileName, filesInOrder, LOGOS, mediaKitHref, PHOTO, TEXT_FILES } from '../data/media-kit.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { anchorHref } from '../i18n/routes.ts'
+import { fill } from '../i18n/ui.ts'
+import { listItems, paragraphs } from '../lib/media-kit-files.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = MEDIA_KIT_COPY[lang]
+const EVENT = 'media_kit_download'
+const fileLabel = (code: Lang): string => (code === 'en' ? copy.bios.fileEn : copy.bios.fileFr)
+const bios = [
+    { id: 'bio-short', title: copy.bios.short, files: TEXT_FILES.bioShort },
+    { id: 'bio-long', title: copy.bios.long, files: TEXT_FILES.bioLong }
+]
+const brands = [
+    { id: 'developassion', title: copy.logos.developassion },
+    { id: 'knowii', title: copy.logos.knowii }
+] as const
+const sections = ['bios', 'portrait', 'logos', 'topics', 'contact'] as const
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+        <nav class="jump" aria-label={copy.jump.label}>
+            {sections.map((id) => <a class="button-quiet" href={`#${id}`}>{copy.jump[id]}</a>)}
+        </nav>
+    </div>
+</section>
+
+<div class="section">
+    <div class="wrap">
+        <section class="split" id="bios" aria-labelledby="bios-title">
+            <header>
+                <span class="eyebrow">{copy.bios.number}</span>
+                <h2 class="display" id="bios-title">{copy.bios.title}</h2>
+                <p>{copy.bios.text}</p>
+            </header>
+            <div class="stack">
+                {
+                    bios.map((bio) => (
+                        <div class="card bio-card">
+                            <div class="bio-head">
+                                <h3 id={`${bio.id}-title`}>{bio.title}</h3>
+                                <button
+                                    class="button-quiet copy-button"
+                                    type="button"
+                                    data-copy={`${bio.id}-text`}
+                                    data-status={`${bio.id}-status`}
+                                    aria-describedby={`${bio.id}-title`}
+                                >
+                                    <span data-label="copy">{copy.bios.copy}</span>
+                                    <span data-label="copied" aria-hidden="true">
+                                        {copy.bios.copied}
+                                    </span>
+                                </button>
+                                <span class="sr-only" id={`${bio.id}-status`} role="status" />
+                            </div>
+                            <div class="bio-text" id={`${bio.id}-text`}>
+                                {paragraphs(bio.files[lang], lang).map((paragraph) => (
+                                    <p>{paragraph}</p>
+                                ))}
+                            </div>
+                            <div class="link-row">
+                                {filesInOrder(bio.files, lang).map((file) => (
+                                    <a
+                                        class="link"
+                                        href={mediaKitHref(file.file)}
+                                        download
+                                        hreflang={file.lang}
+                                        data-event={EVENT}
+                                        data-event-file={fileName(file.file)}
+                                    >
+                                        {fileLabel(file.lang)}
+                                    </a>
+                                ))}
+                            </div>
+                        </div>
+                    ))
+                }
+            </div>
+        </section>
+
+        <section class="split" id="portrait" aria-labelledby="portrait-title">
+            <header>
+                <span class="eyebrow">{copy.portrait.number}</span>
+                <h2 class="display" id="portrait-title">{copy.portrait.title}</h2>
+                <p>{copy.portrait.text}</p>
+            </header>
+            <div class="portrait-row">
+                <div class="portrait">
+                    <Image src={portrait} alt={PHOTO.alt[lang]} widths={[480, 720, 960]} sizes="(min-width: 48rem) 22rem, 100vw" />
+                </div>
+                <div>
+                    <h3 class="sub">{fileName(PHOTO.file)}</h3>
+                    <p class="muted">{fill(copy.portrait.meta, { width: PHOTO.width, height: PHOTO.height })}</p>
+                    <div class="actions">
+                        <a
+                            class="button"
+                            href={mediaKitHref(PHOTO.file)}
+                            download
+                            data-event={EVENT}
+                            data-event-file={fileName(PHOTO.file)}
+                        >
+                            {copy.portrait.download}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="split" id="logos" aria-labelledby="logos-title">
+            <header>
+                <span class="eyebrow">{copy.logos.number}</span>
+                <h2 class="display" id="logos-title">{copy.logos.title}</h2>
+                <p>{copy.logos.text}</p>
+            </header>
+            <div class="stack">
+                {
+                    brands.map((brand) => (
+                        <div>
+                            <h3 class="sub">{brand.title}</h3>
+                            <ul class="logo-grid">
+                                {LOGOS.filter((logo) => logo.brand === brand.id).map((logo) => (
+                                    <li class="logo-tile">
+                                        <div class="logo-preview" data-theme={logo.surface}>
+                                            <img src={mediaKitHref(`${logo.file}.svg`)} alt={logo.alt[lang]} loading="lazy" />
+                                        </div>
+                                        <div class="logo-meta">
+                                            <strong>{logo.name[lang]}</strong>
+                                            <span>{logo.use[lang]}</span>
+                                            <div class="files">
+                                                {(['svg', 'png'] as const).map((format) => (
+                                                    <a
+                                                        class="link"
+                                                        href={mediaKitHref(`${logo.file}.${format}`)}
+                                                        download
+                                                        data-event={EVENT}
+                                                        data-event-file={fileName(`${logo.file}.${format}`)}
+                                                        aria-label={`${logo.name[lang]}, ${copy.logos[format]}`}
+                                                    >
+                                                        {copy.logos[format]}
+                                                    </a>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+                <p class="note">{copy.logos.note}</p>
+            </div>
+        </section>
+
+        <section class="split" id="topics" aria-labelledby="topics-title">
+            <header>
+                <span class="eyebrow">{copy.topics.number}</span>
+                <h2 class="display" id="topics-title">{copy.topics.title}</h2>
+                <p>{copy.topics.text}</p>
+            </header>
+            <ul class="topic-list">
+                {listItems(TEXT_FILES.topics[lang], lang).map((topic) => <li>{topic}</li>)}
+            </ul>
+        </section>
+
+        <section class="split" id="contact" aria-labelledby="contact-title">
+            <header>
+                <span class="eyebrow">{copy.contact.number}</span>
+                <h2 class="display" id="contact-title">{copy.contact.title}</h2>
+                <p>{copy.contact.text}</p>
+            </header>
+            <div class="stack">
+                <dl class="contact-list">
+                    <div class="dl-row">
+                        <dt>{copy.contact.email}</dt>
+                        <dd><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+                    </div>
+                    <div class="dl-row">
+                        <dt>{copy.contact.call}</dt>
+                        <dd>
+                            <a class="link" href={CONTACT.booking.href}>
+                                {fill(copy.contact.callValue, { minutes: CONTACT.booking.minutes })}
+                            </a>
+                        </dd>
+                    </div>
+                    <div class="dl-row">
+                        <dt>{copy.contact.more}</dt>
+                        <dd><a class="link" href={anchorHref('feature-me', lang)}>{copy.contact.moreValue}</a></dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+    import '../scripts/copy-text.ts'
+</script>
