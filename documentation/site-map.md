@@ -157,7 +157,7 @@ Main action: download a file or write to me.
 | 2 | Headshots, with download links. | `media-kit` |
 | 3 | Logos, with download links. | `media-kit` |
 | 4 | Topics I speak about. | `topics` |
-| 6 | Contact. | `contact` |
+| 5 | Contact. | `contact` |
 
 Downloads are tracked as events in Plausible.
 
