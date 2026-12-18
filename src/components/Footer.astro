@@ -10,15 +10,18 @@ import { PROFILE } from '../data/profile.ts'
 import { PROFILES, profileById } from '../data/profiles.ts'
 import { LEARNING_PATHS } from '../data/support.ts'
 import { formatNumber, type Lang } from '../i18n/lang.ts'
+import { trackEvent, type EventPage } from '../lib/events.ts'
 import { pathOf, type PageId } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
 import Icon from './Icon.astro'
 
 interface Props {
     lang: Lang
+    /** The page of the footer, for the analytics event of the address. */
+    page: EventPage
 }
 
-const { lang } = Astro.props
+const { lang, page: pageId } = Astro.props
 const ui = UI[lang]
 const page = (id: PageId, label: string): { label: string; href: string } => ({ label, href: pathOf(id, lang) })
 const groups = [
@@ -122,7 +125,7 @@ const year = new Date().getUTCFullYear()
         </div>
         <div class="footer-bottom">
             <p>© {year} {LEGAL.name} {LEGAL.form} · {LEGAL.vatNumber} · {LEGAL.office.city}, {LEGAL.office.country[lang]}</p>
-            <p><a class="footer-link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+            <p><a class="footer-link" href={`mailto:${CONTACT.email}`} {...trackEvent('contact_email', pageId)}>{CONTACT.email}</a></p>
         </div>
     </div>
 </footer>

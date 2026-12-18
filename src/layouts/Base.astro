@@ -64,7 +64,7 @@ const canonical = new URL(alternates[lang], SITE_ORIGIN).href
         <main id="content">
             <slot />
         </main>
-        <Footer lang={lang} />
+        <Footer lang={lang} page={page ?? 'not-found'} />
         <script>
             import '../scripts/controls.ts'
         </script>
