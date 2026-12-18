@@ -92,8 +92,3 @@ if (menuButton !== null && panel !== null) {
         if (event.matches) setMenu(false)
     })
 }
-
-// Newsletter form: markup only for now, its behaviour comes in a later step.
-document.querySelector('[data-newsletter]')?.addEventListener('submit', (event) => {
-    event.preventDefault()
-})
