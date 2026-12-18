@@ -426,6 +426,16 @@ describe('/mcp, transport rules', () => {
         expect((await ping('198.51.100.1')).status).toBe(200)
     })
 
+    test('the fallback limit drops its oldest clients when it is full, and keeps the count of the recent ones', async () => {
+        const limiter = memoryLimiter({ limit: 2, period: 60 }, () => 0)
+        for (let index = 0; index < 10_000; index += 1) await limiter.limit({ key: `old:${String(index)}` })
+        expect((await limiter.limit({ key: 'recent' })).success).toBe(true)
+        expect((await limiter.limit({ key: 'recent' })).success).toBe(true)
+        // New clients past the size limit push the oldest ones out, not every count.
+        for (let index = 0; index < 100; index += 1) await limiter.limit({ key: `new:${String(index)}` })
+        expect((await limiter.limit({ key: 'recent' })).success).toBe(false)
+    })
+
     test('the binding of the host is used when it is there', async () => {
         const keys: string[] = []
         const binding: RateLimiter = {

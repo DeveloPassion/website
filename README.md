@@ -106,6 +106,8 @@ curl -s http://localhost:8787/mcp -H 'content-type: application/json' \
 curl -s -H 'Accept: text/markdown' http://localhost:8787/fr/a-propos/
 ```
 
+The rate limit of `/mcp` counts the requests of each client address, as Cloudflare gives it (`cf-connecting-ip`): an IPv4 address on its own, an IPv6 address by its /64 prefix. Agents that share one address share one count of 60 requests a minute: agents behind one company proxy, or agents that run on Cloudflare Workers and reach the site from a shared Cloudflare address, can get `429` with `Retry-After: 60` before each one has made 60 requests. The binding counts in each Cloudflare location, so the limit is approximate. With no binding (a local run), a limit kept in the memory of each instance applies.
+
 The dev server (`bun run dev`) does not have these files: they are written after the build.
 
 ## Sources
