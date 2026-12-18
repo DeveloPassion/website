@@ -21,7 +21,7 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 | `bun run check` | Astro check of the `.astro` files. |
 | `bun run test` | The tests (`bun test`). |
 
-`?mode=light` or `?mode=dark` shows a mode without storing it, and `?design=signal` chooses the Signal theme. Both help for reviews and screenshots.
+`?mode=light` or `?mode=dark` shows a mode, and `?design=signal` shows the Signal theme, for that page view only: a query stores nothing. Only the switches of the header store a choice. Both help for reviews and screenshots.
 
 ## Structure
 

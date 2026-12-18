@@ -2,7 +2,7 @@
 // phone menu. Labels come from data attributes that the layout fills from the
 // dictionary (`data-to-light`, `data-to-dark`), so this script holds no text.
 
-import { DEFAULT_DESIGN, DESIGN_KEY, MODE_KEY, showDesign, showMode } from '../lib/theme.ts'
+import { DEFAULT_DESIGN, DESIGN_KEY, MODE_KEY, MODE_PARAMETER, showDesign, showMode } from '../lib/theme.ts'
 
 const root = document.documentElement
 
@@ -45,9 +45,10 @@ for (const button of modeButtons) {
         chooseMode(currentMode() === 'dark' ? 'light' : 'dark')
     })
 }
-// Without a stored choice, the page follows a change of the mode of the system.
+// Without a stored choice and without `?mode=`, the page follows a change of the mode of the system.
+const askedMode = new URLSearchParams(location.search).get(MODE_PARAMETER)
 matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
-    if (stored(MODE_KEY) === null) {
+    if (stored(MODE_KEY) === null && askedMode !== 'dark' && askedMode !== 'light') {
         showMode(event.matches ? 'light' : 'dark', document)
         markMode()
     }

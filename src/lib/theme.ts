@@ -3,10 +3,12 @@
 // see ORIGIN.md), without its notes features. The labels of the controls come
 // from the dictionary through data attributes, so the scripts hold no text.
 //
-// Mode: `?mode=` wins (not stored), then a stored choice, then the mode of
-// the system, and dark when the system states none. Theme: `?design=` wins (and is stored), then the stored
-// choice, then Aurora. The head script runs before any style, so a page
-// never shows the wrong mode first.
+// Mode: `?mode=` wins, then a stored choice, then the mode of the system,
+// and dark when the system states none. Theme: `?design=` wins, then the
+// stored choice, then Aurora. A query shows a mode or a theme for that page
+// view only and stores nothing: only the switches of the header store a
+// choice (`src/scripts/controls.ts`). The head script runs before any style,
+// so a page never shows the wrong mode first.
 
 /** The key of the stored mode. */
 export const MODE_KEY = 'mode'
@@ -17,7 +19,7 @@ export const DESIGN_KEY = 'design'
 /** The query parameter that shows a mode without storing it: `?mode=light`. */
 export const MODE_PARAMETER = 'mode'
 
-/** The query parameter that chooses a theme: `?design=signal`. */
+/** The query parameter that shows a theme without storing it: `?design=signal`. */
 export const DESIGN_PARAMETER = 'design'
 
 export type Mode = 'dark' | 'light'
@@ -79,25 +81,27 @@ export function showDesign(design: string, page: Document): void {
     else page.documentElement.dataset['design'] = design
 }
 
-/** The inline script of the head: it shows the mode and the theme before the first paint. */
+/**
+ * The inline script of the head: it shows the mode and the theme before the
+ * first paint. It reads the stored choices and the query, and writes nothing.
+ */
 export const headScript = `{
-    let stored = null
+    const query = new URLSearchParams(location.search)
+    let mode = null
+    let design = null
     try {
-        stored = localStorage.getItem(${JSON.stringify(MODE_KEY)})
+        mode = localStorage.getItem(${JSON.stringify(MODE_KEY)})
+        design = localStorage.getItem(${JSON.stringify(DESIGN_KEY)})
     } catch {}
-    // \`?mode=dark\` or \`?mode=light\` shows a mode without storing it (reviews, screenshots).
-    const askedMode = new URLSearchParams(location.search).get(${JSON.stringify(MODE_PARAMETER)})
-    if (askedMode === 'dark' || askedMode === 'light') stored = askedMode
+    // \`?mode=dark\` or \`?mode=light\` shows a mode for this page view only (reviews, screenshots).
+    const askedMode = query.get(${JSON.stringify(MODE_PARAMETER)})
+    if (askedMode === 'dark' || askedMode === 'light') mode = askedMode
     ;(${showMode.toString()})(
-        (${modeOf.toString()})(stored, matchMedia('(prefers-color-scheme: light)').matches),
+        (${modeOf.toString()})(mode, matchMedia('(prefers-color-scheme: light)').matches),
         document
     )
-    try {
-        const names = ${JSON.stringify(NAMES)}
-        const asked = new URLSearchParams(location.search).get(${JSON.stringify(DESIGN_PARAMETER)})
-        const kept = localStorage.getItem(${JSON.stringify(DESIGN_KEY)})
-        if (asked !== null && names.includes(asked)) localStorage.setItem(${JSON.stringify(DESIGN_KEY)}, asked)
-        const design = [asked, kept].find((name) => name !== null && names.includes(name)) ?? ${JSON.stringify(DEFAULT_DESIGN)}
-        ;(${showDesign.toString()})(design, document)
-    } catch {}
+    const names = ${JSON.stringify(NAMES)}
+    const asked = query.get(${JSON.stringify(DESIGN_PARAMETER)})
+    const shown = [asked, design].find((name) => name !== null && names.includes(name)) ?? ${JSON.stringify(DEFAULT_DESIGN)}
+    ;(${showDesign.toString()})(shown, document)
 }`
