@@ -1,5 +1,15 @@
 # Tools
 
+## sources.ts
+
+Fetches the sources of the build (the store feed, the Obsidian community plugin list, GitHub, the notes website) and writes `src/sources/snapshot.json`. `bun run build` runs it first. It exits 1 and keeps the snapshot when a source does not answer, has a wrong shape, or does not merge with the catalog. See the section Sources of the main `README.md`.
+
+```
+bun tools/sources.ts              # live sources
+bun tools/sources.ts --snapshot   # no network: check the snapshot and keep it (also SITE_SOURCES=snapshot)
+bun test tools/sources.test.ts
+```
+
 ## check-switch.ts
 
 Checks the switch of developassion.be from the old Netlify site to the new site. Read-only: it sends GET and HEAD requests and DNS-over-HTTPS queries, nothing else. It needs Bun and no npm package.

@@ -15,7 +15,8 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 |---|---|
 | `bun install` | Installs the dependencies. |
 | `bun run dev` | Starts the dev server at http://localhost:4321/. |
-| `bun run build` | Builds the site into `dist/`. |
+| `bun run build` | Fetches the live sources (`bun run sources`), then builds the site into `dist/`. `SITE_SOURCES=snapshot bun run build` builds from the last snapshot, with no network. |
+| `bun run sources` | Fetches the live sources and writes `src/sources/snapshot.json` (section Sources). |
 | `bun run preview` | Serves `dist/` with the local Worker runtime (`wrangler dev`), with the real 404 handling and trailing slash redirects. |
 | `bun run tsc` | Type check of the TypeScript files. |
 | `bun run check` | Astro check of the `.astro` files. |
@@ -107,6 +108,44 @@ curl -s -H 'Accept: text/markdown' http://localhost:8787/fr/a-propos/
 
 The dev server (`bun run dev`) does not have these files: they are written after the build.
 
+## Sources
+
+Some names, links and numbers come from other sites, read once at each build (section 3.6 of `documentation/site-map.md`). `bun run build` runs `tools/sources.ts` before Astro. It fetches each source with a time limit of 20 s and one retry, checks its shape, merges it with the catalog, and writes `src/sources/snapshot.json`. The data files, the pages, the files for agents and the Worker all read that one snapshot.
+
+| Source | What the site takes from it |
+|---|---|
+| The store feed, `https://www.store.dsebastien.net/products-light.json` | The name and the link of each store item, by id. No price is read. |
+| The Obsidian community plugin list (`community-plugins.json` of `obsidianmd/obsidian-releases`) | The name and the link of each plugin (by repository name, for the owners `dsebastien` and `knowii-oss`), and the count of plugins. |
+| The GitHub API, `https://api.github.com/users/dsebastien` | The count of public repositories. One request for each build, with a plain `User-Agent`, and the token of the job in GitHub Actions (`GITHUB_TOKEN`) when there is one. |
+| `https://notes.dsebastien.net/llms.txt` | The count of public notes: the sum of its indexes by note type. |
+
+`src/data/catalog.ts` keeps what the sources do not hold: the family of each item, its line in both languages, its status (`on-hold`), `shown` and the order. A store item is `from: 'store'`, a plugin `from: 'obsidian'`; any other item has its own name and link. A store item keeps a name of its own only where the feed has a sales title (two items). The computed numbers (`src/data/numbers.ts`, with a `source`) are the plugins, the public repositories, the public notes and the books (the count of the Books family); they carry the date of the snapshot. The counts of the other families come from their items. Hand numbers keep their `checked` date and their `confirmed` flag.
+
+The rules. When a source does not answer or its shape is wrong, `bun run build` stops with a message that names the source, keeps the snapshot as it was, and nothing is deployed: the last good version of the site stays live. The same holds for these errors of the merge:
+
+1. A feed id that the catalog does not know: the message says what to add. A new product is not launched until it is in the data of this site.
+2. A catalog plugin that left the community list.
+3. An item that is not from the store but holds a feed id or links a product page of the store: only feed ids make store links.
+
+These are warnings: a store item that left the feed (the site leaves it out, and the links to it), and a plugin of the list that the catalog does not know (it counts in the number of plugins, but has no line yet).
+
+The snapshot is committed: it is the last good version of the sources, so that the type check, the tests, the dev server and an offline build work with no network. A build with the live sources rewrites it; commit it when it changed. For local work with no network, `SITE_SOURCES=snapshot bun run build` (or `bun tools/sources.ts --snapshot`) uses it as it is and prints a warning: its numbers keep the date of the snapshot, so never deploy such a build. The tests never call the network: `bun test src/sources tools/sources.test.ts` checks the parsers, the merge rules, the retry, the failure of a source and the snapshot mode with the fixture files of `src/sources/fixtures/`. In CI, the checks and the tests read the committed snapshot and the build reads the live sources.
+
+## Weekly rebuild
+
+`.github/workflows/weekly-rebuild.yml` runs each Monday at 05:17 UTC and on a manual start (Actions, "Weekly rebuild", "Run workflow"). It builds with the live sources, runs the type check, the Astro check, the tests and the tests of the built site, then deploys the Worker with its assets in one `wrangler deploy` (the settings of `wrangler.jsonc`, unchanged). When a source fails or a check fails, the job fails and nothing is deployed; GitHub mails the failure of a scheduled run to the person who last changed its schedule.
+
+The deploy is off by default. The repository settings it reads (names only, none is in the repository):
+
+| Name | Kind | Holds |
+|---|---|---|
+| `WEEKLY_DEPLOY` | Variable | `true` turns the deploy on. Any other value, or none: build and checks only. |
+| `CLOUDFLARE_API_TOKEN` | Secret | A Cloudflare API token that can deploy Workers. |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret | The Cloudflare account. |
+| `ANALYTICS_ORIGIN`, `ANALYTICS_DOMAIN`, `ANALYTICS_SCRIPT_PATH`, `ANALYTICS_EVENT_PATH` | Variables | The analytics of the production build (section Analytics). |
+
+With `WEEKLY_DEPLOY` set to `true` and a secret missing, the job fails before the deploy. GitHub runs a schedule only from the default branch, so the weekly run starts when this workflow is on the default branch. GitHub also turns a schedule off after 60 days with no activity in a public repository: start it again from the Actions tab.
+
 ## Fixed files
 
 The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes: `tests/fixed-files.spec.ts` compares their SHA-256 hashes. `.well-known/security.txt` must have an `Expires` date less than one year ahead: `bun run test:dist` fails when the date is not later than the build, and prints a warning when fewer than 60 days are left. Then set a new date.
@@ -122,6 +161,7 @@ The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes
 | `src/palette/` | The command palette: its entries (built from the data files), its match, the dialog and its loader. |
 | `src/styles/` | The tokens, the Aurora and Signal themes, the components. |
 | `src/components/`, `src/layouts/`, `src/pages/` | The pages. |
+| `src/sources/` | The sources of the build: their addresses, the parsers, the fetch, the merge with the catalog, and the snapshot (`snapshot.json`). |
 | `public/` | Files served as they are: the terms PDF files, `.well-known/`, the icons. |
 | `src/agents/` | The files for agents: robots, sitemap, `llms.txt`, the Markdown form of each page, the structured data, the discovery documents and the tools of `/mcp`. |
 | `worker/` | The Worker: Markdown negotiation, `Link` headers, the moved paths, `/mcp`, the media types of the discovery files. |

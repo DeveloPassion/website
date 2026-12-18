@@ -1,7 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { FAMILIES, ITEMS, itemCount } from './catalog.ts'
+import { SNAPSHOT } from '../sources/snapshot.ts'
+import { catalogEntries, FAMILIES, ITEMS, itemCount, sourceProblems } from './catalog.ts'
 import { DATA, DATA_FILES } from './check.ts'
 import { HOME_BAND, NUMBERS, numberById } from './numbers.ts'
 import { PROFILES } from './profiles.ts'
@@ -17,6 +18,38 @@ describe('data files', () => {
         }
         for (const id of HOME_BAND) {
             expect(numberById(id).id).toBe(id)
+        }
+    })
+
+    test('the catalog merges with the snapshot of the sources with no error', () => {
+        expect(sourceProblems().errors).toEqual([])
+    })
+
+    test('store items and plugins take their name and link from the sources', () => {
+        const products = new Map(SNAPSHOT.store.map((product) => [product.id, product]))
+        for (const entry of catalogEntries()) {
+            const item = ITEMS.find((candidate) => candidate.id === entry.id)
+            if (entry.from === 'store' && item !== undefined) {
+                expect(item.name).toBe(entry.name ?? products.get(entry.id)?.name ?? '')
+                expect(item.href).toBe(products.get(entry.id)?.href ?? '')
+            }
+            if (entry.from === 'obsidian') {
+                expect(SNAPSHOT.plugins.map((plugin) => `https://github.com/${plugin.repo}`)).toContain(item?.href ?? '')
+            }
+        }
+    })
+
+    test('a computed number has its source and the date of the sources', () => {
+        for (const id of ['obsidian-plugins', 'github-repositories', 'public-notes', 'books'] as const) {
+            expect(numberById(id).source).toBeDefined()
+            expect(numberById(id).checked).toBe(SNAPSHOT.fetchedAt)
+            expect(numberById(id).confirmed).toBe(true)
+        }
+        expect(numberById('obsidian-plugins').value).toBe(SNAPSHOT.plugins.length)
+        expect(numberById('github-repositories').value).toBe(SNAPSHOT.githubPublicRepos)
+        expect(numberById('public-notes').value).toBe(SNAPSHOT.publicNotes)
+        for (const number of NUMBERS.filter((entry) => entry.source === undefined)) {
+            expect(number.checked).not.toBe('')
         }
     })
 

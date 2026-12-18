@@ -1,0 +1,20 @@
+# Sébastien’s Notes
+
+> Thousands of connected notes.
+
+## Note types
+
+- [Anime](https://notes.dsebastien.net/-/types/anime): Anime of Sébastien’s Notes: 227 notes from A to Z, page 1 of 3.
+
+## Indexes by note type
+
+- [AI wiki articles](https://notes.dsebastien.net/-/llms/types/ai-wiki-articles.txt): 466 notes
+- [Board games, part 1 of 3](https://notes.dsebastien.net/-/llms/types/board-games.txt): notes 1 to 1,000 of 2,389
+- [Board games, part 2 of 3](https://notes.dsebastien.net/-/llms/types/board-games.2.txt): notes 1,001 to 2,000 of 2,389
+- [Board games, part 3 of 3](https://notes.dsebastien.net/-/llms/types/board-games.3.txt): notes 2,001 to 2,389 of 2,389
+- [Strumming patterns](https://notes.dsebastien.net/-/llms/types/guitar-strumming-patterns.txt): 1 note
+- [Other notes](https://notes.dsebastien.net/-/llms/other.txt): 10 notes
+
+## Canvases
+
+- [PKM Map](https://notes.dsebastien.net/-/md/PKM+Map.canvas.md): The canvas PKM Map. (updated 2026-12-08)

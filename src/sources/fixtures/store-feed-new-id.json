@@ -1,0 +1,9 @@
+{
+    "count": 4,
+    "products": [
+        { "id": "starter-kit", "name": "Starter Kit", "mainCategory": "kits-and-templates", "href": "https://store.dsebastien.net/product/starter-kit" },
+        { "id": "volume-one", "name": "Volume One", "mainCategory": "dev-and-it", "href": "https://store.dsebastien.net/product/volume-one" },
+        { "id": "free-guide", "name": "Free Guide", "mainCategory": "free", "href": "https://www.dsebastien.net/free-guide/" },
+        { "id": "new-course", "name": "New Course", "mainCategory": "courses", "href": "https://store.dsebastien.net/product/new-course" }
+    ]
+}

@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test'
 import { FAMILIES } from '../data/catalog.ts'
+import { numberById } from '../data/numbers.ts'
 import { FORMATS } from '../data/services.ts'
 import { valueHome, homeValues } from '../data/values.ts'
+import { formatNumber } from '../i18n/lang.ts'
 import { countWord, fillMarks } from '../lib/counts.ts'
 import { ABOUT_COPY } from './about.ts'
 import { DATA_MARKS } from './data-marks.ts'
@@ -45,7 +47,9 @@ describe('data marks', () => {
         expect(ABOUT_COPY.fr.story.p3).toStartWith("J'ai publié quatre livres\u202F: {typescript}, deux volumes de {devConcepts}")
         expect(PAGES_COPY.en.contact.description).toBe('Write to me at sebastien@developassion.be, or book a 60-minute call.')
         const [sharing] = homeValues()
-        expect(sharing === undefined ? '' : valueHome(sharing, 'fr')).toBe('Environ 20\u202F000 de mes notes sont publiques.')
+        expect(sharing === undefined ? '' : valueHome(sharing, 'fr')).toBe(
+            `Environ ${formatNumber(numberById('public-notes').value, 'fr')} de mes notes sont publiques.`
+        )
     })
 
     test('no dictionary keeps a data mark', () => {

@@ -1,0 +1,7 @@
+[
+    { "id": "someone-else", "name": "Someone Else", "author": "Another Author", "description": "Not mine", "repo": "another/obsidian-else" },
+    { "id": "update-time", "name": "Update Time", "author": "Sébastien Dubois", "description": "Times", "repo": "dsebastien/obsidian-update-time" },
+    { "id": "knowii-community", "name": "Knowii Community", "author": "Sébastien Dubois", "description": "Community", "repo": "knowii-oss/obsidian-knowii-community" },
+    { "id": "by-author", "name": "By Author", "author": "dsebastien", "description": "Author field", "repo": "elsewhere/obsidian-by-author" },
+    { "id": "other", "name": "Other", "author": "Someone", "description": "Not mine", "repo": "someone/obsidian-other" }
+]
