@@ -382,7 +382,7 @@ Plausible, through the first-party proxy, with events for clicks on the email ad
 7. Header navigation (proposal): five entries, without Media kit. Confirm.
 8. The page "support my open source work" (GitHub Sponsors) is a section of the Open source family, plus a link in the footer (proposal), not a page of its own. Confirm.
 9. Legal pages as four separate pages (proposal), not one page with sections.
-10. Dev Concepts: two volumes sit in the store feed (live) and the series is on hold. Show it once, as an on-hold item under Books, and drop the volumes from Products? Or show both?
+10. Decided: Dev Concepts shows one time, under Books, as an item on hold, with its two volumes as links. The two volumes do not show again in the product list.
 11. Decided: what is not live yet waits for the "In the works" section. The Knowii Platform is a candidate for it. Knowii AI OS stays out.
 12. Decided: the themes and modes behave as on the notes website. Aurora is the default theme, and the mode follows the system setting.
 13. Whether the terms of 2023 cover the four service formats. Set aside for now.
