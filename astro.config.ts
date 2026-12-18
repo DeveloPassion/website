@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config'
 import { dataCheck } from './src/integrations/data-check.ts'
 import { notFoundPages } from './src/integrations/not-found-pages.ts'
+import { paletteDataModules } from './src/integrations/palette-data.ts'
 import { securityHeaders } from './src/integrations/security-headers.ts'
 import { SITE_ORIGIN } from './src/site.ts'
 
@@ -17,7 +18,11 @@ export default defineConfig({
     // The French not found page becomes `fr/404.html`, which the host serves under `/fr/`.
     // `dist/_headers` gets the hash of the head script and the analytics origin.
     integrations: [dataCheck(), notFoundPages(), securityHeaders()],
-    // No inline script and no inline asset: every script is a file of the
-    // site. The one inline script is the head script (`src/lib/theme.ts`).
-    vite: { build: { assetsInlineLimit: 0 } }
+    vite: {
+        // The entries of the command palette, one module for each language.
+        plugins: [paletteDataModules()],
+        // No inline script and no inline asset: every script is a file of the
+        // site. The one inline script is the head script (`src/lib/theme.ts`).
+        build: { assetsInlineLimit: 0 }
+    }
 })

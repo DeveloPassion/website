@@ -29,6 +29,7 @@ const en = {
     controls: {
         search: 'Search',
         searchShortcut: 'Ctrl K',
+        searchShortcutApple: '⌘ K',
         menu: 'Menu',
         theme: 'Theme',
         toLight: 'Switch to light mode',
@@ -71,11 +72,12 @@ const en = {
             sponsor: 'Sponsor my open source work'
         }
     },
-    /** The command palette: its strings are here for the step that builds it. */
+    /** The command palette (`src/palette/`). */
     palette: {
         label: 'Search',
         input: 'Search pages, products and links',
         list: 'Search',
+        result: 'result',
         results: 'results',
         empty: 'No match. Try another word.',
         keys: {
@@ -89,7 +91,9 @@ const en = {
         groups: {
             pages: 'Pages',
             work: 'Work with me',
+            services: 'Services',
             make: 'What I make',
+            profiles: 'Profiles',
             actions: 'Actions'
         },
         doors: {
@@ -145,6 +149,7 @@ const fr: UiLabels = {
     controls: {
         search: 'Rechercher',
         searchShortcut: 'Ctrl K',
+        searchShortcutApple: '⌘ K',
         menu: 'Menu',
         theme: 'Thème',
         toLight: 'Passer en mode clair',
@@ -191,6 +196,7 @@ const fr: UiLabels = {
         label: 'Rechercher',
         input: 'Rechercher des pages, des produits et des liens',
         list: 'Rechercher',
+        result: 'résultat',
         results: 'résultats',
         empty: 'Aucun résultat. Essayez un autre mot.',
         keys: {
@@ -204,7 +210,9 @@ const fr: UiLabels = {
         groups: {
             pages: 'Pages',
             work: 'Travailler avec moi',
+            services: 'Services',
             make: 'Ce que je crée',
+            profiles: 'Profils',
             actions: 'Actions'
         },
         doors: {
