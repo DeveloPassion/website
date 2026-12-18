@@ -7,9 +7,10 @@
 #   {analytics}    the origin of the analytics proxy, from the environment
 #                  variable ANALYTICS_ORIGIN at build time, or nothing.
 # Every other script and every style sheet is a file of the site ('self').
-# The newsletter form posts to https://www.dsebastien.net.
+# The newsletter form calls the members API of https://www.dsebastien.net
+# (connect-src), and opens its newsletter page without JavaScript (form-action).
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' {head-script} {analytics}; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' {analytics}; form-action 'self' https://www.dsebastien.net; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; script-src 'self' {head-script} {analytics}; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self' {analytics} https://www.dsebastien.net; form-action 'self' https://www.dsebastien.net; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()

@@ -6,7 +6,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ROUTES } from '../src/i18n/routes.ts'
-import { inlineScripts, scriptHash } from '../src/integrations/security-headers.ts'
+import { analyticsOrigin, inlineScripts, scriptHash } from '../src/integrations/security-headers.ts'
 import { headScript } from '../src/lib/theme.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 
@@ -23,6 +23,10 @@ const HTML_FILES = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
     .sort()
 
 const read = (path: string): string => readFileSync(join(DIST, path), 'utf8')
+
+// The origin of the analytics proxy of the build: run the test with the
+// environment of the build (`ANALYTICS_ORIGIN` set or not, as for the build).
+const ANALYTICS = analyticsOrigin(process.env['ANALYTICS_ORIGIN'])
 
 describe('content security policy', () => {
     const headers = read('/_headers')
@@ -68,6 +72,23 @@ describe('content security policy', () => {
         expect(directive('frame-ancestors')).toEqual(["'none'"])
         expect(directive('style-src')).toEqual(["'self'"])
         expect(directive('form-action')).toContain('https://www.dsebastien.net')
+    })
+
+    test('the analytics origin of the build, and only it, is in script-src and connect-src', () => {
+        const others = (sources: string[]): string[] =>
+            sources.filter((source) => /^https:/u.test(source) && source !== 'https://www.dsebastien.net')
+        expect(others(directive('script-src'))).toEqual(ANALYTICS === '' ? [] : [ANALYTICS])
+        expect(others(directive('connect-src'))).toEqual(ANALYTICS === '' ? [] : [ANALYTICS])
+        expect(directive('script-src')).not.toContain('https://www.dsebastien.net')
+    })
+
+    test('the newsletter form calls the members API of dsebastien.net, and opens its newsletter page without JavaScript', () => {
+        expect(directive('connect-src')).toContain('https://www.dsebastien.net')
+        const forms = tags(read('/index.html'), 'form').filter((form) => 'data-newsletter' in form)
+        expect(forms.map((form) => [form['action'], form['method']])).toEqual([['https://www.dsebastien.net/newsletter/', 'get']])
+        // The field has no name: without JavaScript the address never goes into an address bar.
+        const field = tags(read('/index.html'), 'input').find((input) => input['id'] === 'newsletter-email')
+        expect(field?.['name']).toBeUndefined()
     })
 
     test('no inline style, no style attribute and no event handler attribute', () => {
@@ -153,11 +174,27 @@ describe('pages', () => {
 
 describe('no other host for fonts, styles and scripts', () => {
     const external = (url: string | undefined): boolean => url !== undefined && /^(?:[a-z]+:)?\/\//iu.test(url) && !url.startsWith(SITE_ORIGIN)
+    /** The one other host allowed for a script: the analytics proxy of the build, on every page, or on none. */
+    const analyticsScript = (url: string | undefined): boolean => ANALYTICS !== '' && url !== undefined && URL.canParse(url) && new URL(url).origin === ANALYTICS
+
+    test('the analytics tag: on every page when the build has an analytics origin, on none without', () => {
+        for (const file of HTML_FILES) {
+            const scripts = tags(read(file), 'script').filter((script) => script['data-api'] !== undefined)
+            if (ANALYTICS === '') {
+                expect(scripts, file).toEqual([])
+            } else {
+                expect(scripts.length, file).toBe(1)
+                expect(new URL(scripts[0]?.['src'] ?? '').origin, file).toBe(ANALYTICS)
+                expect(new URL(scripts[0]?.['data-api'] ?? '').origin, file).toBe(ANALYTICS)
+            }
+        }
+    })
 
     test('the pages load their scripts, styles, fonts and icons from the site', () => {
         for (const file of HTML_FILES) {
             const html = read(file)
             for (const script of tags(html, 'script')) {
+                if (analyticsScript(script['src'])) continue
                 expect(external(script['src']), `${file}: ${String(script['src'])}`).toBe(false)
             }
             for (const link of tags(html, 'link').filter((tag) => tag['rel'] !== 'canonical' && tag['rel'] !== 'alternate')) {

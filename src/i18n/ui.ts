@@ -56,7 +56,12 @@ const en = {
             label: 'Get my newsletter',
             placeholder: 'you@example.com',
             button: 'Subscribe',
-            hint: 'More than {count} people get it by email. No spam.'
+            hint: 'More than {count} people get it by email. No spam.',
+            sending: 'Sending…',
+            sent: 'Almost done: check your inbox to confirm.',
+            already: 'You already get it. Thank you!',
+            invalid: 'Enter a valid email address.',
+            error: 'That did not work. Try again in a moment.'
         },
         groups: {
             site: 'This site',
@@ -176,7 +181,12 @@ const fr: UiLabels = {
             label: 'Recevoir ma newsletter (en anglais)',
             placeholder: 'vous@exemple.com',
             button: "S'abonner",
-            hint: 'Plus de {count} personnes la reçoivent par e-mail. Pas de spam.'
+            hint: 'Plus de {count} personnes la reçoivent par e-mail. Pas de spam.',
+            sending: 'Envoi en cours…',
+            sent: 'Presque fini : confirmez dans votre boîte mail.',
+            already: 'Vous la recevez déjà. Merci !',
+            invalid: 'Saisissez une adresse e-mail valide.',
+            error: "L'envoi n'a pas abouti. Réessayez dans un instant."
         },
         groups: {
             site: 'Ce site',
