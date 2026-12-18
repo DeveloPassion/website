@@ -45,6 +45,11 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - footer.newsletter.placeholder: vous@exemple.com
 - footer.newsletter.button: S'abonner
 - footer.newsletter.hint: Plus de 2 000 personnes la reçoivent par e-mail. Pas de spam.
+- footer.newsletter.sending: Envoi en cours… (not in the mockup)
+- footer.newsletter.sent: Presque fini : confirmez dans votre boîte mail. (not in the mockup)
+- footer.newsletter.already: Vous la recevez déjà. Merci ! (not in the mockup)
+- footer.newsletter.invalid: Saisissez une adresse e-mail valide. (not in the mockup)
+- footer.newsletter.error: L'envoi n'a pas abouti. Réessayez dans un instant. (not in the mockup)
 - footer.profiles.github.aria-label: GitHub
 - footer.profiles.linkedin.aria-label: LinkedIn
 - footer.profiles.youtube.aria-label: YouTube
