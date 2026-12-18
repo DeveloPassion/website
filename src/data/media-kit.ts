@@ -168,6 +168,22 @@ export const LOGOS: readonly Logo[] = [
     }
 ]
 
+/**
+ * The Open Graph image of every page (and the image of the Twitter card): the
+ * logo on the Aurora background, 1200 x 630 px, from the social visuals of
+ * DeveloPassion. A file of `public/`, not of the kit.
+ */
+export const SOCIAL_IMAGE = {
+    path: '/images/developassion-open-graph-1200x630.png',
+    type: 'image/png',
+    width: 1200,
+    height: 630,
+    alt: {
+        en: 'The DeveloPassion logo: the turquoise flower in its circle, above the name, on a dark violet background',
+        fr: 'Le logo DeveloPassion\u202F: la fleur turquoise dans son cercle, au-dessus du nom, sur un fond violet sombre'
+    }
+} as const satisfies { path: string; type: string; width: number; height: number; alt: Text }
+
 /** The URL of a file of the kit. */
 export function mediaKitHref(file: string): string {
     return `${MEDIA_KIT_FOLDER}/${file}`
