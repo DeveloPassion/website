@@ -2,12 +2,26 @@
 // keys of each language.
 
 import type { Lang } from '../i18n/lang.ts'
+import { ABOUT_COPY } from './about.ts'
+import { ACCESSIBILITY_COPY } from './accessibility.ts'
 import { HOME_COPY } from './home.ts'
+import { LEGAL_COPY } from './legal.ts'
+import { MEDIA_KIT_COPY } from './media-kit.ts'
 import { NOT_FOUND_COPY } from './not-found.ts'
 import { PAGES_COPY } from './pages.ts'
+import { PRIVACY_COPY } from './privacy.ts'
+import { TERMS_COPY } from './terms.ts'
+import { WHAT_I_MAKE_COPY } from './what-i-make.ts'
 
 export const COPY: Readonly<Record<string, Readonly<Record<Lang, unknown>>>> = {
     pages: PAGES_COPY,
     home: HOME_COPY,
-    'not-found': NOT_FOUND_COPY
+    'not-found': NOT_FOUND_COPY,
+    'what-i-make': WHAT_I_MAKE_COPY,
+    about: ABOUT_COPY,
+    'media-kit': MEDIA_KIT_COPY,
+    legal: LEGAL_COPY,
+    privacy: PRIVACY_COPY,
+    accessibility: ACCESSIBILITY_COPY,
+    terms: TERMS_COPY
 }

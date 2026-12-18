@@ -28,7 +28,8 @@ const en: PagesCopy = {
     },
     'media-kit': {
         title: 'Media kit',
-        description: 'My bios, my portrait, the logos and the topics I speak about.',
+        description:
+            'The bios, the portrait, the logos and the topics of Sébastien Dubois, in English and in French, ready to download.',
         heading: 'Media kit'
     },
     services: {
@@ -45,7 +46,8 @@ const en: PagesCopy = {
     },
     'what-i-make': {
         title: 'What I make',
-        description: 'Everything I make, on one page: products, free resources, courses, books, sites, plugins and more.',
+        description:
+            'Everything I make, on one page: products, free resources, courses, books, sites, the newsletter, the Knowii Community, Obsidian plugins and open source.',
         heading: 'Everything I make, on one page'
     },
     contact: {
@@ -66,15 +68,15 @@ const en: PagesCopy = {
     privacy: {
         title: 'Privacy policy',
         description: 'What this site and its newsletter form collect, and why.',
-        heading: 'Privacy policy'
+        heading: 'What this site collects, and why'
     },
     accessibility: {
-        title: 'Accessibility',
+        title: 'Accessibility statement',
         description: 'The accessibility target of this site, and how to report a problem.',
-        heading: 'Accessibility statement'
+        heading: 'This site must work for everyone'
     },
     terms: {
-        title: 'Terms',
+        title: 'Terms and conditions',
         description: 'The terms and conditions of DeveloPassion. The binding text is in French.',
         heading: 'Terms and conditions'
     }
@@ -95,7 +97,8 @@ const fr: PagesCopy = {
     },
     'media-kit': {
         title: 'Kit presse',
-        description: 'Mes bios, mon portrait, les logos et les sujets dont je parle.',
+        description:
+            'Les bios, le portrait, les logos et les sujets de Sébastien Dubois, en français et en anglais, prêts à télécharger.',
         heading: 'Kit presse'
     },
     services: {
@@ -113,7 +116,7 @@ const fr: PagesCopy = {
     'what-i-make': {
         title: 'Ce que je crée',
         description:
-            'Tout ce que je crée, sur une seule page : produits, ressources gratuites, formations, livres, sites, plugins et plus.',
+            'Tout ce que je crée, sur une seule page\u202F: produits, ressources gratuites, cours, livres, sites, newsletter, la Knowii Community, plugins Obsidian et open source.',
         heading: 'Tout ce que je crée, sur une seule page'
     },
     contact: {
@@ -129,18 +132,18 @@ const fr: PagesCopy = {
     },
     legal: {
         title: 'Mentions légales',
-        description: "Qui est l'entreprise : DeveloPassion SRL, son siège, ses numéros d'entreprise et de TVA.",
-        heading: "Qui est l'entreprise"
+        description: "Qui est l'entreprise\u202F: DeveloPassion SRL, son siège, ses numéros d'entreprise et de TVA.",
+        heading: "L'identité de l'entreprise"
     },
     privacy: {
         title: 'Politique de confidentialité',
         description: 'Ce que ce site et son formulaire de newsletter collectent, et pourquoi.',
-        heading: 'Politique de confidentialité'
+        heading: 'Ce que ce site collecte, et pourquoi'
     },
     accessibility: {
-        title: 'Accessibilité',
+        title: "Déclaration d'accessibilité",
         description: "L'objectif d'accessibilité de ce site, et comment signaler un problème.",
-        heading: "Déclaration d'accessibilité"
+        heading: 'Ce site doit fonctionner pour tout le monde'
     },
     terms: {
         title: 'Conditions générales',

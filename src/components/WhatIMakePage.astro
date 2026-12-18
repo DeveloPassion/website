@@ -1,0 +1,223 @@
+---
+// What I make (section 3.6 of the site map): nine families in order, each
+// with its intro, its number and one link for each item. A side list of the
+// families on a wide screen, chips on a phone.
+import '../styles/pages-make-about-legal.css'
+import { WHAT_I_MAKE_COPY } from '../copy/what-i-make.ts'
+import {
+    FAMILIES,
+    FAMILY_LINKS,
+    itemById,
+    itemCount,
+    itemsOf,
+    OPEN_SOURCE_LINKS,
+    type Family,
+    type Item
+} from '../data/catalog.ts'
+import { CONTACT } from '../data/contact.ts'
+import { numberById, type HandNumber } from '../data/numbers.ts'
+import { profileById } from '../data/profiles.ts'
+import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import { fill, UI } from '../i18n/ui.ts'
+import { pieces } from '../lib/marks.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = WHAT_I_MAKE_COPY[lang]
+const ui = UI[lang]
+
+/** The number of a family, and the hand number behind it when there is one. */
+const countOf = (family: Family): { value: string; number?: HandNumber } => {
+    if (family.count.from === 'items') {
+        return { value: formatNumber(itemCount(family.id), lang) }
+    }
+    const number = numberById(family.count.id)
+    return { value: formatNumber(number.value, lang, number.plus), number }
+}
+
+/** The line of an item in the page language, or the English line, marked, when the French one is missing. */
+const lineOf = (item: Item): { text: string; english: boolean } => {
+    const text = item.line[lang]
+    return text === undefined ? { text: item.line.en, english: true } : { text, english: false }
+}
+
+const asofOf = (item: Item): string | undefined => {
+    if (item.number === undefined) {
+        return undefined
+    }
+    const number = numberById(item.number)
+    const template = copy.asof[item.number as keyof typeof copy.asof]
+    return fill(template, {
+        n: formatNumber(number.value, lang, number.plus),
+        date: formatDate(number.checked, lang)
+    })
+}
+
+const communityItem = itemById('knowii-community')
+const compact = new Set(['plugins', 'open-source'])
+const familyLinks = (family: Family): { href: string; label: string } | undefined => {
+    const href = FAMILY_LINKS[family.id]
+    const texts: Readonly<Record<string, string | undefined>> = copy.families[family.id]
+    if (family.id === 'plugins') {
+        return { href: profileById('obsidian').href, label: copy.families.plugins.link }
+    }
+    const label = texts['link']
+    return href !== undefined && label !== undefined ? { href, label } : undefined
+}
+const openSource = copy.families['open-source']
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section">
+    <div class="wrap catalog">
+        <nav class="family-nav" aria-label={copy.nav.label}>
+            <ul>
+                {
+                    FAMILIES.map((family) => (
+                        <li>
+                            <a href={`#${family.id}`}>
+                                {family.name[lang]} <span>{countOf(family).value}</span>
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+
+        <div>
+            {
+                FAMILIES.map((family) => {
+                    const count = countOf(family)
+                    const items = itemsOf(family.id)
+                    const main = items.filter((item) => item.group === undefined)
+                    const grouped = items.filter((item) => item.group === 'audio-video')
+                    const link = familyLinks(family)
+                    const listClass = compact.has(family.id) ? 'compact-list' : 'item-list'
+                    const renderItem = (item: Item) => {
+                        const line = lineOf(item)
+                        const asof = asofOf(item)
+                        const parts = item.parts?.map((part) => ({ ...part, target: itemById(part.item) }))
+                        return (
+                            <li>
+                                <a
+                                    class="link"
+                                    href={item.href}
+                                    lang={item.lang}
+                                    hreflang={item.lang}
+                                >
+                                    {item.name}
+                                </a>
+                                <span lang={line.english ? 'en' : undefined}>
+                                    {line.text}
+                                    {parts !== undefined && (
+                                        <>
+                                            {' '}
+                                            {pieces(copy.parts).map((piece) => {
+                                                if ('text' in piece) {
+                                                    return piece.text
+                                                }
+                                                const part = parts[piece.mark === 'first' ? 0 : 1]
+                                                return part === undefined ? '' : (
+                                                    <a class="link" href={part.target.href}>
+                                                        {part.label[lang]}
+                                                    </a>
+                                                )
+                                            })}
+                                        </>
+                                    )}
+                                </span>
+                                {asof !== undefined && <span class="asof">{asof}</span>}
+                                {item.lang === 'fr' && <span class="tag">{ui.marks.inFrench}</span>}
+                                {line.english && <span class="tag">{ui.marks.inEnglish}</span>}
+                            </li>
+                        )
+                    }
+                    return (
+                        <section class="family" id={family.id} aria-labelledby={`${family.id}-title`}>
+                            <div class="family-head">
+                                <h2 class="display" id={`${family.id}-title`}>
+                                    {family.name[lang]}
+                                </h2>
+                                <p class="family-count">
+                                    <strong>{count.value}</strong>
+                                    {copy.families[family.id].count}
+                                    {count.number !== undefined && (
+                                        <>
+                                            {' '}
+                                            <span class="asof">· {formatDate(count.number.checked, lang)}</span>
+                                        </>
+                                    )}
+                                </p>
+                            </div>
+                            <p>
+                                {pieces(copy.families[family.id].intro).map((piece) =>
+                                    'text' in piece ? (
+                                        piece.text
+                                    ) : (
+                                        <a class="link" href={`#${communityItem.family}`}>
+                                            {communityItem.name}
+                                        </a>
+                                    )
+                                )}
+                            </p>
+                            <ul class={listClass}>{main.map(renderItem)}</ul>
+                            {grouped.length > 0 && (
+                                <>
+                                    <h3 class="sub">{copy.families.newsletter.audioVideo}</h3>
+                                    <ul class={listClass}>{grouped.map(renderItem)}</ul>
+                                </>
+                            )}
+                            {link !== undefined && (
+                                <div class="link-row">
+                                    <a class="link arrow" href={link.href}>
+                                        {link.label}
+                                    </a>
+                                </div>
+                            )}
+                            {family.id === 'open-source' && (
+                                <div class="link-row">
+                                    <a class="button" href={profileById('github-sponsors').href}>
+                                        {openSource.sponsor}
+                                    </a>
+                                    <a class="link" href={profileById('github').href}>
+                                        {openSource.profile}
+                                    </a>
+                                    <a class="link" href={OPEN_SOURCE_LINKS.repositories}>
+                                        {openSource.repositories}
+                                    </a>
+                                    <a class="link" href={OPEN_SOURCE_LINKS.developassion}>
+                                        {openSource.developassion}
+                                    </a>
+                                    <a class="link" href={OPEN_SOURCE_LINKS.knowiiOss}>
+                                        {openSource.knowiiOss}
+                                    </a>
+                                </div>
+                            )}
+                        </section>
+                    )
+                })
+            }
+        </div>
+    </div>
+</div>
+
+<section class="section section-tight">
+    <div class="wrap">
+        <div class="cta-row">
+            <p>{copy.cta.text}</p>
+            <a class="button" href={pathOf('work-with-me', lang)}>{copy.cta.primary}</a>
+            <a class="button-quiet mail" href={`mailto:${CONTACT.email}`}>{copy.cta.secondary}</a>
+        </div>
+    </div>
+</section>

@@ -5,6 +5,13 @@
 import type { GetStaticPaths } from 'astro'
 import HomePage from '../components/HomePage.astro'
 import Placeholder from '../components/Placeholder.astro'
+import AboutPage from '../components/AboutPage.astro'
+import AccessibilityPage from '../components/AccessibilityPage.astro'
+import LegalPage from '../components/LegalPage.astro'
+import MediaKitPage from '../components/MediaKitPage.astro'
+import PrivacyPage from '../components/PrivacyPage.astro'
+import TermsPage from '../components/TermsPage.astro'
+import WhatIMakePage from '../components/WhatIMakePage.astro'
 import { PAGES_COPY } from '../copy/pages.ts'
 import { LANGS, type Lang } from '../i18n/lang.ts'
 import { ROUTES, type PageId } from '../i18n/routes.ts'
@@ -29,8 +36,27 @@ interface Props {
 
 const { page, lang, alternates } = Astro.props
 const meta = PAGES_COPY[lang][page]
+// The catalog, about, media kit and legal pages: one component each.
+const REFERENCE_PAGES = {
+    'what-i-make': WhatIMakePage,
+    about: AboutPage,
+    'media-kit': MediaKitPage,
+    legal: LegalPage,
+    privacy: PrivacyPage,
+    accessibility: AccessibilityPage,
+    terms: TermsPage
+} as const satisfies Partial<Record<PageId, unknown>>
+const ReferencePage = page in REFERENCE_PAGES ? REFERENCE_PAGES[page as keyof typeof REFERENCE_PAGES] : undefined
 ---
 
 <Base lang={lang} title={meta.title} description={meta.description} page={page} alternates={alternates}>
-    {page === 'home' ? <HomePage lang={lang} /> : <Placeholder lang={lang} page={page} />}
+    {
+        page === 'home' ? (
+            <HomePage lang={lang} />
+        ) : ReferencePage !== undefined ? (
+            <ReferencePage lang={lang} />
+        ) : (
+            <Placeholder lang={lang} page={page} />
+        )
+    }
 </Base>

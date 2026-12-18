@@ -1,0 +1,83 @@
+---
+// Privacy policy (section 3.10 of the site map): who is responsible, what the
+// site collects, why, who processes it, how long it stays, the rights of the
+// visitor. Each missing fact shows as a marker until the owner gives it.
+import '../styles/pages-make-about-legal.css'
+import { PRIVACY_COPY } from '../copy/privacy.ts'
+import { CONTACT } from '../data/contact.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import Fill from './Fill.astro'
+import NeedMark from './NeedMark.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = PRIVACY_COPY[lang]
+const mail = `mailto:${CONTACT.email}`
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="prose">
+            <h2 class="first">{copy.responsible.title}</h2>
+            <p>
+                <Fill text={copy.responsible.p1}>
+                    <a slot="legal" class="link" href={pathOf('legal', lang)}>{copy.responsible.legal}</a>
+                </Fill>
+            </p>
+            <p>
+                <Fill text={copy.responsible.p2}>
+                    <a slot="email" class="link" href={mail}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+
+            <h2>{copy.collected.title}</h2>
+            <h3>{copy.collected.newsletter.title}</h3>
+            <p>{copy.collected.newsletter.p1}</p>
+            <p><NeedMark need={copy.collected.newsletter.need} /></p>
+            <h3>{copy.collected.analytics.title}</h3>
+            <p>{copy.collected.analytics.p1}</p>
+            <h3>{copy.collected.logs.title}</h3>
+            <p>{copy.collected.logs.p1}</p>
+            <p><NeedMark need={copy.collected.logs.need} /></p>
+            <h3>{copy.collected.not.title}</h3>
+            <ul>
+                {copy.collected.not.items.map((item) => <li>{item}</li>)}
+            </ul>
+
+            <h2>{copy.purposes.title}</h2>
+            <ul>
+                {copy.purposes.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p><NeedMark need={copy.purposes.need} /></p>
+
+            <h2>{copy.processors.title}</h2>
+            <p><NeedMark need={copy.processors.need} /></p>
+
+            <h2>{copy.retention.title}</h2>
+            <p><NeedMark need={copy.retention.need} /></p>
+
+            <h2>{copy.rights.title}</h2>
+            <p>
+                <Fill text={copy.rights.p1}>
+                    <a slot="email" class="link" href={mail}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+            <p><NeedMark need={copy.rights.need} /></p>
+
+            <h2>{copy.changes.title}</h2>
+            <p><NeedMark need={copy.changes.need} /></p>
+        </div>
+    </div>
+</div>

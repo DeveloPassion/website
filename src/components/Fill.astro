@@ -1,0 +1,29 @@
+---
+// A text of a dictionary with its `{name}` marks filled by markup: each mark
+// is a named slot (a link, a date, a title in italics). A plain value can come
+// in `values` instead. A mark with no slot and no value stops the build.
+interface Props {
+    text: string
+    values?: Readonly<Record<string, string | number>>
+}
+
+const { text, values = {} } = Astro.props
+const parts = await Promise.all(
+    text.split(/(\{\w+\})/u).map(async (part) => {
+        const name = /^\{(\w+)\}$/u.exec(part)?.[1]
+        if (name === undefined) {
+            return { text: part }
+        }
+        const value = values[name]
+        if (value !== undefined) {
+            return { text: String(value) }
+        }
+        if (!Astro.slots.has(name)) {
+            throw new Error(`No value for {${name}} in "${text}"`)
+        }
+        return { html: await Astro.slots.render(name) }
+    })
+)
+---
+
+{parts.map((part) => ('html' in part ? <Fragment set:html={part.html} /> : part.text))}
