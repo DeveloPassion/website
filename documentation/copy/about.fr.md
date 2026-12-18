@@ -4,7 +4,7 @@ Page : `/fr/a-propos/`. Maquette : `documentation/design/mockups/src/about.html`
 
 > Notes for the developer
 > 1. A date in parentheses after a number, for example "(16 déc. 2026)", renders as the `asof` span of the mockup. Numbers and dates come from the `numbers` data file; the text here shows their values of today. French number format: "2 000", "1 000".
-> 2. `{public-notes}` is computed at each build from the notes website (today: 20 000). It has no date.
+> 2. `{publicNotes}` is computed at each build from the notes website, rounded down, with a plus sign (today: 20 000+). `{publicNotesPlain}` is the same number without the plus sign, for "plus de" (today: 20 000). It has no date.
 > 3. Book titles stay in English, in italics.
 > 4. The text uses plain spaces. The build applies French typography: a narrow no-break space before `: ; ? !` and in thousands.
 
@@ -63,7 +63,7 @@ Page : `/fr/a-propos/`. Maquette : `documentation/design/mockups/src/about.html`
 - values.eyebrow: Ce qui compte pour moi
 - values.title: Neuf choses auxquelles je tiens
 - value-1.title: Partager ce que j'apprends
-- value-1.text: Environ {public-notes} de mes notes sont publiques sur notes.dsebastien.net, et mes plugins de la communauté Obsidian sont open source.
+- value-1.text: Plus de {publicNotesPlain} de mes notes sont publiques sur notes.dsebastien.net, et mes plugins de la communauté Obsidian sont open source.
 - value-2.title: Apprendre toute sa vie
 - value-2.text: La PKM Library est née de ma propre étude de marché.
 - value-3.title: Être moi-même

@@ -4,7 +4,7 @@ Page: `/about/`. Mockup: `documentation/design/mockups/src/about.html`. Same lab
 
 > Notes for the developer
 > 1. A date in parentheses after a number, for example "(16 Dec 2026)", renders as the `asof` span of the mockup. Numbers and dates come from the `numbers` data file; the text here shows their values of today.
-> 2. `{public-notes}` is computed at each build from the notes website (today: 20K). It has no date.
+> 2. `{publicNotes}` is computed at each build from the notes website, rounded down, with a plus sign (today: 20K+). It has no date.
 > 3. Book titles are in italics.
 
 ## meta
@@ -62,7 +62,7 @@ Page: `/about/`. Mockup: `documentation/design/mockups/src/about.html`. Same lab
 - values.eyebrow: What I care about
 - values.title: Nine things I hold to
 - value-1.title: Sharing what I learn
-- value-1.text: About {public-notes} of my notes are public on notes.dsebastien.net, and my community plugins for Obsidian are open source.
+- value-1.text: I've made {publicNotes} of my notes public on notes.dsebastien.net, and my community plugins for Obsidian are open source.
 - value-2.title: Learning for life
 - value-2.text: The PKM Library started as my own market research.
 - value-3.title: Being myself

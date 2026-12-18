@@ -59,7 +59,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - sponsor.stat-2.value: 570+ (data, not confirmed yet)
 - sponsor.stat-2.label: Knowii Community members
 - sponsor.stat-2.date: 18 Dec 2026 (data)
-- sponsor.stat-3.value: 20K (data)
+- sponsor.stat-3.value: {publicNotes} (data)
 - sponsor.stat-3.label: public notes on notes.dsebastien.net
 - sponsor.stat-3.date: computed at each build
 - sponsor.reach.text: My readers care about knowledge management, Obsidian, AI and knowledge work.

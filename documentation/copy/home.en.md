@@ -130,7 +130,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - about.title: 20 years in IT, and a lot of notes
 - about.lead: I've been a developer, an architect, a team leader and an IT security expert. Since 2020, I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management.
 - value-1.title: Sharing what I learn
-- value-1.text: About 20,000 of my notes are public.
+- value-1.text: I've made {publicNotes} of my notes public.
 - value-2.title: Systems over willpower
 - value-2.text: The Obsidian Starter Kit is the system I use myself.
 - value-3.title: Control over your own information

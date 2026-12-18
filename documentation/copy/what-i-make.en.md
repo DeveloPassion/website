@@ -99,7 +99,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - family-5.intro: Where my work lives on the web. Most of it is free to read.
 - item.dsebastien-net: My main site: articles, the newsletter and news.
 - item.notes-site: My public notes, published from my Obsidian vault.
-- item.notes-site.asof: about {n} notes · {date} (data: computed at each build)
+- item.notes-site.asof: {publicNotes} notes · {date} (data: computed at each build)
 - item.concepts-site: Concepts, mental models and frameworks, one card each.
 - item.concepts-site.asof: {n} concepts · {date} (data)
 - item.tools-site: The tools, plugins and utilities that I built.
