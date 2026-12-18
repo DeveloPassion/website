@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { defineConfig } from 'astro/config'
 import { dataCheck } from './src/integrations/data-check.ts'
 import { notFoundPages } from './src/integrations/not-found-pages.ts'
+import { paletteDataModules } from './src/integrations/palette-data.ts'
 import { SITE_ORIGIN } from './src/site.ts'
 
 export default defineConfig({
@@ -22,5 +23,6 @@ export default defineConfig({
     // A text of a data file without one of its languages stops the dev server and the build.
     // The French not found page becomes `fr/404.html`, which the host serves under `/fr/`.
     integrations: [dataCheck(), notFoundPages()],
-    vite: { plugins: [tailwindcss()] }
+    // The entries of the command palette, one module for each language.
+    vite: { plugins: [tailwindcss(), paletteDataModules()] }
 })
