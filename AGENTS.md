@@ -18,7 +18,7 @@ This repository holds the source of developassion.be, the company website of Dev
 ## Stack
 
 - Astro (static output), TypeScript in strict mode, plain CSS with tokens (no CSS framework), Bun.
-- Hosting: a Cloudflare Worker with static assets. `wrangler.jsonc` is for a local run only: no account, no route, no deploy settings.
+- Hosting: a Cloudflare Worker with static assets. `wrangler.jsonc` is for a local run and the weekly deploy: no account, no route; its only deploy settings turn off the `workers.dev` address and the preview URLs.
 - Exact dependency versions only (no `^` or `~`).
 
 ## Commands

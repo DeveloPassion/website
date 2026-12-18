@@ -7,6 +7,11 @@ name: Weekly rebuild
 # variable WEEKLY_DEPLOY is `true`. When a source does not answer, or a check
 # fails, the job fails and nothing is deployed: the last good version stays
 # live. GitHub runs the schedule from the default branch only.
+#
+# Two jobs. `rebuild` installs the packages of the project, builds and checks,
+# and never sees the Cloudflare secrets. `deploy` gets the built site as an
+# artifact, installs only Wrangler (the exact version of package.json), and
+# runs in the GitHub environment `production`: only it reads the secrets.
 on:
     schedule:
         # Mondays at 05:17 UTC.
@@ -36,6 +41,8 @@ jobs:
         steps:
             - name: Checkout
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
 
             - name: Setup Bun
               uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
@@ -73,8 +80,49 @@ jobs:
             - name: Tests of the built site
               run: bun run test:dist
 
-            - name: Deploy
+            # The built site and the snapshot it was built with: the Worker
+            # bundles the data files, which read that snapshot. `.well-known/`
+            # is hidden, hence `include-hidden-files`.
+            - name: Keep the built site for the deploy
               if: ${{ vars.WEEKLY_DEPLOY == 'true' }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: site
+                  path: |
+                      dist
+                      src/sources/snapshot.json
+                  include-hidden-files: true
+                  if-no-files-found: error
+                  retention-days: 3
+
+    deploy:
+        needs: rebuild
+        if: ${{ vars.WEEKLY_DEPLOY == 'true' }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        # Created and protected by the owner (README, section Weekly rebuild).
+        environment: production
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            # Wrangler has a `node` shebang.
+            - name: Setup Node
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Get the built site
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: site
+                  path: .
+
+            # No `bun install`: no package of the project runs here. Wrangler
+            # alone, at the exact version of package.json.
+            - name: Deploy
               env:
                   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
                   CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -83,8 +131,12 @@ jobs:
                       echo "::error::WEEKLY_DEPLOY is true, but the secret CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing. Nothing was deployed."
                       exit 1
                   fi
+                  WRANGLER_VERSION=$(node -p "require('./package.json').devDependencies.wrangler")
+                  if ! printf '%s' "$WRANGLER_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+                      echo "::error::package.json has no exact version of wrangler ($WRANGLER_VERSION). Nothing was deployed."
+                      exit 1
+                  fi
                   # `--config` names the settings of the repository (main, assets, bindings) and
                   # turns off the framework detection of Wrangler; `--keep-vars` keeps the
                   # variables set in the dashboard.
-                  bunx wrangler deploy --config wrangler.jsonc --keep-vars
-
+                  npx --yes "wrangler@$WRANGLER_VERSION" deploy --config wrangler.jsonc --keep-vars

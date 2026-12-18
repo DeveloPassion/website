@@ -139,13 +139,17 @@ The snapshot is committed: it is the last good version of the sources, so that t
 
 `.github/workflows/weekly-rebuild.yml` runs each Monday at 05:17 UTC and on a manual start (Actions, "Weekly rebuild", "Run workflow"). It builds with the live sources, runs the type check, the Astro check, the tests and the tests of the built site, then deploys the Worker with its assets in one `wrangler deploy` (the settings of `wrangler.jsonc`, unchanged). When a source fails or a check fails, the job fails and nothing is deployed; GitHub mails the failure of a scheduled run to the person who last changed its schedule.
 
+The deploy is a job of its own. The job `rebuild` installs the packages of the project, builds and checks, and never sees the Cloudflare secrets; it hands `dist/` and the snapshot to the job `deploy` as an artifact. The job `deploy` installs no package of the project: it runs Wrangler alone, at the exact version of `package.json`, in the GitHub environment `production`. `wrangler.jsonc` turns off the `workers.dev` address and the preview URLs (`workers_dev` and `preview_urls` set to `false`), so the site is reachable only on the custom domain, which is attached at the switch.
+
+At the switch, the owner creates the environment `production` (Settings, Environments), limits its deployment branches to the default branch, and puts the two Cloudflare secrets in it rather than in the repository. Until then, GitHub creates the environment with no protection on the first deploy run.
+
 The deploy is off by default. The repository settings it reads (names only, none is in the repository):
 
 | Name | Kind | Holds |
 |---|---|---|
 | `WEEKLY_DEPLOY` | Variable | `true` turns the deploy on. Any other value, or none: build and checks only. |
-| `CLOUDFLARE_API_TOKEN` | Secret | A Cloudflare API token that can deploy Workers. |
-| `CLOUDFLARE_ACCOUNT_ID` | Secret | The Cloudflare account. |
+| `CLOUDFLARE_API_TOKEN` | Secret (environment `production`) | A Cloudflare API token that can deploy Workers on the one account, with no other right. |
+| `CLOUDFLARE_ACCOUNT_ID` | Secret (environment `production`) | The Cloudflare account. |
 | `ANALYTICS_ORIGIN`, `ANALYTICS_DOMAIN`, `ANALYTICS_SCRIPT_PATH`, `ANALYTICS_EVENT_PATH` | Variables | The analytics of the production build (section Analytics). |
 
 With `WEEKLY_DEPLOY` set to `true` and a secret missing, the job fails before the deploy. GitHub runs a schedule only from the default branch, so the weekly run starts when this workflow is on the default branch. GitHub also turns a schedule off after 60 days with no activity in a public repository: start it again from the Actions tab.
