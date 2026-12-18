@@ -11,7 +11,7 @@ import { CATALOG_STORE, FAMILIES, FAMILY_LINKS, type FamilyId, type Item } from 
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
 import { LOGOS, mediaKitHref, PHOTO, SOCIAL_IMAGE, TEXT_FILES } from '../data/media-kit.ts'
-import { NUMBERS } from '../data/numbers.ts'
+import { NUMBERS, numberById } from '../data/numbers.ts'
 import { PROFILE } from '../data/profile.ts'
 import { PROFILES } from '../data/profiles.ts'
 import { enabledServices, FORMATS } from '../data/services.ts'
@@ -243,7 +243,7 @@ const TOOLS: readonly Tool[] = [
                                     ? { value: members.filter((item) => item.shown !== false).reduce((sum, item) => sum + (item.units ?? 1), 0), confirmed: true }
                                     : (() => {
                                           const fact = numberFact(family.count.id, lang)
-                                          return { value: fact.value, plus: true, checked: fact.checked, confirmed: fact.confirmed }
+                                          return { value: fact.value, plus: numberById(family.count.id).plus, checked: fact.checked, confirmed: fact.confirmed }
                                       })()
                             const link = FAMILY_LINKS[family.id]
                             return {
