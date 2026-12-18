@@ -1,0 +1,8 @@
+- L'IA branchée sur ses propres notes, et pourquoi le contexte compte plus que le prompt
+- Les agents, les skills et les automatisations d'IA qui prennent en charge une partie du travail
+- Garder la maîtrise de ses données avec l'IA (local-first, sans dépendance à un outil)
+- La gestion des connaissances personnelles (PKM) pour capturer, organiser et relier ce qu'on apprend
+- Obsidian, des bases aux usages avancés
+- L'écriture comme outil de réflexion
+- Le partage des connaissances, la documentation et la pensée systémique au travail
+- La productivité zen, pour gagner en clarté et en concentration avec des systèmes simples, sans s'épuiser
