@@ -1,5 +1,20 @@
 # Contributing to developassion.be
 
+This repository holds the source of developassion.be, the company website of DeveloPassion and the entry point to all of its work. Its readers are people and AI agents.
+
+## Documentation surfaces
+
+- `README.md`: landing page. What this is and how to run it.
+- `ORIGIN.md`: the source of each part copied from another repository.
+- `GLOSSARY.md`: the domain language. Terms only, no implementation details. Created when the first term is settled.
+- `tools/README.md`: the build and check scripts.
+- `documentation/`: technical documentation for contributors and coding agents.
+  - `site-map.md`: the specification of the pages, the routes in both languages and the blocks of each page.
+  - `copy/`: the final text of each page, in English and in French (see `copy/README.md`).
+  - `design/mockups/`: the approved mockups of the pages.
+  - `adr/`: architecture decision records, `0001-slug.md`, one short paragraph each.
+  - `plans/`: specs and plans.
+
 ## Stack
 
 - Astro (static output), TypeScript in strict mode, plain CSS with tokens (no CSS framework), Bun.
