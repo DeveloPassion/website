@@ -90,11 +90,14 @@ export function parseStoreFeed(raw: unknown): StoreProduct[] {
     })
 }
 
-/** Whether an entry of the community list is mine: its repository owner or its author is one of `owners`. */
-function isMine(author: string, repo: string, owners: readonly string[]): boolean {
-    const names = owners.map((owner) => owner.toLowerCase())
+/**
+ * Whether an entry of the community list is mine: the owner of its repository
+ * is one of `owners`. The `author` field is free text that anyone can set in
+ * a plugin manifest, so it never counts.
+ */
+export function isMine(repo: string, owners: readonly string[] = PLUGIN_OWNERS): boolean {
     const owner = repo.split('/')[0]?.toLowerCase() ?? ''
-    return names.includes(owner) || names.includes(author.trim().toLowerCase())
+    return owners.some((name) => name.toLowerCase() === owner)
 }
 
 /** My plugins in the Obsidian community list (`community-plugins.json`). */
@@ -111,7 +114,7 @@ export function parsePluginList(raw: unknown, owners: readonly string[] = PLUGIN
         if (!text(id) || !text(name) || typeof author !== 'string' || typeof repo !== 'string' || !REPO.test(repo)) {
             throw new SourceError(`${at} lacks "id", "name", "author" or an "owner/repository" "repo".`)
         }
-        if (isMine(author, repo, owners)) mine.push({ id, name: name.trim(), repo })
+        if (isMine(repo, owners)) mine.push({ id, name: name.trim(), repo })
     })
     if (mine.length === 0) {
         throw new SourceError(`${where} has no plugin of ${owners.join(' or ')}: the list or its shape changed.`)
@@ -195,6 +198,9 @@ export function parseSnapshot(raw: unknown): Snapshot {
     const mine = plugins.map((plugin: unknown) => {
         if (!isRecord(plugin) || !text(plugin['id']) || !text(plugin['name']) || typeof plugin['repo'] !== 'string' || !REPO.test(plugin['repo'])) {
             throw new SourceError(`${where} has a plugin without "id", "name" or "repo".`)
+        }
+        if (!isMine(plugin['repo'])) {
+            throw new SourceError(`${where} has the plugin ${plugin['repo']}, whose owner is not ${PLUGIN_OWNERS.join(' or ')}.`)
         }
         return { id: plugin['id'], name: plugin['name'], repo: plugin['repo'] }
     })

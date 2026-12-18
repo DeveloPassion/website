@@ -3,7 +3,7 @@
 
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
-import type { CatalogEntry } from '../data/catalog.ts'
+import { sourceProblems, type CatalogEntry } from '../data/catalog.ts'
 import { GITHUB_USER_URL, NOTES_LLMS_URL, PLUGIN_LIST_URL, STORE_FEED_URL } from './config.ts'
 import { fetchSources, type Fetch } from './fetch.ts'
 import { mergeCatalog } from './merge.ts'
@@ -60,12 +60,8 @@ describe('parsers', () => {
         expect(() => parseStoreFeed({ products: [{ id: 'a', href: 'https://a.example', mainCategory: 'x' }] })).toThrow('"name"')
     })
 
-    test('the community list gives my plugins, by repository owner or by author', () => {
-        expect(plugins.map((plugin) => plugin.repo)).toEqual([
-            'dsebastien/obsidian-update-time',
-            'knowii-oss/obsidian-knowii-community',
-            'elsewhere/obsidian-by-author'
-        ])
+    test('the community list gives my plugins, by repository owner only: the author field never matches', () => {
+        expect(plugins.map((plugin) => plugin.repo)).toEqual(['dsebastien/obsidian-update-time', 'knowii-oss/obsidian-knowii-community'])
         expect(() => parsePluginList({ plugins: [] })).toThrow('not a list')
         expect(() => parsePluginList([{ id: 'x', name: 'X', author: 'A' }])).toThrow('"repo"')
         expect(() => parsePluginList([{ id: 'x', name: 'X', author: 'A', repo: 'a/x' }])).toThrow('no plugin of dsebastien or knowii-oss')
@@ -101,6 +97,14 @@ describe('parsers', () => {
         expect(() => parseSnapshot({ ...SNAPSHOT, fetchedAt: 'today' })).toThrow('fetchedAt')
         expect(() => parseSnapshot({ ...SNAPSHOT, publicNotes: -1 })).toThrow('publicNotes')
         expect(() => parseSnapshot({ ...SNAPSHOT, store: [{ id: 'a' }] })).toThrow('store product')
+        expect(() => parseSnapshot({ ...SNAPSHOT, plugins: [{ id: 'x', name: 'X', repo: 'someone/obsidian-x' }] })).toThrow('someone/obsidian-x')
+    })
+
+    test('every plugin of the committed snapshot is under one of the two owners, and every catalog plugin resolves', () => {
+        const owners = new Set(SNAPSHOT.plugins.map((plugin) => plugin.repo.split('/')[0]))
+        expect([...owners].sort()).toEqual(['dsebastien', 'knowii-oss'])
+        expect(parsePluginList(SNAPSHOT.plugins.map((plugin) => ({ ...plugin, author: '' })))).toHaveLength(SNAPSHOT.plugins.length)
+        expect(sourceProblems().errors).toEqual([])
     })
 })
 
@@ -123,8 +127,38 @@ describe('merge rules', () => {
         expect(items.some((item) => 'from' in item)).toBe(false)
         // An entry that keeps its own name: the link still comes from the feed.
         expect(items.find((item) => item.id === 'free-guide')).toMatchObject({ name: 'Guide', href: 'https://www.dsebastien.net/free-guide/' })
-        // The plugin found by its author only is not in the catalog: a warning with its name.
-        expect(warnings).toEqual([expect.stringContaining('"By Author" (elsewhere/obsidian-by-author)')])
+        // The plugin whose author field only is mine is not mine: no warning for it.
+        expect(warnings).toEqual([])
+    })
+
+    test('a plugin of another owner with the same repository name does not replace a catalog plugin', () => {
+        const list = parsePluginList([
+            { id: 'update-time', name: 'Update Time', author: 'Sébastien Dubois', repo: 'dsebastien/obsidian-update-time' },
+            { id: 'update-time-2', name: 'Update Time 2', author: 'dsebastien', repo: 'someone/obsidian-update-time' },
+            { id: 'knowii-community', name: 'Knowii Community', author: 'dsebastien', repo: 'knowii-oss/obsidian-knowii-community' }
+        ])
+        expect(list.map((plugin) => plugin.repo)).toEqual(['dsebastien/obsidian-update-time', 'knowii-oss/obsidian-knowii-community'])
+        const { items, errors } = mergeCatalog(ENTRIES, {
+            store,
+            plugins: [...list, { id: 'update-time-2', name: 'Update Time 2', repo: 'someone/obsidian-update-time' }]
+        })
+        expect(errors).toEqual([])
+        expect(items.find((item) => item.id === 'obsidian-update-time')).toMatchObject({
+            name: 'Update Time',
+            href: 'https://github.com/dsebastien/obsidian-update-time'
+        })
+    })
+
+    test('two plugins with the same key, or one repository name under both owners, stop the build and name both entries', () => {
+        const first = { id: 'update-time', name: 'Update Time', repo: 'dsebastien/obsidian-update-time' }
+        const others = plugins.filter((plugin) => plugin.repo !== first.repo)
+        const twice = mergeCatalog(ENTRIES, { store, plugins: [...others, first, { id: 'other-id', name: 'Other', repo: 'DSebastien/obsidian-update-time' }] })
+        expect(twice.errors).toEqual([expect.stringMatching(/dsebastien\/obsidian-update-time.*"update-time".*"other-id"/u)])
+        const both = mergeCatalog(ENTRIES, {
+            store,
+            plugins: [...plugins, { id: 'knowii-update-time', name: 'Knowii Update Time', repo: 'knowii-oss/obsidian-update-time' }]
+        })
+        expect(both.errors).toEqual([expect.stringMatching(/"obsidian-update-time".*dsebastien\/obsidian-update-time.*knowii-oss\/obsidian-update-time/u)])
     })
 
     test('a feed id that the catalog does not know stops the build and says what to add', () => {

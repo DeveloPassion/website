@@ -6,14 +6,18 @@
 //    not launched until it is in the data of this site. A store item that
 //    left the feed is dropped from the site, with a warning.
 // 2. A plugin takes its name and its link from the Obsidian community list,
-//    by repository name. A catalog plugin that left the list is an error. A
-//    plugin of the list that the catalog does not know is a warning.
+//    by `owner/repository`, where the owner is one of `PLUGIN_OWNERS` and the
+//    repository name is the id of the catalog entry. The same key twice, or
+//    the same repository name under two owners, is an error that names both
+//    entries. A catalog plugin that left the list is an error. A plugin of
+//    the list that the catalog does not know is a warning.
 // 3. Only feed ids make store links: an entry of the repository that is in
 //    the feed, or that links a product page of the store, is an error.
 // This module runs in the build, the tests and the Worker: no Node module.
 
 import type { CatalogEntry, Item } from '../data/catalog.ts'
-import type { Snapshot } from './parse.ts'
+import { PLUGIN_OWNERS } from './config.ts'
+import type { CommunityPlugin, Snapshot } from './parse.ts'
 
 export interface MergeResult {
     readonly items: readonly Item[]
@@ -27,11 +31,32 @@ const STORE_PRODUCT_PAGE = /^https:\/\/(?:www\.)?store\.dsebastien\.net\/product
 /** The repository name of `owner/repository`. */
 const repositoryName = (repo: string): string => repo.split('/')[1] ?? repo
 
+/** The key of a plugin: `owner/repository`, in lower case (GitHub ignores the case of both). */
+const pluginKey = (repo: string): string => repo.toLowerCase()
+
+/** A plugin of the list in an error message. */
+const describePlugin = (plugin: CommunityPlugin): string => `"${plugin.id}" (${plugin.repo})`
+
 export function mergeCatalog(entries: readonly CatalogEntry[], sources: Pick<Snapshot, 'store' | 'plugins'>): MergeResult {
     const errors: string[] = []
     const warnings: string[] = []
     const products = new Map(sources.store.map((product) => [product.id, product]))
-    const plugins = new Map(sources.plugins.map((plugin) => [repositoryName(plugin.repo), plugin]))
+    const plugins = new Map<string, CommunityPlugin>()
+    for (const plugin of sources.plugins) {
+        const key = pluginKey(plugin.repo)
+        const first = plugins.get(key)
+        if (first === undefined) {
+            plugins.set(key, plugin)
+        } else {
+            errors.push(`The Obsidian community list has the repository ${key} twice: ${describePlugin(first)} and ${describePlugin(plugin)}.`)
+        }
+    }
+    /** The plugins of the list for a catalog id: its repository name under each owner. */
+    const pluginsOf = (id: string): CommunityPlugin[] =>
+        PLUGIN_OWNERS.flatMap((owner) => {
+            const plugin = plugins.get(pluginKey(`${owner}/${id}`))
+            return plugin === undefined ? [] : [plugin]
+        })
     const known = new Set<string>()
 
     const items: Item[] = []
@@ -54,10 +79,17 @@ export function mergeCatalog(entries: readonly CatalogEntry[], sources: Pick<Sna
             items.push({ ...rest, name: entry.name ?? product.name, href: product.href })
         } else if (entry.from === 'obsidian') {
             const { from: _from, ...rest } = entry
-            const plugin = plugins.get(entry.id)
+            const found = pluginsOf(entry.id)
+            const plugin = found[0]
             if (plugin === undefined) {
                 errors.push(
                     `The plugin "${entry.id}" of ${CATALOG} is not in the Obsidian community list any more: remove it from ${CATALOG}, or check its repository name.`
+                )
+                continue
+            }
+            if (found.length > 1) {
+                errors.push(
+                    `The plugin "${entry.id}" of ${CATALOG} matches more than one repository of the Obsidian community list: ${found.map((match) => match.repo).join(' and ')} (${found.map(describePlugin).join(' and ')}).`
                 )
                 continue
             }
@@ -87,8 +119,8 @@ export function mergeCatalog(entries: readonly CatalogEntry[], sources: Pick<Sna
             )
         }
     }
-    for (const [repo, plugin] of plugins) {
-        if (!known.has(repo)) {
+    for (const plugin of plugins.values()) {
+        if (!known.has(repositoryName(plugin.repo))) {
             warnings.push(
                 `The Obsidian community list has the plugin "${plugin.name}" (${plugin.repo}) that ${CATALOG} does not know: add it with from: 'obsidian' and its line.`
             )

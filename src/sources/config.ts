@@ -10,7 +10,7 @@ export const STORE_FEED_URL = 'https://www.store.dsebastien.net/products-light.j
 export const PLUGIN_LIST_URL =
     'https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-plugins.json'
 
-/** The owners of my plugins in that list: the owner of the repository, or the `author` field. */
+/** The owners of my plugins in that list: the owner of the repository. The free-text `author` field never counts. */
 export const PLUGIN_OWNERS: readonly string[] = ['dsebastien', 'knowii-oss']
 
 /** The GitHub account whose public repositories the site counts. */

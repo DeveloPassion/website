@@ -115,7 +115,7 @@ Some names, links and numbers come from other sites, read once at each build (se
 | Source | What the site takes from it |
 |---|---|
 | The store feed, `https://www.store.dsebastien.net/products-light.json` | The name and the link of each store item, by id. No price is read. |
-| The Obsidian community plugin list (`community-plugins.json` of `obsidianmd/obsidian-releases`) | The name and the link of each plugin (by repository name, for the owners `dsebastien` and `knowii-oss`), and the count of plugins. |
+| The Obsidian community plugin list (`community-plugins.json` of `obsidianmd/obsidian-releases`) | The name and the link of each plugin whose repository owner is `dsebastien` or `knowii-oss` (by `owner/repository`; the free-text `author` field never counts), and the count of plugins. |
 | The GitHub API, `https://api.github.com/users/dsebastien` | The count of public repositories. One request for each build, with a plain `User-Agent`, and the token of the job in GitHub Actions (`GITHUB_TOKEN`) when there is one. |
 | `https://notes.dsebastien.net/llms.txt` | The count of public notes: the sum of its indexes by note type. |
 
@@ -124,7 +124,7 @@ Some names, links and numbers come from other sites, read once at each build (se
 The rules. When a source does not answer or its shape is wrong, `bun run build` stops with a message that names the source, keeps the snapshot as it was, and nothing is deployed: the last good version of the site stays live. The same holds for these errors of the merge:
 
 1. A feed id that the catalog does not know: the message says what to add. A new product is not launched until it is in the data of this site.
-2. A catalog plugin that left the community list.
+2. A catalog plugin that left the community list, the same `owner/repository` twice in the list, or one repository name under both owners: the message names both entries.
 3. An item that is not from the store but holds a feed id or links a product page of the store: only feed ids make store links.
 
 These are warnings: a store item that left the feed (the site leaves it out, and the links to it), and a plugin of the list that the catalog does not know (it counts in the number of plugins, but has no line yet).
