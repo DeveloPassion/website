@@ -98,7 +98,7 @@ const PAGES: readonly PageId[] = [
  * A catalog item that is also a service: it shows only when its service is
  * switched on (rule 6 of `AGENTS.md`).
  */
-const SERVICE_ITEMS: Readonly<Record<string, Service['id']>> = { 'pkm-coaching': 'pkm-coaching' }
+export const SERVICE_ITEMS: Readonly<Record<string, Service['id']>> = { 'pkm-coaching': 'pkm-coaching' }
 
 function pageName(id: PageId, ui: UiLabels): string {
     const nav: Readonly<Record<string, string>> = ui.nav

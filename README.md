@@ -74,6 +74,39 @@ The script is the `manual` variant: each page sends its own page view (`src/anal
 
 The form of the footer subscribes a reader to the newsletter of `https://www.dsebastien.net` (Ghost), as the notes website does: an integrity token from its members API, then the signup with that token (`src/newsletter/signup.ts`). Ghost sends a mail that the reader must confirm. The form checks the address first, then shows "sending", the success or the error in a live region in the place of the hint (`src/newsletter/form.ts`); the messages come from `src/i18n/ui.ts`. Without JavaScript the form opens the newsletter page of dsebastien.net; its field has no name, so the address never goes into an address bar. `bun test src/newsletter` checks it with a fake network: never post a real address to the live service from a test or a trial.
 
+## For AI agents
+
+The site is the source of truth about the company for AI agents too (target: level 4 of https://isitagentready.com/). Everything below comes from the data files and the page dictionaries, at build time (`src/integrations/agent-files.ts` writes the files into `dist/`), and from the same modules in the Worker (`worker/worker.ts`).
+
+| URL | What it is |
+|---|---|
+| `/robots.txt` | One group for every crawler, `Content-Signal: search=yes, ai-input=yes, ai-train=yes`, the sitemap. |
+| `/sitemap.xml` | Every page in both languages, each with its `hreflang` alternates and `x-default`. |
+| `/llms.txt` | The index for language models, in English then in French. The footer links to it ("For AI agents"). |
+| `<page path>index.md` | The Markdown form of each page (`/about/index.md`, `/fr/a-propos/index.md`), from the same dictionaries and data as the page. A page asked for with `Accept: text/markdown` answers it, with `Vary: Accept`. Each page declares it with `<link rel="alternate" type="text/markdown">`. |
+| `Link` header of each page | The Markdown form, `llms.txt` (`describedby`), the sitemap and the API catalog. |
+| JSON-LD in each page | The organization (`https://developassion.be/#organization`), the person, the web site, the page with its breadcrumb, the services that are on. A data block: the content security policy needs no exception. |
+| `/mcp` | The MCP endpoint: Streamable HTTP, stateless, read-only, no sign-in, 60 requests a minute for each client. |
+| `/mcp/server-card`, `/.well-known/mcp/server-card.json` | The server card (SEP-2127), with the fields that scanners read. |
+| `/.well-known/api-catalog` | The API catalog (RFC 9727, `application/linkset+json`), listing `/mcp`. |
+| `/.well-known/ai-catalog.json` | The AI catalog, listing the server card, `llms.txt` and the sitemap. |
+
+Rules for every file for agents (`src/agents/sources.ts`): a service whose switch is off is nowhere; an open `[NEED]` fact is left out; a number or a line with `confirmed: false` is never given as a fact (the Markdown form marks it "not confirmed", `/mcp` gives it with `"confirmed": false` and a notice, `llms.txt` and the structured data leave it out). `bun test src/agents worker` checks them.
+
+The tools of `/mcp`, each with `lang` (`en` or `fr`): `get_profile`, `list_services`, `list_catalog` (optional `family`), `search_catalog` (`query`), `get_media_kit`, `get_contact`, `list_pages`. The endpoint serves the revision 2026-07-28 (per-request `_meta`, `server/discover`) and the legacy revisions 2025-11-25, 2025-06-18 and 2025-03-26 (`initialize`). Try it after `bun run build` and `bun run preview`:
+
+```sh
+curl -s http://localhost:8787/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25","capabilities":{},"clientInfo":{"name":"curl","version":"1"}}}'
+curl -s http://localhost:8787/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":2,"method":"tools/list"}'
+curl -s http://localhost:8787/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"search_catalog","arguments":{"query":"obsidian","lang":"fr"}}}'
+curl -s -H 'Accept: text/markdown' http://localhost:8787/fr/a-propos/
+```
+
+The dev server (`bun run dev`) does not have these files: they are written after the build.
+
 ## Fixed files
 
 The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes: `tests/fixed-files.spec.ts` compares their SHA-256 hashes. `.well-known/security.txt` must have an `Expires` date less than one year ahead: `bun run test:dist` fails when the date is not later than the build, and prints a warning when fewer than 60 days are left. Then set a new date.
@@ -90,6 +123,8 @@ The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes
 | `src/styles/` | The tokens, the Aurora and Signal themes, the components. |
 | `src/components/`, `src/layouts/`, `src/pages/` | The pages. |
 | `public/` | Files served as they are: the terms PDF files, `.well-known/`, the icons. |
+| `src/agents/` | The files for agents: robots, sitemap, `llms.txt`, the Markdown form of each page, the structured data, the discovery documents and the tools of `/mcp`. |
+| `worker/` | The Worker: Markdown negotiation, `Link` headers, the moved paths, `/mcp`, the media types of the discovery files. |
 | `wrangler.jsonc` | The Worker settings for a local run. |
 
 ## Command palette

@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config'
+import { agentFilesIntegration } from './src/integrations/agent-files.ts'
 import { dataCheck } from './src/integrations/data-check.ts'
 import { notFoundPages } from './src/integrations/not-found-pages.ts'
 import { paletteDataModules } from './src/integrations/palette-data.ts'
@@ -17,7 +18,8 @@ export default defineConfig({
     // A text of a data file without one of its languages stops the dev server and the build.
     // The French not found page becomes `fr/404.html`, which the host serves under `/fr/`.
     // `dist/_headers` gets the hash of the head script and the analytics origin.
-    integrations: [dataCheck(), notFoundPages(), securityHeaders()],
+    // The files for agents (robots, sitemap, llms.txt, Markdown forms, discovery) are written last.
+    integrations: [dataCheck(), notFoundPages(), securityHeaders(), agentFilesIntegration()],
     vite: {
         // The entries of the command palette, one module for each language.
         plugins: [paletteDataModules()],

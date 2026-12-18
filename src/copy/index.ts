@@ -3,6 +3,7 @@
 
 import type { Lang } from '../i18n/lang.ts'
 import { ABOUT_COPY } from './about.ts'
+import { AGENTS_COPY } from './agents.ts'
 import { ACCESSIBILITY_COPY } from './accessibility.ts'
 import { CONTACT_COPY } from './contact.ts'
 import { HOME_COPY } from './home.ts'
@@ -31,5 +32,6 @@ export const COPY: Readonly<Record<string, Readonly<Record<Lang, unknown>>>> = {
     'work-with-me': WORK_WITH_ME_COPY,
     services: SERVICES_COPY,
     contact: CONTACT_COPY,
-    support: SUPPORT_COPY
+    support: SUPPORT_COPY,
+    agents: AGENTS_COPY
 }

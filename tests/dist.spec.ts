@@ -262,3 +262,46 @@ describe('security.txt', () => {
         }
     })
 })
+
+describe('files for agents', () => {
+    test.each(PAGES.map((page) => [page.path, page] as const))('%s: its Markdown form is built and declared, with structured data and the Open Graph image', (_path, page) => {
+        const html = read(page.file)
+        const markdown = tags(html, 'link').filter((link) => link['rel'] === 'alternate' && link['type'] === 'text/markdown')
+        expect(markdown.map((link) => link['href'])).toEqual([`${SITE_ORIGIN}${page.path}index.md`])
+        expect(existsSync(join(DIST, `${page.path}index.md`))).toBe(true)
+        expect(read(`${page.path}index.md`)).toContain(`url: "${SITE_ORIGIN}${page.path}"`)
+        const blocks = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gu)].map(([, body = '']) => body)
+        expect(blocks).toHaveLength(1)
+        expect(JSON.stringify(JSON.parse(blocks[0] ?? '{}'))).toContain(`"@id":"${SITE_ORIGIN}/#organization"`)
+        const meta = Object.fromEntries(
+            tags(html, 'meta')
+                .filter((tag) => tag['property'] !== undefined || tag['name'] !== undefined)
+                .map((tag) => [tag['property'] ?? tag['name'], tag['content']])
+        )
+        expect(meta['og:image']).toBe(`${SITE_ORIGIN}/images/developassion-open-graph-1200x630.png`)
+        expect(meta['og:image:width']).toBe('1200')
+        expect(meta['og:image:height']).toBe('630')
+        expect(meta['og:image:alt']?.length).toBeGreaterThan(10)
+        expect(meta['twitter:card']).toBe('summary_large_image')
+        expect(existsSync(join(DIST, 'images', 'developassion-open-graph-1200x630.png'))).toBe(true)
+    })
+
+    test('robots.txt, sitemap.xml, llms.txt, the API catalog, the server card and the AI catalog are built', () => {
+        expect(read('/robots.txt')).toContain('Content-Signal: search=yes, ai-input=yes, ai-train=yes')
+        expect(read('/robots.txt')).toContain(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`)
+        expect(read('/sitemap.xml').match(/<url>/gu)?.length).toBe(PAGES.length)
+        expect(read('/llms.txt').startsWith('# DeveloPassion')).toBe(true)
+        const catalog = JSON.parse(read('/.well-known/api-catalog')) as { linkset: { anchor: string }[] }
+        expect(catalog.linkset.map((entry) => entry.anchor)).toContain(`${SITE_ORIGIN}/mcp`)
+        for (const path of ['/mcp/server-card', '/.well-known/mcp/server-card.json']) {
+            expect((JSON.parse(read(path)) as { serverInfo: { name: string } }).serverInfo.name).toBe('be.developassion/site')
+        }
+        expect((JSON.parse(read('/.well-known/ai-catalog.json')) as { entries: unknown[] }).entries.length).toBeGreaterThan(0)
+    })
+
+    test('the footer links to llms.txt on every page', () => {
+        for (const page of PAGES) {
+            expect(tags(read(page.file), 'a').some((a) => a['href'] === '/llms.txt'), page.path).toBe(true)
+        }
+    })
+})

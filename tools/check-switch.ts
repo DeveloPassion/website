@@ -75,13 +75,20 @@ export function parseArgs(argv: string[]): Args {
     }
     try {
         const u = new URL(args.target)
-        if (u.protocol !== 'https:') throw new Error('not https')
+        if (u.protocol !== 'https:' && !(u.protocol === 'http:' && isLocalHost(u.hostname))) throw new Error('not https')
         args.target = u.origin
     } catch {
-        throw new Error(`--target must be an https URL, got: ${args.target}`)
+        throw new Error(`--target must be an https URL, or http on localhost, got: ${args.target}`)
     }
     return args
 }
+
+/** A host of the local machine: `bun run preview` serves the built site there over http. */
+export function isLocalHost(hostname: string): boolean {
+    return hostname === 'localhost' || hostname === '127.0.0.1' || hostname === '[::1]'
+}
+
+export const LOCAL_HOST_REASON = 'a local run is not served by Cloudflare'
 
 export function sha256Hex(data: Uint8Array | string): string {
     return createHash('sha256').update(data).digest('hex')
@@ -456,6 +463,7 @@ async function runChecks(args: Args): Promise<CheckResult[]> {
     // 11
     out.push(
         await afterOnly(11, 'Served by Cloudflare, not Netlify', async () => {
+            if (isLocalHost(host)) return skip(11, 'Served by Cloudflare, not Netlify', LOCAL_HOST_REASON)
             const r = await http(`${base}/`, { method: 'HEAD' })
             const c = fromCloudflareNotNetlify(r.headers)
             return result(11, 'Served by Cloudflare, not Netlify', c.ok, c.reason)
