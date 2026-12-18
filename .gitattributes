@@ -21,3 +21,15 @@
 *.xml   text eol=lf
 
 # - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - -
+*.astro text eol=lf
+*.jsonc text eol=lf
+*.lock  text eol=lf
+*.mjs   text eol=lf
+*.svg   text eol=lf
+*.yml   text eol=lf
+
+# Binary files: never touched.
+*.pdf   binary
+*.jpg   binary
+*.png   binary
+*.woff2 binary
