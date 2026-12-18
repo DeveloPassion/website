@@ -1,12 +1,14 @@
-// The labels of the shared parts (header, footer, controls) in each
-// language. The French dictionary has the type of the English one, so the
-// compiler refuses a missing or an extra key; the data check and the tests
-// compare the keys too. `{name}` marks a value that the code puts in.
+// The labels of the shared parts (header, phone menu, footer, controls,
+// command palette) in each language: the final copy of
+// `documentation/copy/shell.*.md`. The French dictionary has the type of the
+// English one, so the compiler refuses a missing or an extra key; the data
+// check and the tests compare the keys too. `{name}` marks a value that the
+// code puts in. Names, links and numbers come from the data files.
 
 import type { Lang } from './lang.ts'
 
 const en = {
-    skip: 'Skip to the content',
+    skip: 'Skip to content',
     nav: {
         label: 'Main',
         'work-with-me': 'Work with me',
@@ -29,8 +31,8 @@ const en = {
         searchShortcut: 'Ctrl K',
         menu: 'Menu',
         theme: 'Theme',
-        toLight: 'Switch to the light mode',
-        toDark: 'Switch to the dark mode',
+        toLight: 'Switch to light mode',
+        toDark: 'Switch to dark mode',
         language: 'Language'
     },
     actions: {
@@ -48,7 +50,7 @@ const en = {
     footer: {
         label: 'Footer',
         profiles: 'Profiles',
-        line: 'The company of Sébastien Dubois: AI adoption, knowledge management, and the Knowii family of products.',
+        line: 'DeveloPassion is my company: AI adoption, knowledge management, and Knowii, my family of products.',
         newsletter: {
             label: 'Get my newsletter',
             placeholder: 'you@example.com',
@@ -64,8 +66,56 @@ const en = {
         links: {
             learningPaths: 'Learning paths',
             store: 'Store',
-            now: 'What I do now',
+            agents: 'For AI agents',
+            now: "What I'm doing now",
             sponsor: 'Sponsor my open source work'
+        }
+    },
+    /** The command palette: its strings are here for the step that builds it. */
+    palette: {
+        label: 'Search',
+        input: 'Search pages, products and links',
+        list: 'Search',
+        results: 'results',
+        empty: 'No match. Try another word.',
+        keys: {
+            moveKey: '↑↓',
+            move: 'to move',
+            openKey: 'Enter',
+            open: 'to open',
+            closeKey: 'Esc',
+            close: 'to close'
+        },
+        groups: {
+            pages: 'Pages',
+            work: 'Work with me',
+            make: 'What I make',
+            actions: 'Actions'
+        },
+        doors: {
+            'feature-me': 'Feature me',
+            'sponsor-or-deal': 'Sponsor me or make a deal',
+            partner: 'Partner with me'
+        },
+        families: {
+            products: 'Products',
+            'free-resources': 'Free resources',
+            courses: 'Courses',
+            books: 'Books',
+            sites: 'Sites',
+            newsletter: 'Newsletter',
+            community: 'Community',
+            plugins: 'Plugins',
+            'open-source': 'Open source'
+        },
+        actions: {
+            write: 'Write to me',
+            book: 'Book a call',
+            bookHint: '{minutes} minutes',
+            language: 'Lire ce site en français',
+            languageHint: 'FR',
+            theme: 'Switch the theme',
+            themeHint: 'Aurora or Signal'
         }
     },
     placeholder: 'This page comes in a later step of the new site. Until then, write to me.'
@@ -76,7 +126,7 @@ export type UiLabels = typeof en
 const fr: UiLabels = {
     skip: 'Aller au contenu',
     nav: {
-        label: 'Principale',
+        label: 'Navigation principale',
         'work-with-me': 'Travailler avec moi',
         services: 'Services',
         'what-i-make': 'Ce que je crée',
@@ -102,7 +152,7 @@ const fr: UiLabels = {
         language: 'Langue'
     },
     actions: {
-        write: "M'écrire",
+        write: 'Écrivez-moi',
         book: 'Réserver un appel'
     },
     period: {
@@ -116,7 +166,7 @@ const fr: UiLabels = {
     footer: {
         label: 'Pied de page',
         profiles: 'Profils',
-        line: "L'entreprise de Sébastien Dubois : adoption de l'IA, gestion des connaissances et la famille de produits Knowii.",
+        line: "DeveloPassion est mon entreprise : adoption de l'IA, gestion des connaissances, et Knowii, ma famille de produits.",
         newsletter: {
             label: 'Recevoir ma newsletter (en anglais)',
             placeholder: 'vous@exemple.com',
@@ -132,11 +182,58 @@ const fr: UiLabels = {
         links: {
             learningPaths: "Parcours d'apprentissage",
             store: 'Boutique',
+            agents: 'Pour les agents IA',
             now: 'Ce que je fais en ce moment',
             sponsor: 'Soutenir mon travail open source'
         }
     },
-    placeholder: "Cette page arrive dans une prochaine étape du nouveau site. En attendant, écrivez-moi."
+    palette: {
+        label: 'Rechercher',
+        input: 'Rechercher des pages, des produits et des liens',
+        list: 'Rechercher',
+        results: 'résultats',
+        empty: 'Aucun résultat. Essayez un autre mot.',
+        keys: {
+            moveKey: '↑↓',
+            move: 'pour se déplacer',
+            openKey: 'Entrée',
+            open: 'pour ouvrir',
+            closeKey: 'Échap',
+            close: 'pour fermer'
+        },
+        groups: {
+            pages: 'Pages',
+            work: 'Travailler avec moi',
+            make: 'Ce que je crée',
+            actions: 'Actions'
+        },
+        doors: {
+            'feature-me': "M'inviter",
+            'sponsor-or-deal': 'Me sponsoriser ou proposer un partenariat',
+            partner: 'Collaborer avec moi'
+        },
+        families: {
+            products: 'Produits',
+            'free-resources': 'Ressources gratuites',
+            courses: 'Cours',
+            books: 'Livres',
+            sites: 'Sites',
+            newsletter: 'Newsletter',
+            community: 'Communauté',
+            plugins: 'Plugins',
+            'open-source': 'Open source'
+        },
+        actions: {
+            write: "M'écrire",
+            book: 'Réserver un appel',
+            bookHint: '{minutes} minutes',
+            language: 'Read this site in English',
+            languageHint: 'EN',
+            theme: 'Changer de thème',
+            themeHint: 'Aurora ou Signal'
+        }
+    },
+    placeholder: 'Cette page arrive dans une prochaine étape du nouveau site. En attendant, écrivez-moi.'
 }
 
 export const UI: Readonly<Record<Lang, UiLabels>> = { en, fr }

@@ -1,6 +1,6 @@
 // What I speak about, the three doors of "Work with me", my audiences and the
 // kinds of deal I accept. `confirmed: false` marks a line that the owner has
-// not confirmed yet (design decisions of 2026-12-18).
+// not confirmed yet (design decisions of 2026-12-18): the line still shows.
 
 import type { Text } from '../i18n/lang.ts'
 import type { AnchorId } from '../i18n/routes.ts'
@@ -52,7 +52,7 @@ export const DOORS: readonly Door[] = [
         title: { en: 'Feature me', fr: "M'inviter" },
         text: {
             en: 'A podcast, an interview, an article or an event. My topics, my bios and my photo are ready in the media kit.',
-            fr: 'Un podcast, une interview, un article ou un événement. Mes sujets, mes bios et ma photo sont prêts dans le kit presse.'
+            fr: 'Un podcast, une interview, un article ou un événement. Mes sujets, mes bios et ma photo vous attendent dans le kit presse.'
         },
         more: { en: 'Topics and media kit', fr: 'Sujets et kit presse' }
     },
@@ -63,8 +63,8 @@ export const DOORS: readonly Door[] = [
             fr: 'Me sponsoriser ou proposer un partenariat'
         },
         text: {
-            en: 'Reach my readers and the Knowii members, or offer them something worth having, like a discount for paid members.',
-            fr: "Touchez mes lecteurs et les membres de Knowii, ou offrez-leur quelque chose d'utile, comme une réduction pour les membres payants."
+            en: 'Put your offer in front of my readers and the Knowii members, or give them a deal, like a discount for paid members.',
+            fr: 'Présentez votre offre à mes lecteurs et aux membres de Knowii, ou réservez-leur un avantage, comme une réduction pour les membres payants.'
         },
         more: { en: 'Audiences and deals', fr: 'Audiences et partenariats' }
     },
@@ -72,8 +72,8 @@ export const DOORS: readonly Door[] = [
         id: 'partner',
         title: { en: 'Partner with me', fr: 'Collaborer avec moi' },
         text: {
-            en: 'Join my affiliate program, or build something with me: I work with other creators and tool makers.',
-            fr: "Rejoignez mon programme d'affiliation, ou construisons quelque chose ensemble : je travaille avec d'autres créateurs et éditeurs d'outils."
+            en: 'Join my affiliate program, or build something with me: I work with other creators and with tool makers.',
+            fr: "Rejoignez mon programme d'affiliation, ou montons un projet ensemble : je travaille avec d'autres créateurs et avec des éditeurs d'outils."
         },
         more: { en: 'Ways to partner', fr: 'Façons de collaborer' }
     }
@@ -81,8 +81,8 @@ export const DOORS: readonly Door[] = [
 
 /** Who my audiences are. */
 export const AUDIENCE: Text = {
-    en: 'People who care about knowledge management, Obsidian, AI and knowledge work.',
-    fr: "Des personnes qui s'intéressent à la gestion des connaissances, à Obsidian, à l'IA et au travail intellectuel."
+    en: 'My readers care about knowledge management, Obsidian, AI and knowledge work.',
+    fr: "Mes lecteurs s'intéressent à la gestion des connaissances, à Obsidian, à l'IA et au travail intellectuel."
 }
 
 export interface Line {
@@ -105,9 +105,9 @@ export const DEALS: readonly Line[] = [
     {
         text: {
             en: 'A discount or a perk for the paid Knowii members, in exchange for something',
-            fr: 'Une réduction ou un avantage pour les membres payants de Knowii, en échange de quelque chose'
+            fr: "Une réduction ou un avantage pour les membres payants de Knowii, en échange d'une contrepartie"
         },
-        confirmed: true
+        confirmed: false
     },
     {
         text: {
@@ -129,4 +129,15 @@ export const DEALS: readonly Line[] = [
 export const AFFILIATE_PROGRAM = {
     name: 'Knowii Affiliate Program',
     href: 'https://www.dsebastien.net/knowii-affiliate-program/'
+} as const
+
+/**
+ * The public notes of notes.dsebastien.net, for "Who you reach" on the Work
+ * with me page. The copy says that the number is computed at each build: a
+ * later step reads it from the notes website. Until then, this is the value
+ * of the copy (20K).
+ */
+export const PUBLIC_NOTES = {
+    value: 20_000,
+    href: 'https://notes.dsebastien.net'
 } as const

@@ -1,0 +1,27 @@
+/* Not found: ported from `documentation/design/mockups/pages-b.css`. Tokens only. */
+@layer components {
+    .lost {
+        padding-block: 4.5rem 3rem;
+    }
+    .lost .code {
+        font-size: clamp(4rem, 2rem + 10vw, 8rem);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        background: linear-gradient(90deg, var(--accent-text), var(--violet));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+    }
+    .lost h1 {
+        margin-top: 1rem;
+        font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+    }
+    .lost .lead {
+        margin-top: 1rem;
+    }
+    .lost-search {
+        margin-top: 3rem;
+        max-width: 44rem;
+    }
+}

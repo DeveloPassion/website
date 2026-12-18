@@ -1,0 +1,77 @@
+/*
+ * Styles shared by the pages of the shell's second row: Work with me,
+ * Services, Contact, Support and Not found. Ported from the approved
+ * mockups (`documentation/design/mockups/pages-a.css` and `pages-b.css`),
+ * with their inline styles turned into classes. Tokens only.
+ */
+@layer components {
+    /* A short page: the content stays close to the page head. */
+    .section-tight {
+        padding-top: 1.5rem;
+    }
+
+    /* A tag above the title of a card. */
+    .card .tag + h2,
+    .card .tag + h3 {
+        margin-top: 0.75rem;
+    }
+
+    /* A card title that is an h2 (the page has no h2 above the cards). */
+    .card .card-title {
+        font-size: 1.25rem;
+        line-height: 1.25;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+    }
+
+    /* The links at the bottom of a card. */
+    .card .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem 1.5rem;
+        margin-top: 1rem;
+    }
+    .card .links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        color: var(--link);
+        font-weight: 600;
+        font-size: 0.9375rem;
+        overflow-wrap: anywhere;
+    }
+    .card .links a:hover {
+        color: var(--link-hover);
+    }
+
+    /* A list of links, one for each row. */
+    .row-links li {
+        border-top: 1px solid var(--border);
+    }
+    .row-links li:first-child {
+        border-top: 0;
+    }
+    .row-links a {
+        display: grid;
+        gap: 0 1rem;
+        min-height: 2.75rem;
+        padding-block: 0.75rem;
+    }
+    @media (min-width: 40rem) {
+        .row-links a {
+            grid-template-columns: 1fr auto;
+            align-items: baseline;
+        }
+    }
+    .row-links a strong {
+        font-weight: 600;
+        transition: color var(--quick) var(--ease);
+    }
+    .row-links a span {
+        color: var(--muted);
+        font-size: 0.9375rem;
+    }
+    .row-links a:hover strong {
+        color: var(--link);
+    }
+}
