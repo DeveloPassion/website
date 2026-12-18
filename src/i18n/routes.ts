@@ -3,6 +3,8 @@
 // language switcher, the `hreflang` links and the pages read it. A new page
 // gets its row here first.
 
+import type { FamilyId } from '../data/catalog.ts'
+import type { ServiceId } from '../data/services.ts'
 import type { Lang } from './lang.ts'
 
 export interface Route {
@@ -42,6 +44,46 @@ export const ANCHORS = {
 >
 
 export type AnchorId = keyof typeof ANCHORS
+
+/**
+ * The other sections that links point to: each service and the formats on the
+ * services page, each family on the catalog page. Their ids are the same in
+ * both languages (the ids of the data files). The compiler asks for a row for
+ * each service and each family.
+ */
+export const SECTION_ANCHORS = {
+    'ai-adoption': { page: 'services' },
+    'pkm-coaching': { page: 'services' },
+    'fractional-cto': { page: 'services' },
+    software: { page: 'services' },
+    formats: { page: 'services' },
+    products: { page: 'what-i-make' },
+    'free-resources': { page: 'what-i-make' },
+    courses: { page: 'what-i-make' },
+    books: { page: 'what-i-make' },
+    sites: { page: 'what-i-make' },
+    newsletter: { page: 'what-i-make' },
+    community: { page: 'what-i-make' },
+    plugins: { page: 'what-i-make' },
+    'open-source': { page: 'what-i-make' }
+} as const satisfies Readonly<Record<ServiceId | FamilyId | 'formats', { readonly page: PageId }>>
+
+export type SectionId = keyof typeof SECTION_ANCHORS
+
+/** The id of a section on its page, in both languages. */
+export function sectionId(id: SectionId): string {
+    return id
+}
+
+/** The link to a section from its own page: `#formats`. */
+export function sectionHash(id: SectionId): string {
+    return `#${sectionId(id)}`
+}
+
+/** The link to a section from any page, in a language: `/services/#formats`. */
+export function sectionHref(id: SectionId, lang: Lang): string {
+    return `${pathOf(SECTION_ANCHORS[id].page, lang)}${sectionHash(id)}`
+}
 
 /** The not found page of each language: the host serves the nearest `404.html`. */
 export const NOT_FOUND_FILE: Readonly<Record<Lang, string>> = { en: '/404.html', fr: '/fr/404.html' }

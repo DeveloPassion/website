@@ -4,12 +4,13 @@
 // `{name}` marks a value that the page puts in.
 
 import type { Lang } from '../i18n/lang.ts'
+import { fillCopy } from './data-marks.ts'
 
 const en = {
     head: {
         eyebrow: 'What I make',
         title: 'Everything I make, on one page',
-        lead: 'Nine families. Each thing gets one line that says what it is, and a link to where it lives.'
+        lead: '{familyCount} families. Each thing gets one line that says what it is, and a link to where it lives.'
     },
     nav: {
         label: 'Families'
@@ -82,7 +83,7 @@ const fr: WhatIMakeCopy = {
     head: {
         eyebrow: 'Ce que je crée',
         title: 'Tout ce que je crée, sur une seule page',
-        lead: "Neuf familles. Chaque élément a une ligne qui dit ce qu'il est, et un lien vers l'endroit où il se trouve. La plupart sont en anglais."
+        lead: "{familyCount} familles. Chaque élément a une ligne qui dit ce qu'il est, et un lien vers l'endroit où il se trouve. La plupart sont en anglais."
     },
     nav: {
         label: 'Familles'
@@ -147,4 +148,4 @@ const fr: WhatIMakeCopy = {
     }
 }
 
-export const WHAT_I_MAKE_COPY: Readonly<Record<Lang, WhatIMakeCopy>> = { en, fr }
+export const WHAT_I_MAKE_COPY: Readonly<Record<Lang, WhatIMakeCopy>> = fillCopy({ en, fr })

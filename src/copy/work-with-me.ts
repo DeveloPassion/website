@@ -5,11 +5,12 @@
 // `{name}` marks a value that the page puts in.
 
 import type { Lang } from '../i18n/lang.ts'
+import { fillCopy } from './data-marks.ts'
 
 const en = {
     head: {
         eyebrow: 'Work with me',
-        title: 'Three ways to work with me',
+        title: '{doorCount} ways to work with me',
         lead: 'You know my work and you have a proposal. Here is what I say yes to, and how to reach me.',
         jumpLabel: 'On this page'
     },
@@ -82,7 +83,7 @@ export type WorkWithMeCopy = typeof en
 const fr: WorkWithMeCopy = {
     head: {
         eyebrow: 'Travailler avec moi',
-        title: 'Trois façons de travailler avec moi',
+        title: '{doorCount} façons de travailler avec moi',
         lead: "Vous connaissez mon travail et vous avez une proposition. Voici ce que j'accepte, et comment me joindre.",
         jumpLabel: 'Sur cette page'
     },
@@ -150,4 +151,4 @@ const fr: WorkWithMeCopy = {
     }
 }
 
-export const WORK_WITH_ME_COPY: Readonly<Record<Lang, WorkWithMeCopy>> = { en, fr }
+export const WORK_WITH_ME_COPY: Readonly<Record<Lang, WorkWithMeCopy>> = fillCopy({ en, fr })

@@ -12,9 +12,9 @@ import { HOME_BAND, numberById } from '../data/numbers.ts'
 import { PROFILE } from '../data/profile.ts'
 import { enabledServices, FORMATS, leadService } from '../data/services.ts'
 import { DOORS } from '../data/topics.ts'
-import { homeValues } from '../data/values.ts'
+import { homeValues, valueHome } from '../data/values.ts'
 import { formatMonth, formatNumber, type Lang } from '../i18n/lang.ts'
-import { anchorHref, pathOf } from '../i18n/routes.ts'
+import { anchorHref, pathOf, sectionHref } from '../i18n/routes.ts'
 import { fill } from '../i18n/ui.ts'
 import { trackEvent } from '../lib/events.ts'
 import NumberStat from './NumberStat.astro'
@@ -152,7 +152,7 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
         <div class="grid cols-3 services-more">
             {
                 others.map((service) => (
-                    <a class="card" href={`${servicesPath}#${service.id}`}>
+                    <a class="card" href={sectionHref(service.id, lang)}>
                         <h3>{service.name[lang]}</h3>
                         <p>{service.short[lang]}</p>
                     </a>
@@ -172,7 +172,7 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
         <div class="grid cols-3">
             {
                 FAMILIES.map((family) => (
-                    <a class="card tile" href={`${pathOf('what-i-make', lang)}#${family.id}`}>
+                    <a class="card tile" href={sectionHref(family.id, lang)}>
                         <div>
                             <h3>{family.name[lang]}</h3>
                             <p>{family.blurb[lang]}</p>
@@ -196,7 +196,7 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
                     homeValues().map((value) => (
                         <li>
                             <strong>{value.title[lang]}</strong>
-                            {value.home[lang]}
+                            {valueHome(value, lang)}
                         </li>
                     ))
                 }
