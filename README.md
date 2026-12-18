@@ -32,6 +32,10 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 1. The hash of the one inline script, the head script that shows the mode and the theme before the first paint. The build reads it from the built pages, and it stops when a page holds another inline script. Every other script and every style sheet is a file of the site.
 2. The origin of the analytics proxy, from the environment variable `ANALYTICS_ORIGIN` at build time (for example `ANALYTICS_ORIGIN=https://stats.example.com bun run build`). Without it, the policy names no analytics origin.
 
+## Fixed files
+
+The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes: `tests/fixed-files.spec.ts` compares their SHA-256 hashes. `.well-known/security.txt` must have an `Expires` date less than one year ahead: `bun run test:dist` fails when the date is not later than the build, and prints a warning when fewer than 60 days are left. Then set a new date.
+
 ## Structure
 
 | Path | Holds |

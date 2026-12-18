@@ -2,7 +2,7 @@
 // `bun run test:dist`. `bun run test` leaves them out, as the build comes after it.
 
 import { describe, expect, test } from 'bun:test'
-import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ROUTES } from '../src/i18n/routes.ts'
@@ -207,5 +207,21 @@ describe('internal links', () => {
             }
         }
         expect(broken).toEqual([])
+    })
+})
+
+describe('security.txt', () => {
+    // The build date: the time the build wrote the home page.
+    const built = statSync(join(DIST, 'index.html')).mtime
+    const expires = new Date(/^Expires: (.+)$/mu.exec(read('/.well-known/security.txt'))?.[1] ?? '')
+    const DAY = 24 * 60 * 60 * 1000
+
+    test('Expires is later than the build date, and less than a year after it', () => {
+        expect(expires.getTime()).toBeGreaterThan(built.getTime())
+        expect(expires.getTime() - built.getTime()).toBeLessThan(366 * DAY)
+        const left = Math.floor((expires.getTime() - built.getTime()) / DAY)
+        if (left < 60) {
+            console.warn(`security.txt expires in ${String(left)} days (${expires.toISOString()}): set a new Expires date.`)
+        }
     })
 })
