@@ -19,6 +19,7 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 | `bun run preview` | Serves `dist/` with the local Worker runtime (`wrangler dev`), with the real 404 handling and trailing slash redirects. |
 | `bun run tsc` | Type check of the TypeScript files. |
 | `bun run check` | Astro check of the `.astro` files. |
+| `bun run blockers` | Lists what must be settled before the launch: the open `[NEED: ...]` markers and the items with `confirmed: false`, each with its pages. Exits 1 while one is open. |
 | `bun run test` | The tests (`bun test`), except the tests of the built site. |
 | `bun run test:dist` | The tests of the built site (`tests/dist.spec.ts`): run it after `bun run build`. |
 
