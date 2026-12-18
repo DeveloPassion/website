@@ -128,7 +128,7 @@ Each name from a source loses its line breaks and control characters, so that it
 The rules. When a source does not answer or its shape is wrong, `bun run build` stops with a message that names the source, keeps the snapshot as it was, and nothing is deployed: the last good version of the site stays live. The same holds for these errors of the merge:
 
 1. A feed id that the catalog does not know: the message says what to add. A new product is not launched until it is in the data of this site.
-2. A catalog plugin that left the community list, the same `owner/repository` twice in the list, or one repository name under both owners: the message names both entries.
+2. A catalog plugin that left the community list; the same `owner/repository` twice in the list; or a catalog plugin whose repository name is in the list under both owners. The last two name both entries.
 3. An item that is not from the store but holds a feed id or links a product page of the store: only feed ids make store links.
 
 These are warnings: a store item that left the feed (the site leaves it out, and the links to it), and a plugin of the list that the catalog does not know (it counts in the number of plugins, but has no line yet).

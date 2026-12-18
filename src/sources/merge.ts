@@ -119,8 +119,10 @@ export function mergeCatalog(entries: readonly CatalogEntry[], sources: Pick<Sna
             )
         }
     }
+    // In lower case, as the lookup of the plugins.
+    const knownLower = new Set([...known].map((id) => id.toLowerCase()))
     for (const plugin of plugins.values()) {
-        if (!known.has(repositoryName(plugin.repo))) {
+        if (!knownLower.has(repositoryName(plugin.repo).toLowerCase())) {
             warnings.push(
                 `The Obsidian community list has the plugin "${plugin.name}" (${plugin.repo}) that ${CATALOG} does not know: add it with from: 'obsidian' and its line.`
             )

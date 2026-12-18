@@ -218,6 +218,17 @@ describe('merge rules', () => {
         })
     })
 
+    test('the case of a repository name does not matter, for the lookup and for the warning of an unknown plugin', () => {
+        const list = [
+            { id: 'update-time', name: 'Update Time', repo: 'DSebastien/Obsidian-Update-Time' },
+            { id: 'knowii-community', name: 'Knowii Community', repo: 'knowii-oss/obsidian-knowii-community' }
+        ]
+        const { items, errors, warnings } = mergeCatalog(ENTRIES, { store, plugins: list })
+        expect(errors).toEqual([])
+        expect(warnings).toEqual([])
+        expect(items.find((item) => item.id === 'obsidian-update-time')?.href).toBe('https://github.com/DSebastien/Obsidian-Update-Time')
+    })
+
     test('two plugins with the same key, or one repository name under both owners, stop the build and name both entries', () => {
         const first = { id: 'update-time', name: 'Update Time', repo: 'dsebastien/obsidian-update-time' }
         const others = plugins.filter((plugin) => plugin.repo !== first.repo)
