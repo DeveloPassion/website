@@ -108,7 +108,7 @@ describe('the results and their states', () => {
     })
 })
 
-describe.each(LANGS)('the newsletter form (%s)', (lang) => {
+describe.each([...LANGS])('the newsletter form (%s)', (lang: Lang) => {
     const labels = UI[lang].footer.newsletter
 
     test('takes the check over from the browser', () => {
