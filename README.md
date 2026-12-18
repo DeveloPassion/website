@@ -25,6 +25,16 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 
 `?mode=light` or `?mode=dark` shows a mode, and `?design=signal` shows the Signal theme, for that page view only: a query stores nothing. Only the switches of the header store a choice. Both help for reviews and screenshots.
 
+## Dev server and preview
+
+`bun run dev` does not behave as the host. The French not found page, the status 404 and the trailing slash redirects are only real in `bun run preview` (after `bun run build`), which serves `dist/` with the Worker settings of `wrangler.jsonc`:
+
+1. An unknown path answers 404 with the nearest not found page: `/fr/...` gets `fr/404.html` (French), any other path `404.html` (English). The dev server answers the English not found page for every unknown path, `/fr/...` included.
+2. A path without its last slash (`/about`, `/fr/a-propos`, `/fr`) answers a redirect to the path with the slash. The dev server answers 404 for it.
+3. `/404` and `/fr/404` answer 200 with the not found page of their language, and `/404.html`, `/404/`, `/fr/404.html` and `/fr/404/` redirect to them. Nothing links to these paths.
+4. `wrangler dev` answers these redirects with the status 307. The status of the production host may differ: `tools/check-switch.ts` checks it after the switch.
+5. Only the preview sends the headers of `_headers`, the content security policy with them.
+
 ## Security headers
 
 `public/_headers` holds the headers of every response: the content security policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `X-Frame-Options` and `Cross-Origin-Opener-Policy`. The build fills its marks in `dist/_headers` (`src/integrations/security-headers.ts`):
