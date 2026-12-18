@@ -30,7 +30,7 @@ jobs:
 
             # Astro has a `node` shebang.
             - name: Setup Node
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
 
@@ -55,3 +55,10 @@ jobs:
 
             - name: Tests of the built site
               run: bun run test:dist
+
+            # The deploy of the weekly rebuild, without the upload: Wrangler from
+            # `tools/deploy/`, installed with no install script, bundles the Worker.
+            - name: Deploy dry run
+              run: |
+                  (cd tools/deploy && bun install --frozen-lockfile --ignore-scripts)
+                  ./tools/deploy/node_modules/.bin/wrangler deploy --config wrangler.jsonc --dry-run --outdir "$RUNNER_TEMP/worker"

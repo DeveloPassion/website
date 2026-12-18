@@ -10,8 +10,10 @@ name: Weekly rebuild
 #
 # Two jobs. `rebuild` installs the packages of the project, builds and checks,
 # and never sees the Cloudflare secrets. `deploy` gets the built site as an
-# artifact, installs only Wrangler (the exact version of package.json), and
-# runs in the GitHub environment `production`: only it reads the secrets.
+# artifact, installs only Wrangler from its own manifest and lockfile
+# (`tools/deploy/`, with no install script), and runs in the GitHub
+# environment `production`, from the default branch only. Only its last step
+# reads the secrets.
 on:
     schedule:
         # Mondays at 05:17 UTC.
@@ -51,7 +53,7 @@ jobs:
 
             # Astro and Wrangler have a `node` shebang.
             - name: Setup Node
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
 
@@ -97,7 +99,9 @@ jobs:
 
     deploy:
         needs: rebuild
-        if: ${{ vars.WEEKLY_DEPLOY == 'true' }}
+        # From the default branch only. A scheduled run always is (and its event
+        # may carry no repository); a manual start may name another branch.
+        if: ${{ vars.WEEKLY_DEPLOY == 'true' && (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) }}
         runs-on: ubuntu-latest
         timeout-minutes: 10
         # Created and protected by the owner (README, section Weekly rebuild).
@@ -108,9 +112,14 @@ jobs:
               with:
                   persist-credentials: false
 
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version-file: package.json
+
             # Wrangler has a `node` shebang.
             - name: Setup Node
-              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
               with:
                   node-version-file: .nvmrc
 
@@ -120,8 +129,14 @@ jobs:
                   name: site
                   path: .
 
-            # No `bun install`: no package of the project runs here. Wrangler
-            # alone, at the exact version of package.json.
+            # Wrangler alone, from the lockfile of `tools/deploy/`: no package of
+            # the project, no install script, and no secret in this step. The
+            # platform binaries come as optional packages and need no script.
+            - name: Install Wrangler
+              working-directory: tools/deploy
+              run: bun install --frozen-lockfile --ignore-scripts
+
+            # The only step with the secrets.
             - name: Deploy
               env:
                   CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -131,12 +146,7 @@ jobs:
                       echo "::error::WEEKLY_DEPLOY is true, but the secret CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing. Nothing was deployed."
                       exit 1
                   fi
-                  WRANGLER_VERSION=$(node -p "require('./package.json').devDependencies.wrangler")
-                  if ! printf '%s' "$WRANGLER_VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
-                      echo "::error::package.json has no exact version of wrangler ($WRANGLER_VERSION). Nothing was deployed."
-                      exit 1
-                  fi
                   # `--config` names the settings of the repository (main, assets, bindings) and
                   # turns off the framework detection of Wrangler; `--keep-vars` keeps the
                   # variables set in the dashboard.
-                  npx --yes "wrangler@$WRANGLER_VERSION" deploy --config wrangler.jsonc --keep-vars
+                  ./tools/deploy/node_modules/.bin/wrangler deploy --config wrangler.jsonc --keep-vars

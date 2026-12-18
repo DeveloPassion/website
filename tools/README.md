@@ -10,6 +10,14 @@ bun tools/sources.ts --snapshot   # no network: check the snapshot and keep it (
 bun test tools/sources.test.ts
 ```
 
+## deploy/
+
+The manifest and lockfile of the deploy job of the weekly rebuild: Wrangler alone, at the exact version of the root `package.json`. The job installs it with `bun install --frozen-lockfile --ignore-scripts` and runs its `wrangler deploy`; CI runs the same with `--dry-run`. When you change the version of Wrangler in the root `package.json`, change it here too and run `bun install` in `tools/deploy/`.
+
+```
+bun test tools/deploy.test.ts
+```
+
 ## check-switch.ts
 
 Checks the switch of developassion.be from the old Netlify site to the new site. Read-only: it sends GET and HEAD requests and DNS-over-HTTPS queries, nothing else. It needs Bun and no npm package.
