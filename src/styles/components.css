@@ -1186,7 +1186,10 @@ main {
     color: var(--muted);
 }
 @media (prefers-reduced-motion: reduce) {
-    * {
+    /* `*` alone misses the pseudo-elements: the strip of the header is one. */
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
