@@ -61,12 +61,11 @@
     .palette-status {
         margin-inline-end: auto;
     }
-    /* A phone: the hint goes under the name, and the keys of a keyboard do not show. */
+    /*
+     * A phone: the hint goes under the name, and the keys of a keyboard do not
+     * show. The band of backdrop above the dialog closes it with a tap.
+     */
     @media (max-width: 39.99rem) {
-        .palette {
-            margin-top: 1rem;
-            max-height: calc(100dvh - 2rem);
-        }
         .palette-item {
             flex-direction: column;
             align-items: stretch;
