@@ -5,6 +5,7 @@
 // values from `values`). `{name}` marks a value that the page puts in.
 
 import type { Lang } from '../i18n/lang.ts'
+import { fillCopy } from './data-marks.ts'
 
 const en = {
     hero: {
@@ -38,11 +39,11 @@ const en = {
             primary: 'See the services',
             secondary: 'Book a call'
         },
-        formats: 'Four fixed formats'
+        formats: '{formatCount} fixed formats'
     },
     make: {
         eyebrow: 'What I make',
-        title: 'Nine families, one page',
+        title: '{familyCount} families, one page',
         lead: 'Each item gets one line and one link to the place where it lives.'
     },
     about: {
@@ -91,11 +92,11 @@ const fr: HomeCopy = {
             primary: 'Voir les services',
             secondary: 'Réserver un appel'
         },
-        formats: 'Quatre formats fixes'
+        formats: '{formatCount} formats fixes'
     },
     make: {
         eyebrow: 'Ce que je crée',
-        title: 'Neuf familles, une seule page',
+        title: '{familyCount} familles, une seule page',
         lead: "Chaque élément a une ligne et un lien vers l'endroit où il se trouve."
     },
     about: {
@@ -110,4 +111,4 @@ const fr: HomeCopy = {
     }
 }
 
-export const HOME_COPY: Readonly<Record<Lang, HomeCopy>> = { en, fr }
+export const HOME_COPY: Readonly<Record<Lang, HomeCopy>> = fillCopy({ en, fr })

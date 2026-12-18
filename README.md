@@ -19,9 +19,32 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 | `bun run preview` | Serves `dist/` with the local Worker runtime (`wrangler dev`), with the real 404 handling and trailing slash redirects. |
 | `bun run tsc` | Type check of the TypeScript files. |
 | `bun run check` | Astro check of the `.astro` files. |
-| `bun run test` | The tests (`bun test`). |
+| `bun run blockers` | Lists what must be settled before the launch: the open `[NEED: ...]` markers and the items with `confirmed: false`, each with its pages. Exits 1 while one is open. |
+| `bun run test` | The tests (`bun test`), except the tests of the built site. |
+| `bun run test:dist` | The tests of the built site (`tests/dist.spec.ts`): run it after `bun run build`. |
 
-`?mode=light` or `?mode=dark` shows a mode without storing it, and `?design=signal` chooses the Signal theme. Both help for reviews and screenshots.
+`?mode=light` or `?mode=dark` shows a mode, and `?design=signal` shows the Signal theme, for that page view only: a query stores nothing. Only the switches of the header store a choice. Both help for reviews and screenshots.
+
+## Dev server and preview
+
+`bun run dev` does not behave as the host. The French not found page, the status 404 and the trailing slash redirects are only real in `bun run preview` (after `bun run build`), which serves `dist/` with the Worker settings of `wrangler.jsonc`:
+
+1. An unknown path answers 404 with the nearest not found page: `/fr/...` gets `fr/404.html` (French), any other path `404.html` (English). The dev server answers the English not found page for every unknown path, `/fr/...` included.
+2. A path without its last slash (`/about`, `/fr/a-propos`, `/fr`) answers a redirect to the path with the slash. The dev server answers 404 for it.
+3. `/404` and `/fr/404` answer 200 with the not found page of their language, and `/404.html`, `/404/`, `/fr/404.html` and `/fr/404/` redirect to them. Nothing links to these paths.
+4. `wrangler dev` answers these redirects with the status 307. The status of the production host may differ: `tools/check-switch.ts` checks it after the switch.
+5. Only the preview sends the headers of `_headers`, the content security policy with them.
+
+## Security headers
+
+`public/_headers` holds the headers of every response: the content security policy, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, `Strict-Transport-Security`, `X-Frame-Options` and `Cross-Origin-Opener-Policy`. The build fills its marks in `dist/_headers` (`src/integrations/security-headers.ts`):
+
+1. The hash of the one inline script, the head script that shows the mode and the theme before the first paint. The build reads it from the built pages, and it stops when a page holds another inline script. Every other script and every style sheet is a file of the site.
+2. The origin of the analytics proxy, from the environment variable `ANALYTICS_ORIGIN` at build time (for example `ANALYTICS_ORIGIN=https://stats.example.com bun run build`). Without it, the policy names no analytics origin.
+
+## Fixed files
+
+The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes: `tests/fixed-files.spec.ts` compares their SHA-256 hashes. `.well-known/security.txt` must have an `Expires` date less than one year ahead: `bun run test:dist` fails when the date is not later than the build, and prints a warning when fewer than 60 days are left. Then set a new date.
 
 ## Structure
 

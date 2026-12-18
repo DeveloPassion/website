@@ -2,44 +2,51 @@
 // language, and the copy of each page has the same keys in each language.
 // A missing language stops the build, except in a catalog line: there the
 // page shows the English line, marked as English, and the check returns a
-// warning. The dev server and the build run this check
+// warning. The build runs this check, the dev server runs it at its start and
+// again when a file of `src/data/`, `src/copy/` or `src/i18n/` changes
 // (`src/integrations/data-check.ts`); the tests run it too.
+//
+// Every export of every data file is checked: the list of files below is
+// compared with the files of `src/data/` by `src/data/data.spec.ts`.
 
 import { COPY } from '../copy/index.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { UI } from '../i18n/ui.ts'
-import { FAMILIES, ITEMS } from './catalog.ts'
-import { CONTACT } from './contact.ts'
-import { LEGAL } from './legal.ts'
-import { BIO_FILES, LOGOS, PHOTO } from './media-kit.ts'
-import { NUMBERS } from './numbers.ts'
-import { PROFILE } from './profile.ts'
-import { PROFILES } from './profiles.ts'
-import { SERVICES, FORMATS } from './services.ts'
-import { PORTAL, SUPPORT } from './support.ts'
-import { AUDIENCE, DEALS, DOORS, FEATURE_FORMATS, TOPICS } from './topics.ts'
-import { VALUES } from './values.ts'
+import * as catalog from './catalog.ts'
+import * as contact from './contact.ts'
+import * as legal from './legal.ts'
+import * as mediaKit from './media-kit.ts'
+import * as numbers from './numbers.ts'
+import * as profile from './profile.ts'
+import * as profiles from './profiles.ts'
+import * as services from './services.ts'
+import * as support from './support.ts'
+import * as topics from './topics.ts'
+import * as values from './values.ts'
 
-/** The data files, by the name of the site map. */
-export const DATA: Readonly<Record<string, unknown>> = {
-    profile: PROFILE,
-    contact: CONTACT,
-    legal: LEGAL,
-    profiles: PROFILES,
-    values: VALUES,
-    services: { services: SERVICES, formats: FORMATS },
-    topics: {
-        topics: TOPICS,
-        doors: DOORS,
-        audience: AUDIENCE,
-        deals: DEALS,
-        featureFormats: FEATURE_FORMATS
-    },
-    'media-kit': { photo: PHOTO, bios: BIO_FILES, logos: LOGOS },
-    catalog: { families: FAMILIES, items: ITEMS },
-    numbers: NUMBERS,
-    support: { entries: SUPPORT, portal: PORTAL }
+/** The data files, by file name (no extension). */
+export const DATA_FILES: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
+    catalog,
+    contact,
+    legal,
+    'media-kit': mediaKit,
+    numbers,
+    profile,
+    profiles,
+    services,
+    support,
+    topics,
+    values
 }
+
+/** Every exported value of the data files (functions left out), by `file.EXPORT`. */
+export const DATA: Readonly<Record<string, unknown>> = Object.fromEntries(
+    Object.entries(DATA_FILES).flatMap(([file, exports]) =>
+        Object.entries(exports)
+            .filter(([, value]) => typeof value !== 'function')
+            .map(([name, value]) => [`${file}.${name}`, value])
+    )
+)
 
 export interface CheckResult {
     readonly errors: readonly string[]
@@ -52,13 +59,15 @@ function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value)
 }
 
-/** An object whose keys are all language codes: a text. */
+/** An object with a key `en` or `fr`: a text. */
 function isText(value: Record<string, unknown>): boolean {
-    const keys = Object.keys(value)
-    return keys.length > 0 && keys.every((key) => LANG_KEYS.includes(key))
+    return LANG_KEYS.some((lang) => lang in value)
 }
 
-/** The paths of the texts under `value` that miss a language, or whose value is empty. */
+/**
+ * The problems of the texts under `value`: a language that is missing or
+ * empty, or a key that is not a language in a text.
+ */
 export function missingLanguages(value: unknown, path: string): string[] {
     if (Array.isArray(value)) {
         return value.flatMap((entry, index) => missingLanguages(entry, `${path}[${String(index)}]`))
@@ -67,10 +76,15 @@ export function missingLanguages(value: unknown, path: string): string[] {
         return []
     }
     if (isText(value)) {
-        return LANGS.filter((lang) => {
-            const text = value[lang]
-            return typeof text !== 'string' || text.trim() === ''
-        }).map((lang) => `${path}: no ${lang} text`)
+        return [
+            ...LANGS.filter((lang) => {
+                const text = value[lang]
+                return typeof text !== 'string' || text.trim() === ''
+            }).map((lang) => `${path}: no ${lang} text`),
+            ...Object.keys(value)
+                .filter((key) => !LANG_KEYS.includes(key))
+                .map((key) => `${path}: the key ${key} is not a language`)
+        ]
     }
     return Object.entries(value).flatMap(([key, entry]) => missingLanguages(entry, `${path}.${key}`))
 }
@@ -98,6 +112,9 @@ export function keyDifferences(dictionary: Readonly<Record<string, unknown>>, na
     })
 }
 
+/** The one problem that is a warning: a catalog line with no French version. */
+export const CATALOG_LINE_WARNING = /^catalog\.ITEMS\[\d+\]\.line: no fr text$/u
+
 /** Runs the check on the data files and the dictionaries. */
 export function checkData(): CheckResult {
     const errors: string[] = []
@@ -105,7 +122,7 @@ export function checkData(): CheckResult {
     for (const [name, value] of Object.entries(DATA)) {
         for (const problem of missingLanguages(value, name)) {
             // A catalog line may lack its French version: the page marks the English line.
-            if (/^catalog\.items\[\d+\]\.line: no fr text$/u.test(problem)) {
+            if (CATALOG_LINE_WARNING.test(problem)) {
                 warnings.push(problem)
             } else {
                 errors.push(problem)
@@ -137,7 +154,7 @@ export function warningSummary(warnings: readonly string[]): string | undefined 
     }
     const ids = warnings.map((warning) => {
         const index = Number(/\[(\d+)\]/u.exec(warning)?.[1] ?? '-1')
-        return ITEMS[index]?.id ?? warning
+        return catalog.ITEMS[index]?.id ?? warning
     })
     return `${String(ids.length)} catalog lines have no French version, so the French pages show them in English: ${ids.join(', ')}`
 }

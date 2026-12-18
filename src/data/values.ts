@@ -1,9 +1,10 @@
 // "What I care about": the nine values, one line each (the About page). `home`
 // is the shorter line of the three values that the home page shows, in this
 // order. `{publicNotes}` in a line is the count of public notes of
-// `numbers.ts`: read a line through `valueLine()`.
+// `numbers.ts`: read a line through `valueLine()` (its short form, "20K") and
+// a home line through `valueHome()` (in full, "20,000").
 
-import { type Lang, type Text } from '../i18n/lang.ts'
+import { formatNumber, type Lang, type Text } from '../i18n/lang.ts'
 import { numberById } from './numbers.ts'
 
 export interface Value {
@@ -22,8 +23,8 @@ export const VALUES: readonly Value[] = [
             fr: 'Environ {publicNotes} de mes notes sont publiques sur notes.dsebastien.net, et mes plugins de la communauté Obsidian sont open source.'
         },
         home: {
-            en: 'About 20,000 of my notes are public.',
-            fr: 'Environ 20\u202F000 de mes notes sont publiques.'
+            en: 'About {publicNotes} of my notes are public.',
+            fr: 'Environ {publicNotes} de mes notes sont publiques.'
         }
     },
     {
@@ -110,6 +111,12 @@ export const VALUES: readonly Value[] = [
 export function valueLine(value: Value, lang: Lang): string {
     const notes = numberById('public-notes')
     return value.line[lang].replace('{publicNotes}', notes.short?.[lang] ?? String(notes.value))
+}
+
+/** The short line of a value for the home page, with its numbers filled in full. */
+export function valueHome(value: Value & { readonly home: Text }, lang: Lang): string {
+    const notes = numberById('public-notes')
+    return value.home[lang].replace('{publicNotes}', formatNumber(notes.value, lang))
 }
 
 /** The values of the home page, with their short line. */

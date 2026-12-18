@@ -15,6 +15,9 @@ export type Text = Readonly<Record<Lang, string>>
  */
 export type PartialText = Readonly<{ en: string; fr?: string }>
 
+/** The name of each language in that language: the accessible name of the language links. */
+export const LANG_NAMES: Readonly<Record<Lang, string>> = { en: 'English', fr: 'Français' }
+
 /** The locale of the number and date formats of each language. */
 export const LOCALE: Readonly<Record<Lang, string>> = { en: 'en-GB', fr: 'fr-BE' }
 

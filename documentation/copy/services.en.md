@@ -65,7 +65,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - pkm.title: PKM coaching
 - pkm.text: One-to-one sessions on your own knowledge management system: how you capture, organize and connect what you learn. By the hour.
 - pkm.action-write: Write to me
-- pkm.action-book: Book a call (not in the mockup: design decision 5 of 2026-12-18 asks for both actions)
+- pkm.action-book: Book a call (not in the mockup: the block has both actions)
 - cto.tag: For teams
 - cto.title: Fractional CTO
 - cto.text: A senior technical voice for your team: architecture, security and the way the team works. As an advisory slot, by the month, with a fixed number of hours.

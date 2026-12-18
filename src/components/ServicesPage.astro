@@ -10,7 +10,7 @@ import { CONTACT } from '../data/contact.ts'
 import { numberById } from '../data/numbers.ts'
 import { enabledService, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
 import type { Lang } from '../i18n/lang.ts'
-import { pathOf } from '../i18n/routes.ts'
+import { pathOf, sectionHash, sectionId } from '../i18n/routes.ts'
 import { fill } from '../i18n/ui.ts'
 import { trackEvent } from '../lib/events.ts'
 
@@ -29,9 +29,9 @@ const slides = ITEMS.find((item) => item.id === LEAD_PROOF.slidesItem)
 const mail = `mailto:${CONTACT.email}`
 const jumps = [
     ...[lead, pkm, cto, software].flatMap((service) =>
-        service === undefined ? [] : [{ href: `#${service.id}`, label: copy.jump[service.id] }]
+        service === undefined ? [] : [{ href: sectionHash(service.id), label: copy.jump[service.id] }]
     ),
-    { href: '#formats', label: copy.jump.formats }
+    { href: sectionHash('formats'), label: copy.jump.formats }
 ]
 const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id))
 ---
@@ -49,7 +49,7 @@ const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id)
 
 {
     lead !== undefined && (
-        <section class="section" id={lead.id} aria-labelledby="lead-title">
+        <section class="section" id={sectionId(lead.id)} aria-labelledby="lead-title">
             <div class="wrap">
                 <div class="card lead-service">
                     <div>
@@ -81,7 +81,7 @@ const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id)
                             ))}
                         </ul>
                         <p class="formats-note muted">
-                            {copy.ai.formatsNote} <a class="link" href="#formats">{copy.ai.formatsLink}</a>
+                            {copy.ai.formatsNote} <a class="link" href={sectionHash('formats')}>{copy.ai.formatsLink}</a>
                         </p>
                     </div>
                 </div>
@@ -144,7 +144,7 @@ const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id)
                 {(pkm !== undefined || cto !== undefined) && (
                     <div class="grid cols-2">
                         {pkm !== undefined && (
-                            <div class="card service-card" id={pkm.id}>
+                            <div class="card service-card" id={sectionId(pkm.id)}>
                                 <span class="tag">{pkm.audience[lang]}</span>
                                 <h3>{pkm.name[lang]}</h3>
                                 <p>{pkm.summary[lang]}</p>
@@ -159,7 +159,7 @@ const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id)
                             </div>
                         )}
                         {cto !== undefined && (
-                            <div class="card service-card" id={cto.id}>
+                            <div class="card service-card" id={sectionId(cto.id)}>
                                 <span class="tag">{cto.audience[lang]}</span>
                                 <h3>{cto.name[lang]}</h3>
                                 <p>{cto.summary[lang]}</p>
@@ -173,7 +173,7 @@ const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id)
                     </div>
                 )}
                 {software !== undefined && (
-                    <div class="service-line" id={software.id}>
+                    <div class="service-line" id={sectionId(software.id)}>
                         <h3>{software.name[lang]}</h3>
                         <p>
                             {software.summary[lang]}{' '}
@@ -188,7 +188,7 @@ const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id)
     )
 }
 
-<section class="band" id="formats" aria-labelledby="formats-title">
+<section class="band" id={sectionId('formats')} aria-labelledby="formats-title">
     <div class="wrap">
         <div class="section-head">
             <span class="eyebrow">{copy.formats.eyebrow}</span>

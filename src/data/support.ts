@@ -1,6 +1,7 @@
 // The entries of the customer support page, and the customer portal that
 // comes soon (no link until it opens: `live: false`). `confirmed: false`
-// marks a text that the owner has not confirmed yet: the entry still shows.
+// marks a text that is not confirmed yet: the entry still shows, and
+// `bun run blockers` lists it.
 
 import type { Text } from '../i18n/lang.ts'
 
@@ -81,7 +82,7 @@ export const SUPPORT: readonly SupportEntry[] = [
     }
 ]
 
-/** The customer portal. The monthly check sets `live` on the day it opens. */
+/** The customer portal: `live` is `false` until it opens, and the page shows no link before. */
 export const PORTAL = {
     name: 'my.knowii.net',
     href: 'https://my.knowii.net',

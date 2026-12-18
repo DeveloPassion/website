@@ -27,6 +27,7 @@
 *.mjs   text eol=lf
 *.svg   text eol=lf
 *.yml   text eol=lf
+_headers text eol=lf
 
 # Binary files: never touched.
 *.pdf   binary

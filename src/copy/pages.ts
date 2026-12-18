@@ -3,6 +3,7 @@
 
 import type { Lang } from '../i18n/lang.ts'
 import type { PageId } from '../i18n/routes.ts'
+import { fillCopy } from './data-marks.ts'
 
 export interface PageMeta {
     /** The title of the page, before " | DeveloPassion". */
@@ -25,7 +26,7 @@ const en: PagesCopy = {
         title: 'Work with me',
         description:
             'Feature me, sponsor me or make a deal, or partner with me. What I say yes to, and how to reach me.',
-        heading: 'Three ways to work with me'
+        heading: '{doorCount} ways to work with me'
     },
     'media-kit': {
         title: 'Media kit',
@@ -36,7 +37,7 @@ const en: PagesCopy = {
     services: {
         title: 'Services',
         description:
-            'AI adoption for organizations, with workshops and trainings as the first step. Also PKM coaching, a fractional CTO slot, and software work on request. Four fixed formats.',
+            'AI adoption for organizations, with workshops and trainings as the first step. Also PKM coaching, a fractional CTO slot, and software work on request. {formatCount} fixed formats.',
         heading: 'How I help organizations and people'
     },
     about: {
@@ -53,7 +54,7 @@ const en: PagesCopy = {
     },
     contact: {
         title: 'Contact',
-        description: 'Write to me at sebastien@developassion.be, or book a 60-minute call.',
+        description: 'Write to me at {contactEmail}, or book a {bookingMinutes}-minute call.',
         heading: 'Write to me, or book a call'
     },
     support: {
@@ -95,7 +96,7 @@ const fr: PagesCopy = {
         title: 'Travailler avec moi',
         description:
             "M'inviter, me sponsoriser ou proposer un partenariat, ou collaborer avec moi. Ce que j'accepte, et comment me joindre.",
-        heading: 'Trois façons de travailler avec moi'
+        heading: '{doorCount} façons de travailler avec moi'
     },
     'media-kit': {
         title: 'Kit presse',
@@ -106,7 +107,7 @@ const fr: PagesCopy = {
     services: {
         title: 'Services',
         description:
-            "L'adoption de l'IA dans les organisations, avec un atelier ou une formation pour commencer. Aussi du coaching PKM, un créneau de CTO à temps partagé et du travail logiciel sur demande. Quatre formats fixes.",
+            "L'adoption de l'IA dans les organisations, avec un atelier ou une formation pour commencer. Aussi du coaching PKM, un créneau de CTO à temps partagé et du travail logiciel sur demande. {formatCount} formats fixes.",
         heading: "J'aide les organisations, et les personnes"
     },
     about: {
@@ -123,7 +124,7 @@ const fr: PagesCopy = {
     },
     contact: {
         title: 'Contact',
-        description: 'Écrivez-moi à sebastien@developassion.be, ou réservez un appel de 60 minutes.',
+        description: 'Écrivez-moi à {contactEmail}, ou réservez un appel de {bookingMinutes} minutes.',
         heading: 'Écrivez-moi, ou réservez un appel'
     },
     support: {
@@ -154,4 +155,4 @@ const fr: PagesCopy = {
     }
 }
 
-export const PAGES_COPY: Readonly<Record<Lang, PagesCopy>> = { en, fr }
+export const PAGES_COPY: Readonly<Record<Lang, PagesCopy>> = fillCopy({ en, fr })
