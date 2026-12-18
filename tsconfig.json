@@ -1,0 +1,24 @@
+{
+    "extends": "astro/tsconfigs/strictest",
+    "compilerOptions": {
+        "lib": ["DOM", "DOM.Iterable", "ESNext"],
+        "types": ["bun", "node"],
+        "target": "ESNext",
+        "module": "ESNext",
+        "moduleResolution": "bundler",
+        "allowJs": false,
+        "allowImportingTsExtensions": true,
+        "verbatimModuleSyntax": true,
+        "isolatedModules": true,
+        "resolveJsonModule": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": true,
+        "useUnknownInCatchVariables": true,
+        "noPropertyAccessFromIndexSignature": true,
+        "noUncheckedSideEffectImports": true,
+        "skipLibCheck": true,
+        "noEmit": true
+    },
+    "include": [".astro/types.d.ts", "**/*"],
+    "exclude": ["dist", "node_modules", "documentation"]
+}
