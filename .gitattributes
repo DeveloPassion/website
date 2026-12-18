@@ -33,3 +33,6 @@
 *.jpg   binary
 *.png   binary
 *.woff2 binary
+
+# The funding manifest keeps its bytes (CRLF), as on the old site.
+public/.well-known/funding-manifest-urls -text
