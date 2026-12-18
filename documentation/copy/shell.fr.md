@@ -29,6 +29,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - header.mode.to-dark: Passer en mode sombre
 - header.search.label: Rechercher
 - header.search.kbd: Ctrl K
+- header.search.kbd-apple: ⌘ K (not in the mockup: shown on Apple devices)
 - header.menu.aria-label: Menu
 
 ## Phone menu
@@ -83,6 +84,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.input.placeholder: Rechercher des pages, des produits et des liens
 - palette.input.aria-label: Rechercher des pages, des produits et des liens
 - palette.list.aria-label: Rechercher
+- palette.status.result: résultat (not in the mockup: one result)
 - palette.status.results: résultats
 - palette.empty: Aucun résultat. Essayez un autre mot. (not in the mockup)
 - palette.keys.move-key: ↑↓
@@ -93,9 +95,11 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.keys.close: pour fermer
 - palette.group.pages: Pages
 - palette.group.work: Travailler avec moi
+- palette.group.services: Services (not in the mockup: the services that are switched on)
 - palette.group.make: Ce que je crée
+- palette.group.profiles: Profils (not in the mockup: the official profiles)
 - palette.group.actions: Actions
-- palette.pages: the strings of `header.nav.*`, then `footer.group-1.media-kit`, `header.support-link`, `footer.group-3.legal`, `footer.group-3.privacy`, `footer.group-3.accessibility`
+- palette.pages: the strings of `header.nav.*`, then `footer.group-1.media-kit`, `header.support-link`, `footer.group-3.legal`, `footer.group-3.privacy`, `footer.group-3.accessibility`, `footer.group-2.terms`, and the name of the home page
 - palette.door-1: M'inviter
 - palette.door-2: Me sponsoriser ou proposer un partenariat
 - palette.door-3: Collaborer avec moi
@@ -116,3 +120,4 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.action-language.hint: EN
 - palette.action-theme: Changer de thème (not in the mockup)
 - palette.action-theme.hint: Aurora ou Signal (not in the mockup)
+- palette.action-mode: `header.mode.to-light` or `header.mode.to-dark`, the one that applies (not in the mockup)

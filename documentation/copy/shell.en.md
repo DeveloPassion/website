@@ -29,6 +29,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - header.mode.to-dark: Switch to dark mode
 - header.search.label: Search
 - header.search.kbd: Ctrl K
+- header.search.kbd-apple: ⌘ K (not in the mockup: shown on Apple devices)
 - header.menu.aria-label: Menu
 
 ## Phone menu
@@ -83,6 +84,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.input.placeholder: Search pages, products and links
 - palette.input.aria-label: Search pages, products and links
 - palette.list.aria-label: Search
+- palette.status.result: result (not in the mockup: one result)
 - palette.status.results: results
 - palette.empty: No match. Try another word. (not in the mockup)
 - palette.keys.move-key: ↑↓
@@ -93,9 +95,11 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.keys.close: to close
 - palette.group.pages: Pages
 - palette.group.work: Work with me
+- palette.group.services: Services (not in the mockup: the services that are switched on)
 - palette.group.make: What I make
+- palette.group.profiles: Profiles (not in the mockup: the official profiles)
 - palette.group.actions: Actions
-- palette.pages: the strings of `header.nav.*`, then `footer.group-1.media-kit`, `header.support-link`, `footer.group-3.legal`, `footer.group-3.privacy`, `footer.group-3.accessibility`
+- palette.pages: the strings of `header.nav.*`, then `footer.group-1.media-kit`, `header.support-link`, `footer.group-3.legal`, `footer.group-3.privacy`, `footer.group-3.accessibility`, `footer.group-2.terms`, and the name of the home page
 - palette.door-1: Feature me
 - palette.door-2: Sponsor me or make a deal
 - palette.door-3: Partner with me
@@ -116,3 +120,4 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.action-language.hint: FR
 - palette.action-theme: Switch the theme (not in the mockup)
 - palette.action-theme.hint: Aurora or Signal (not in the mockup)
+- palette.action-mode: `header.mode.to-light` or `header.mode.to-dark`, the one that applies (not in the mockup)
