@@ -165,5 +165,5 @@ export function enabledService(id: ServiceId, services: readonly Service[] = SER
  */
 export const LEAD_PROOF = {
     articles: 'https://www.dsebastien.net/blog/',
-    slidesItem: 'atelier-ia-ecole-direction'
+    slidesItem: 'atelier-ia-ecole'
 } as const
