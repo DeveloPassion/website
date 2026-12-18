@@ -18,12 +18,13 @@ const en: PagesCopy = {
     home: {
         title: 'Sébastien Dubois, AI and knowledge management',
         description:
-            'DeveloPassion is the company of Sébastien Dubois, an AI and knowledge management expert and a software architect. Feature me, sponsor my work, partner with me, or bring me into your organisation.',
+            "I'm Sébastien Dubois, an AI and knowledge management expert and a software architect. DeveloPassion is my company. Work with me, or see what I make.",
         heading: 'Sébastien Dubois, AI and knowledge management'
     },
     'work-with-me': {
         title: 'Work with me',
-        description: 'Three ways to work with me: feature me, sponsor me or make a deal, partner with me.',
+        description:
+            'Feature me, sponsor me or make a deal, or partner with me. What I say yes to, and how to reach me.',
         heading: 'Three ways to work with me'
     },
     'media-kit': {
@@ -35,8 +36,8 @@ const en: PagesCopy = {
     services: {
         title: 'Services',
         description:
-            'AI adoption for organisations, PKM coaching, a fractional CTO slot and software work on request, in four fixed formats.',
-        heading: 'What I do for organisations, and for people'
+            'AI adoption for organizations, with workshops and trainings as the first step. Also PKM coaching, a fractional CTO slot, and software work on request. Four fixed formats.',
+        heading: 'How I help organizations and people'
     },
     about: {
         title: 'About',
@@ -52,12 +53,13 @@ const en: PagesCopy = {
     },
     contact: {
         title: 'Contact',
-        description: 'Write to me, or book a 60-minute call.',
+        description: 'Write to me at sebastien@developassion.be, or book a 60-minute call.',
         heading: 'Write to me, or book a call'
     },
     support: {
         title: 'Support',
-        description: 'You bought something from me: where your files are, how to start, the community, or a person.',
+        description:
+            'Bought something from me? Find your files, your first steps, the Knowii Community, or write to me.',
         heading: 'You bought something from me. Here is where to go.'
     },
     legal: {
@@ -86,13 +88,13 @@ const fr: PagesCopy = {
     home: {
         title: 'Sébastien Dubois, IA et gestion des connaissances',
         description:
-            "DeveloPassion est l'entreprise de Sébastien Dubois, expert en IA et en gestion des connaissances, et architecte logiciel. M'inviter, sponsoriser mon travail, collaborer, ou me faire intervenir dans votre organisation.",
+            'Je suis Sébastien Dubois, expert en IA et en gestion des connaissances, et architecte logiciel. DeveloPassion est mon entreprise. Travaillez avec moi, ou découvrez ce que je crée.',
         heading: 'Sébastien Dubois, IA et gestion des connaissances'
     },
     'work-with-me': {
         title: 'Travailler avec moi',
         description:
-            "Trois façons de travailler avec moi : m'inviter, me sponsoriser ou proposer un partenariat, collaborer avec moi.",
+            "M'inviter, me sponsoriser ou proposer un partenariat, ou collaborer avec moi. Ce que j'accepte, et comment me joindre.",
         heading: 'Trois façons de travailler avec moi'
     },
     'media-kit': {
@@ -104,8 +106,8 @@ const fr: PagesCopy = {
     services: {
         title: 'Services',
         description:
-            "Adoption de l'IA dans les organisations, coaching PKM, CTO à temps partagé et développement logiciel sur demande, en quatre formats fixes.",
-        heading: 'Ce que je fais pour les organisations, et pour les personnes'
+            "L'adoption de l'IA dans les organisations, avec un atelier ou une formation pour commencer. Aussi du coaching PKM, un créneau de CTO à temps partagé et du travail logiciel sur demande. Quatre formats fixes.",
+        heading: "J'aide les organisations, et les personnes"
     },
     about: {
         title: 'À propos',
@@ -121,14 +123,14 @@ const fr: PagesCopy = {
     },
     contact: {
         title: 'Contact',
-        description: 'Écrivez-moi, ou réservez un appel de 60 minutes.',
+        description: 'Écrivez-moi à sebastien@developassion.be, ou réservez un appel de 60 minutes.',
         heading: 'Écrivez-moi, ou réservez un appel'
     },
     support: {
         title: 'Assistance',
         description:
-            "Vous avez acheté quelque chose chez moi : où sont vos fichiers, par où commencer, la communauté, ou une personne.",
-        heading: 'Vous avez acheté quelque chose chez moi. Voici où aller.'
+            'Vous avez acheté un de mes produits ? Retrouvez vos fichiers, vos premiers pas, la Knowii Community, ou écrivez-moi.',
+        heading: 'Vous êtes client. Voici où aller.'
     },
     legal: {
         title: 'Mentions légales',

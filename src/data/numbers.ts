@@ -61,8 +61,8 @@ export const NUMBERS: readonly HandNumber[] = [
         value: 1000,
         plus: true,
         label: {
-            en: 'people have the Obsidian Starter Kit',
-            fr: "personnes ont l'Obsidian Starter Kit"
+            en: 'people use the Obsidian Starter Kit',
+            fr: "personnes utilisent l'Obsidian Starter Kit"
         },
         checked: '2026-12-18',
         confirmed: false
@@ -73,7 +73,7 @@ export const NUMBERS: readonly HandNumber[] = [
         plus: true,
         label: {
             en: 'members in the Knowii Community',
-            fr: 'membres dans la Knowii Community'
+            fr: 'membres de la Knowii Community'
         },
         checked: '2026-12-18',
         confirmed: false

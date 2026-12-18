@@ -4,14 +4,18 @@
 import type { Lang } from '../i18n/lang.ts'
 import { ABOUT_COPY } from './about.ts'
 import { ACCESSIBILITY_COPY } from './accessibility.ts'
+import { CONTACT_COPY } from './contact.ts'
 import { HOME_COPY } from './home.ts'
 import { LEGAL_COPY } from './legal.ts'
 import { MEDIA_KIT_COPY } from './media-kit.ts'
 import { NOT_FOUND_COPY } from './not-found.ts'
 import { PAGES_COPY } from './pages.ts'
 import { PRIVACY_COPY } from './privacy.ts'
+import { SERVICES_COPY } from './services.ts'
+import { SUPPORT_COPY } from './support.ts'
 import { TERMS_COPY } from './terms.ts'
 import { WHAT_I_MAKE_COPY } from './what-i-make.ts'
+import { WORK_WITH_ME_COPY } from './work-with-me.ts'
 
 export const COPY: Readonly<Record<string, Readonly<Record<Lang, unknown>>>> = {
     pages: PAGES_COPY,
@@ -23,5 +27,9 @@ export const COPY: Readonly<Record<string, Readonly<Record<Lang, unknown>>>> = {
     legal: LEGAL_COPY,
     privacy: PRIVACY_COPY,
     accessibility: ACCESSIBILITY_COPY,
-    terms: TERMS_COPY
+    terms: TERMS_COPY,
+    'work-with-me': WORK_WITH_ME_COPY,
+    services: SERVICES_COPY,
+    contact: CONTACT_COPY,
+    support: SUPPORT_COPY
 }

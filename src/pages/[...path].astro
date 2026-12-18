@@ -3,15 +3,19 @@
 // The home page has its blocks; the other pages are placeholders until their
 // own step.
 import type { GetStaticPaths } from 'astro'
-import HomePage from '../components/HomePage.astro'
-import Placeholder from '../components/Placeholder.astro'
 import AboutPage from '../components/AboutPage.astro'
 import AccessibilityPage from '../components/AccessibilityPage.astro'
+import ContactPage from '../components/ContactPage.astro'
+import HomePage from '../components/HomePage.astro'
 import LegalPage from '../components/LegalPage.astro'
 import MediaKitPage from '../components/MediaKitPage.astro'
+import Placeholder from '../components/Placeholder.astro'
 import PrivacyPage from '../components/PrivacyPage.astro'
+import ServicesPage from '../components/ServicesPage.astro'
+import SupportPage from '../components/SupportPage.astro'
 import TermsPage from '../components/TermsPage.astro'
 import WhatIMakePage from '../components/WhatIMakePage.astro'
+import WorkWithMePage from '../components/WorkWithMePage.astro'
 import { PAGES_COPY } from '../copy/pages.ts'
 import { LANGS, type Lang } from '../i18n/lang.ts'
 import { ROUTES, type PageId } from '../i18n/routes.ts'
@@ -36,8 +40,13 @@ interface Props {
 
 const { page, lang, alternates } = Astro.props
 const meta = PAGES_COPY[lang][page]
-// The catalog, about, media kit and legal pages: one component each.
-const REFERENCE_PAGES = {
+/** The component of each page that has its blocks; the other pages are placeholders. */
+const PAGE_COMPONENTS: Partial<Record<PageId, typeof HomePage>> = {
+    home: HomePage,
+    'work-with-me': WorkWithMePage,
+    services: ServicesPage,
+    contact: ContactPage,
+    support: SupportPage,
     'what-i-make': WhatIMakePage,
     about: AboutPage,
     'media-kit': MediaKitPage,
@@ -45,18 +54,10 @@ const REFERENCE_PAGES = {
     privacy: PrivacyPage,
     accessibility: AccessibilityPage,
     terms: TermsPage
-} as const satisfies Partial<Record<PageId, unknown>>
-const ReferencePage = page in REFERENCE_PAGES ? REFERENCE_PAGES[page as keyof typeof REFERENCE_PAGES] : undefined
+}
+const Page = PAGE_COMPONENTS[page]
 ---
 
 <Base lang={lang} title={meta.title} description={meta.description} page={page} alternates={alternates}>
-    {
-        page === 'home' ? (
-            <HomePage lang={lang} />
-        ) : ReferencePage !== undefined ? (
-            <ReferencePage lang={lang} />
-        ) : (
-            <Placeholder lang={lang} page={page} />
-        )
-    }
+    {Page === undefined ? <Placeholder lang={lang} page={page} /> : <Page lang={lang} />}
 </Base>

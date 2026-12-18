@@ -102,7 +102,7 @@ const fr: MediaKitCopy = {
     logos: {
         number: '03',
         title: 'Logos',
-        text: "Les fichiers «\u202Fon-dark\u202F» vont sur un fond sombre, les fichiers «\u202Fon-light\u202F» sur un fond clair. Gardez autour du logo un espace libre d'un quart du cercle.",
+        text: "Les fichiers «\u00A0on-dark\u00A0» vont sur un fond sombre, les fichiers «\u00A0on-light\u00A0» sur un fond clair. Gardez autour du logo un espace libre d'un quart du cercle.",
         developassion: 'DeveloPassion',
         knowii: 'Knowii',
         svg: 'SVG',
