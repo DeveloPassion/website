@@ -438,7 +438,7 @@ function support(lang: Lang): string {
             [
                 `## ${marked(text(entry.title[lang]), entry.confirmed, lang)}`,
                 text(entry.tag[lang]),
-                text(entry.text[lang]),
+                marked(text(entry.text[lang]), entry.confirmed, lang),
                 entry.id === 'person' ? link(CONTACT.email, mail) : list(entry.links.map((item) => link(item.label[lang], item.href)))
             ]
                 .filter((part) => part !== '')

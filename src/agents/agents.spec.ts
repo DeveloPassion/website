@@ -1,0 +1,288 @@
+import { describe, expect, test } from 'bun:test'
+import { openNeeds, openUnconfirmed } from '../../tools/blockers.ts'
+import { DATA } from '../data/check.ts'
+import { SOCIAL_IMAGE } from '../data/media-kit.ts'
+import { SERVICES, type ServiceId } from '../data/services.ts'
+import { LANGS } from '../i18n/lang.ts'
+import { ROUTES } from '../i18n/routes.ts'
+import { SITE_ORIGIN } from '../site.ts'
+import { agentFiles } from '../integrations/agent-files.ts'
+import { aiCatalog, apiCatalog, MCP_VERSIONS, serverCard } from './discovery.ts'
+import { llmsText } from './llms.ts'
+import { pageMarkdown } from './markdown.ts'
+import { runTool, toolDefinitions } from './mcp-tools.ts'
+import { markdownPath, pagePaths, SERVER_CARD_PATHS } from './paths.ts'
+import { robotsText } from './robots.ts'
+import { sitemapXml } from './sitemap.ts'
+import { DEFAULT_SOURCES, type AgentSources } from './sources.ts'
+import { structuredData } from './structured-data.ts'
+
+const switchedOff = (id: ServiceId): AgentSources => ({
+    ...DEFAULT_SOURCES,
+    services: SERVICES.map((service) => (service.id === id ? { ...service, enabled: false } : service))
+})
+
+describe('robots.txt', () => {
+    test('allows every crawler, gives the Content Signals and the sitemap', () => {
+        const text = robotsText()
+        expect(text).toContain('User-agent: *\nContent-Signal: search=yes, ai-input=yes, ai-train=yes\nAllow: /')
+        expect(text).toContain(`Sitemap: ${SITE_ORIGIN}/sitemap.xml`)
+        expect(text).not.toMatch(/^Disallow:\s*\S/mu)
+    })
+})
+
+describe('sitemap.xml', () => {
+    const xml = sitemapXml()
+    const urls = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/gu)].map(([, body = '']) => body)
+
+    test('lists every page in both languages, once', () => {
+        expect(urls).toHaveLength(ROUTES.length * LANGS.length)
+        const locs = urls.map((body) => /<loc>([^<]+)<\/loc>/u.exec(body)?.[1])
+        expect(new Set(locs).size).toBe(locs.length)
+        for (const route of ROUTES) {
+            expect(locs).toContain(`${SITE_ORIGIN}${route.en}`)
+            expect(locs).toContain(`${SITE_ORIGIN}${route.fr}`)
+        }
+    })
+
+    test('each URL names both language versions, itself included, and x-default', () => {
+        for (const route of ROUTES) {
+            for (const lang of LANGS) {
+                const body = urls.find((entry) => entry.includes(`<loc>${SITE_ORIGIN}${route[lang]}</loc>`)) ?? ''
+                expect(body).toContain(`hreflang="en" href="${SITE_ORIGIN}${route.en}"`)
+                expect(body).toContain(`hreflang="fr" href="${SITE_ORIGIN}${route.fr}"`)
+                expect(body).toContain(`hreflang="x-default" href="${SITE_ORIGIN}${route.en}"`)
+            }
+        }
+        expect(xml).toContain('xmlns:xhtml="http://www.w3.org/1999/xhtml"')
+    })
+})
+
+describe('llms.txt', () => {
+    const text = llmsText()
+
+    test('has the title, a summary and the pages of both languages with their Markdown forms', () => {
+        expect(text.startsWith('# DeveloPassion\n\n> ')).toBe(true)
+        expect(text).toContain('## Pages (English)')
+        expect(text).toContain('## Pages (français)')
+        for (const page of pagePaths()) {
+            expect(text).toContain(`(${SITE_ORIGIN}${markdownPath(page.path)})`)
+        }
+    })
+
+    test('names the services that are on, the contact links and the MCP endpoint', () => {
+        expect(text).toContain('AI adoption for organizations')
+        expect(text).toContain("Adoption de l'IA dans les organisations")
+        expect(text).toContain('mailto:sebastien@developassion.be')
+        expect(text).toContain('https://calendly.com/developassion/60-minute-meeting')
+        expect(text).toContain(`${SITE_ORIGIN}/mcp`)
+    })
+})
+
+describe('Markdown form of a page', () => {
+    test('is made for every page and language, with its front matter and one h1', () => {
+        for (const page of pagePaths()) {
+            const markdown = pageMarkdown(page.id, page.lang)
+            expect(markdown.startsWith('---\ntitle: ')).toBe(true)
+            expect(markdown).toContain(`url: "${SITE_ORIGIN}${page.path}"`)
+            expect(markdown).toContain(`lang: "${page.lang}"`)
+            expect(markdown.match(/^# /gmu)?.length, `${page.path}`).toBe(1)
+        }
+    })
+
+    test('the About page in English and in French', () => {
+        const en = pageMarkdown('about', 'en')
+        const fr = pageMarkdown('about', 'fr')
+        expect(en).toContain('# About me')
+        expect(en).toContain('## My story')
+        expect(en).toContain('[dsebastien.net/about](https://www.dsebastien.net/about/)')
+        expect(en).toContain(`alternate_fr: "${SITE_ORIGIN}/fr/a-propos/index.md"`)
+        expect(fr).toContain('# À propos de moi')
+        expect(fr).toContain('## Mon parcours')
+        expect(fr).toContain(`alternate_en: "${SITE_ORIGIN}/about/index.md"`)
+        // No `{mark}` is left in the text.
+        expect(en).not.toMatch(/\{\w+\}/u)
+        expect(fr).not.toMatch(/\{\w+\}/u)
+    })
+
+    test('the Legal page gives the company details, and leaves out the open [NEED] fact', () => {
+        const markdown = pageMarkdown('legal', 'en')
+        expect(markdown).toContain('BE 0717 561 755')
+        expect(markdown).toContain('Route de Mons 126, 7130 Binche, Belgium')
+        expect(markdown).not.toContain('NEED')
+    })
+})
+
+describe('structured data', () => {
+    test('the home page holds the organization, the person, the web site, the page and the services', () => {
+        const data = structuredData('home', 'en')
+        const graph = data['@graph'] as Record<string, unknown>[]
+        const byType = (type: string): Record<string, unknown> | undefined => graph.find((node) => node['@type'] === type)
+        const organization = byType('Organization')
+        expect(organization?.['@id']).toBe('https://developassion.be/#organization')
+        expect(organization?.['vatID']).toBe('BE 0717 561 755')
+        expect(organization?.['legalName']).toBe('DeveloPassion SRL')
+        expect(organization?.['email']).toBe('sebastien@developassion.be')
+        expect((organization?.['address'] as Record<string, unknown>)['streetAddress']).toBe('Route de Mons 126')
+        expect(organization?.['sameAs']).toContain('https://github.com/dsebastien')
+        expect(byType('Person')?.['name']).toBe('Sébastien Dubois')
+        expect(byType('Person')?.['worksFor']).toEqual({ '@id': 'https://developassion.be/#organization' })
+        expect(byType('WebSite')?.['inLanguage']).toEqual(['en', 'fr'])
+        expect(graph.filter((node) => node['@type'] === 'Service').length).toBe(SERVICES.filter((service) => service.enabled).length)
+    })
+
+    test('an inner page has a breadcrumb, in its language', () => {
+        const graph = structuredData('about', 'fr')['@graph'] as Record<string, unknown>[]
+        const page = graph.find((node) => node['@type'] === 'AboutPage') ?? {}
+        expect(page['inLanguage']).toBe('fr')
+        const crumbs = (page['breadcrumb'] as { itemListElement: Record<string, unknown>[] }).itemListElement
+        expect(crumbs.map((crumb) => crumb['item'])).toEqual([`${SITE_ORIGIN}/fr/`, `${SITE_ORIGIN}/fr/a-propos/`])
+    })
+})
+
+describe('discovery documents', () => {
+    test('the server card follows SEP-2127 and keeps the fields that scanners read', () => {
+        const card = serverCard()
+        expect(card['$schema']).toBe('https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json')
+        expect(card['name']).toMatch(/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/u)
+        expect(String(card['description']).length).toBeLessThanOrEqual(100)
+        expect(card['remotes']).toEqual([{ type: 'streamable-http', url: `${SITE_ORIGIN}/mcp`, supportedProtocolVersions: [...MCP_VERSIONS] }])
+        expect((card['serverInfo'] as Record<string, unknown>)['name']).toBe(card['name'])
+        expect(card['transport']).toEqual({ type: 'streamable-http', endpoint: `${SITE_ORIGIN}/mcp` })
+    })
+
+    test('the API catalog lists the MCP endpoint with its card', () => {
+        const linkset = apiCatalog()['linkset'] as Record<string, unknown>[]
+        const entry = linkset.find((item) => item['anchor'] === `${SITE_ORIGIN}/mcp`)
+        expect(entry?.['service-desc']).toEqual([{ href: `${SITE_ORIGIN}${SERVER_CARD_PATHS[0]}`, type: 'application/json' }])
+    })
+
+    test('the AI catalog lists the server card', () => {
+        const entries = aiCatalog()['entries'] as Record<string, unknown>[]
+        expect(entries[0]?.['type']).toBe('application/mcp-server-card+json')
+        expect(entries[0]?.['url']).toBe(`${SITE_ORIGIN}${SERVER_CARD_PATHS[0]}`)
+    })
+
+    test('the build writes every file for agents', () => {
+        const files = agentFiles()
+        for (const path of ['/robots.txt', '/sitemap.xml', '/llms.txt', '/.well-known/api-catalog', '/.well-known/ai-catalog.json', ...SERVER_CARD_PATHS]) {
+            expect(files.has(path), path).toBe(true)
+        }
+        for (const page of pagePaths()) {
+            expect(files.has(markdownPath(page.path)), page.path).toBe(true)
+        }
+    })
+})
+
+describe('a service whose switch is off is nowhere', () => {
+    const service = SERVICES.find((entry) => entry.id === 'fractional-cto')
+    const sources = switchedOff('fractional-cto')
+    const absent = (text: string): void => {
+        expect(text).not.toContain(service?.summary.en ?? '?')
+        expect(text).not.toContain(service?.short.en ?? '?')
+        expect(text).not.toContain(service?.summary.fr ?? '?')
+        expect(text).not.toContain(service?.short.fr ?? '?')
+        expect(text).not.toContain('#fractional-cto')
+    }
+
+    test('the service is there while its switch is on', () => {
+        expect(pageMarkdown('services', 'en')).toContain(service?.summary.en ?? '?')
+        expect(llmsText()).toContain('#fractional-cto')
+    })
+
+    test('not in llms.txt, the Markdown forms, the structured data or /mcp', () => {
+        absent(llmsText(sources))
+        for (const page of pagePaths()) {
+            absent(pageMarkdown(page.id, page.lang, sources))
+            absent(JSON.stringify(structuredData(page.id, page.lang, sources)))
+        }
+        for (const tool of toolDefinitions()) {
+            for (const lang of LANGS) {
+                const args = tool.name === 'search_catalog' ? { query: 'CTO', lang } : { lang }
+                absent(JSON.stringify(runTool(tool.name, args, { sources })))
+            }
+        }
+    })
+
+    test('a catalog item that is also a service drops out with it', () => {
+        const off = switchedOff('pkm-coaching')
+        const catalog = JSON.stringify(runTool('list_catalog', {}, { sources: off }))
+        expect(JSON.stringify(runTool('list_catalog', {}, { sources: DEFAULT_SOURCES }))).toContain('"pkm-coaching"')
+        expect(catalog).not.toContain('"pkm-coaching"')
+    })
+})
+
+describe('facts that are not confirmed, and open [NEED] facts (the collector of `bun run blockers`)', () => {
+    const unconfirmed = openUnconfirmed()
+    const value = (path: string): Record<string, unknown> => {
+        const [file = '', rest = ''] = path.split(/\.(?=[A-Z_]+\[)/u)
+        const [name = '', index = ''] = rest.replace(/\]$/u, '').split('[')
+        const list = DATA[`${file}.${name}`] as Record<string, unknown>[] | undefined
+        return list?.[Number(index)] ?? {}
+    }
+    const texts = (item: Record<string, unknown>, lang: 'en' | 'fr'): string[] =>
+        ['text', 'title']
+            .map((key) => (item[key] as Record<string, string> | undefined)?.[lang])
+            .filter((entry): entry is string => entry !== undefined)
+
+    test('the collector finds items to check', () => {
+        expect(unconfirmed.length).toBeGreaterThan(0)
+    })
+
+    test('llms.txt and the structured data hold no line that is not confirmed', () => {
+        const llms = llmsText()
+        const data = pagePaths().map((page) => JSON.stringify(structuredData(page.id, page.lang))).join('\n')
+        for (const entry of unconfirmed) {
+            for (const lang of LANGS) {
+                for (const line of texts(value(entry.path), lang)) {
+                    // A line of one or two words ("Workshop") is also a word of other texts: it must not be a list item.
+                    const short = line.split(/\s+/u).length < 3
+                    expect(short ? llms.includes(`- ${line}\n`) : llms.includes(line), `${entry.path}: ${line}`).toBe(false)
+                    expect(short ? data.includes(`"${line}"`) : data.includes(line), `${entry.path}: ${line}`).toBe(false)
+                }
+            }
+        }
+    })
+
+    test('the Markdown forms mark each line that is not confirmed', () => {
+        for (const entry of unconfirmed) {
+            for (const lang of LANGS) {
+                for (const line of texts(value(entry.path), lang)) {
+                    for (const page of entry.pages) {
+                        const markdown = pageMarkdown(page, lang)
+                        for (const row of markdown.split('\n').filter((candidate) => candidate.includes(line))) {
+                            expect(row, `${entry.path} on ${page}`).toMatch(/\((?:[^)]*, )?(?:not confirmed|non confirmé)\)/u)
+                        }
+                    }
+                }
+            }
+        }
+    })
+
+    test('/mcp gives each item that is not confirmed with "confirmed": false and a notice', () => {
+        const contact = runTool('get_contact', { lang: 'en' }, { sources: DEFAULT_SOURCES })
+        const data = contact !== undefined && 'data' in contact ? contact.data : {}
+        expect(data['notice']).toBeDefined()
+        const formats = (data['featureMe'] as { formats: { confirmed: boolean }[] }).formats
+        expect(formats.some((format) => !format.confirmed)).toBe(true)
+    })
+
+    test('no file for agents holds an open [NEED] marker', () => {
+        const needs = openNeeds()
+        expect(needs.length).toBeGreaterThan(0)
+        const all = [...agentFiles().values()].join('\n')
+        expect(all).not.toContain('[NEED')
+        for (const need of needs) {
+            expect(all).not.toContain(need.need)
+        }
+    })
+})
+
+describe('Open Graph image', () => {
+    test('has an alternative text in both languages, checked with the data files (language, French typography)', () => {
+        expect(SOCIAL_IMAGE.alt.en.length).toBeGreaterThan(10)
+        expect(DATA['media-kit.SOCIAL_IMAGE']).toBe(SOCIAL_IMAGE)
+        expect(SOCIAL_IMAGE.width).toBe(1200)
+        expect(SOCIAL_IMAGE.height).toBe(630)
+    })
+})
