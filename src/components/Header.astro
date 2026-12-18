@@ -50,9 +50,11 @@ const here = (id: PageId): 'page' | undefined => (id === current ? 'page' : unde
             <a class="support-link desktop" href={support.href} aria-current={here('support')}>{support.label}</a>
             <LanguageSwitch lang={lang} alternates={alternates} class="desktop" />
             <ThemeControls lang={lang} class="desktop" />
-            <button class="button-quiet" type="button" data-palette-open aria-label={ui.controls.search} title={ui.controls.search}>
+            {/* The name comes from the text: the label, then the shortcut that shows (WCAG 2.5.3, label in name). */}
+            <button class="button-quiet" type="button" data-palette-open title={ui.controls.search}>
+                <span class="sr-only">{`${ui.controls.search} `}</span>
                 <Icon name="search" />
-                <span class="kbd desktop" aria-hidden="true" data-shortcut-apple={ui.controls.searchShortcutApple}>{ui.controls.searchShortcut}</span>
+                <span class="kbd desktop" data-shortcut-apple={ui.controls.searchShortcutApple}>{ui.controls.searchShortcut}</span>
             </button>
             <button
                 class="button-quiet button-icon phone"

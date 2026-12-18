@@ -97,6 +97,25 @@ describe('tokens only', () => {
 
 })
 
+describe('reduced motion', () => {
+    // WCAG 2.3.3 and AGENTS.md rule 8: no motion when the reader asks for less.
+    // `*` alone does not match a pseudo-element, and the strip of the header is one.
+    test('the reduced motion block stops the animations and transitions of elements and pseudo-elements', async () => {
+        const css = (await readFile(join(SOURCE, 'styles', 'components.css'), 'utf8')).replaceAll('\r\n', '\n')
+        const start = css.indexOf('@media (prefers-reduced-motion: reduce) {')
+        expect(start).toBeGreaterThanOrEqual(0)
+        const block = css.slice(start, css.indexOf('\n}', start))
+        const selector = block.slice(block.indexOf('{') + 1, block.indexOf('{', block.indexOf('{') + 1))
+        const selectors = selector
+            .replace(/\/\*[\s\S]*?\*\//gu, '')
+            .split(',')
+            .map((part) => part.trim())
+        expect(selectors).toEqual(expect.arrayContaining(['*', '*::before', '*::after']))
+        expect(block).toContain('animation: none !important')
+        expect(block).toContain('transition: none !important')
+    })
+})
+
 /** The text of the block whose selector is given. */
 async function themeBlock(selector: string, file: string): Promise<string> {
     const css = await readFile(file, 'utf8')

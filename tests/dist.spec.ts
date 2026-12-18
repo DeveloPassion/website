@@ -161,6 +161,22 @@ describe('pages', () => {
         }
     })
 
+    test.each(PAGES.map((page) => [page.path, page] as const))(
+        '%s: the name of the search button holds the text it shows (WCAG 2.5.3)',
+        (_path, page) => {
+            const html = read(page.file)
+            const button = /<button\b[^>]*data-palette-open[^>]*>([\s\S]*?)<\/button>/u.exec(html)
+            expect(button).not.toBeNull()
+            const [whole = '', inner = ''] = button ?? []
+            // No aria-label: it would replace the visible shortcut in the name.
+            expect(whole.slice(0, whole.indexOf('>'))).not.toMatch(/\saria-label\s*=/u)
+            // The label is in the text, and the shortcut is not hidden from the name.
+            expect(inner).toMatch(/<span class="sr-only">[^<]+<\/span>/u)
+            expect(inner).toMatch(/class="kbd[^"]*"/u)
+            expect(inner).not.toMatch(/aria-hidden="true"[^>]*data-shortcut-apple|data-shortcut-apple[^>]*aria-hidden="true"/u)
+        }
+    )
+
     test.each([
         ['/404.html', 'en'],
         ['/fr/404.html', 'fr']

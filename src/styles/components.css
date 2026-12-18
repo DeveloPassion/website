@@ -999,6 +999,10 @@ main {
     display: grid;
     gap: 3rem;
 }
+/* A grid item is never narrower than its content: the newsletter field made the footer 343px wide at 320px (WCAG 1.4.10, reflow). */
+.footer-top > * {
+    min-width: 0;
+}
 @media (min-width: 64rem) {
     .footer-top {
         grid-template-columns: 1fr 1.6fr;
@@ -1186,7 +1190,10 @@ main {
     color: var(--muted);
 }
 @media (prefers-reduced-motion: reduce) {
-    * {
+    /* `*` alone misses the pseudo-elements: the strip of the header is one. */
+    *,
+    *::before,
+    *::after {
         animation: none !important;
         transition: none !important;
     }
@@ -1209,14 +1216,22 @@ a.card.door {
 .portrait-badge small {
     font-size: 0.75rem;
 }
-/* Phone: the eight profile icons stay on one line. */
+/*
+ * Phone: the eight profile icons stay on one line. Each target is 44px wide
+ * when the line has room (from 375px), and shares the line below that.
+ */
 @media (max-width: 26rem) {
     .profiles {
+        flex-wrap: nowrap;
         gap: 0;
         margin-left: -0.625rem;
     }
+    .profiles li {
+        flex: 0 1 2.75rem;
+        min-width: 0;
+    }
     .profiles a {
-        width: 2.5rem;
+        width: 100%;
     }
 }
 
@@ -1237,5 +1252,42 @@ a.card.door {
 /* ---------- Placeholder pages ---------- */
 .placeholder-note {
     margin-top: 2rem;
+}
+
+/*
+ * Touch targets (AGENTS.md rule 8): a link that stands alone, outside a
+ * sentence, and is smaller than 44px gets a hit area of at least 44px around
+ * its centre, for a touch pointer only. The area is an empty `::before`: the
+ * look does not change. Links inside a sentence keep their size (an exception
+ * of WCAG 2.5.8). Each of these links has at least 16px of free space around
+ * it, so two hit areas never overlap.
+ */
+@media (pointer: coarse) {
+    .more-link a,
+    a.more,
+    .item-list li > a.link,
+    .link-row a.link,
+    .files a,
+    .dl-row dd > a.link,
+    .mail-big,
+    .footer-bottom a {
+        position: relative;
+    }
+    .more-link a::before,
+    a.more::before,
+    .item-list li > a.link::before,
+    .link-row a.link::before,
+    .files a::before,
+    .dl-row dd > a.link::before,
+    .mail-big::before,
+    .footer-bottom a::before {
+        content: '';
+        position: absolute;
+        inset-block: min(0px, calc(50% - 1.375rem));
+        inset-inline: min(0px, calc(50% - 1.375rem));
+    }
+    .footer-groups a {
+        min-width: 2.75rem;
+    }
 }
 }
