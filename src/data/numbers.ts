@@ -3,7 +3,8 @@
 // the date with the number; a number with no source and no date stays out.
 // A number that a build can compute (store feed, Obsidian community list,
 // GitHub) moves to its source in a later step. `confirmed: false` marks a
-// number that the owner has not confirmed yet.
+// number that is not confirmed yet: it still shows, and `bun run blockers`
+// lists it.
 
 import type { Text } from '../i18n/lang.ts'
 

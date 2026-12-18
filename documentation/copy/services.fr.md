@@ -65,7 +65,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - pkm.title: Coaching PKM
 - pkm.text: Des séances en tête-à-tête sur votre propre système de gestion des connaissances : comment vous capturez, organisez et reliez ce que vous apprenez. À l'heure.
 - pkm.action-write: Écrivez-moi
-- pkm.action-book: Réserver un appel (not in the mockup: design decision 5 of 2026-12-18 asks for both actions)
+- pkm.action-book: Réserver un appel (not in the mockup: the block has both actions)
 - cto.tag: Pour les équipes
 - cto.title: CTO à temps partagé
 - cto.text: Une voix technique expérimentée pour votre équipe : l'architecture, la sécurité et la façon dont l'équipe travaille. Sous la forme d'un créneau de conseil, au mois, avec un nombre d'heures fixe.
