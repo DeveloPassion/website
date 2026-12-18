@@ -228,6 +228,33 @@ describe('/mcp, legacy clients (initialize)', () => {
         expect((await call('search_catalog', {})).result?.['isError']).toBe(true)
     })
 
+    test('names that every object inherits are no tool, no argument and no value', async () => {
+        // Its own worker: these calls do not count against the limit of the other tests.
+        const own = createWorker({ limiter: memoryLimiter({ limit: 1000, period: 60 }) })
+        const raw = async (body: string): Promise<RpcAnswer> =>
+            (await (await own.fetch(new Request(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body }), env)).json()) as RpcAnswer
+        const call = (name: string, args: Record<string, unknown>): Promise<RpcAnswer> =>
+            raw(JSON.stringify({ jsonrpc: '2.0', id: name, method: 'tools/call', params: { name, arguments: args } }))
+        const refusal = (answer: RpcAnswer): string => {
+            expect(answer.result?.['isError']).toBe(true)
+            return JSON.stringify(answer.result?.['content'])
+        }
+        for (const name of ['constructor', '__proto__', 'toString', 'hasOwnProperty']) {
+            const tool = await call(name, {})
+            expect(tool.error?.code).toBe(ERRORS.invalidParams)
+            expect(tool.error?.message).toContain(`Unknown tool: ${name}`)
+            for (const tool of ['search_catalog', 'list_pages']) {
+                const args = tool === 'search_catalog' ? '"query":"obsidian",' : ''
+                const answer = await raw(
+                    `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"${tool}","arguments":{${args}"${name}":{"a":1}}}}`
+                )
+                expect(refusal(answer)).toContain(`Unknown argument \\"${name}\\"`)
+            }
+            expect(refusal(await call('list_catalog', { family: name }))).toContain('"family\\" must be one of')
+            expect(refusal(await call('get_profile', { lang: name }))).toContain('"lang\\" must be one of')
+        }
+    })
+
     test('a write attempt is refused: there is no such tool, and no other method than POST', async () => {
         const answer = await call('send_proposal', { message: 'Hello' })
         expect(answer.error?.code).toBe(ERRORS.invalidParams)

@@ -95,11 +95,11 @@ export function answerMessage(message: unknown, headers: RequestHeaders, context
     }
     if (!isRecord(message) || message['jsonrpc'] !== '2.0' || typeof message['method'] !== 'string') {
         // A response from a client (`result` or `error` with an id) is accepted and ignored.
-        if (isRecord(message) && message['jsonrpc'] === '2.0' && ('result' in message || 'error' in message)) return undefined
+        if (isRecord(message) && message['jsonrpc'] === '2.0' && (Object.hasOwn(message, 'result') || Object.hasOwn(message, 'error'))) return undefined
         return error(null, ERRORS.invalidRequest, 'Invalid JSON-RPC request.', undefined, 400)
     }
     const method = message['method']
-    const hasId = 'id' in message
+    const hasId = Object.hasOwn(message, 'id')
     const rawId = message['id']
     if (hasId && typeof rawId !== 'string' && typeof rawId !== 'number') {
         return error(null, ERRORS.invalidRequest, 'The id must be a string or a number.', undefined, 400)

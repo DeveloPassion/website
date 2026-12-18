@@ -71,16 +71,19 @@ function annotations(title: string): ToolDefinition['annotations'] {
     return { title, readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }
 }
 
+/** An argument of a call: own properties only, so that a name every object inherits (`constructor`) is no argument. */
+const argOf = (args: Readonly<Record<string, unknown>>, key: string): unknown => (Object.hasOwn(args, key) ? args[key] : undefined)
+
 /** The arguments of a call checked against the schema of its tool: the refusal reason, or the language. */
 function checkArgs(args: Readonly<Record<string, unknown>>, schema: ToolSchema): string | undefined {
     for (const key of Object.keys(args)) {
-        if (!(key in schema.properties)) return `Unknown argument "${key}". Arguments: ${Object.keys(schema.properties).join(', ') || 'none'}.`
+        if (!Object.hasOwn(schema.properties, key)) return `Unknown argument "${key}". Arguments: ${Object.keys(schema.properties).join(', ') || 'none'}.`
     }
     for (const key of schema.required ?? []) {
-        if (args[key] === undefined) return `The argument "${key}" is required.`
+        if (argOf(args, key) === undefined) return `The argument "${key}" is required.`
     }
     for (const [key, property] of Object.entries(schema.properties)) {
-        const value = args[key]
+        const value = argOf(args, key)
         if (value === undefined) continue
         if (typeof value !== property['type']) return `The argument "${key}" must be a ${String(property['type'])}.`
         const choices = property['enum']
@@ -95,7 +98,7 @@ function checkArgs(args: Readonly<Record<string, unknown>>, schema: ToolSchema):
     return undefined
 }
 
-const langOf = (args: Readonly<Record<string, unknown>>): Lang => (args['lang'] === 'fr' ? 'fr' : 'en')
+const langOf = (args: Readonly<Record<string, unknown>>): Lang => (argOf(args, 'lang') === 'fr' ? 'fr' : 'en')
 
 /** The notice of an answer that holds an item that is not confirmed. */
 function withNotice(data: Record<string, unknown>, lang: Lang): Record<string, unknown> {
@@ -232,7 +235,7 @@ const TOOLS: readonly Tool[] = [
         run(args, { sources, origin }) {
             const lang = langOf(args)
             const items = agentItems(sources)
-            const only = args['family'] as FamilyId | undefined
+            const only = argOf(args, 'family') as FamilyId | undefined
             return {
                 data: withNotice(
                     {
@@ -282,7 +285,7 @@ const TOOLS: readonly Tool[] = [
         run(args, { sources }) {
             const lang = langOf(args)
             const fold = (value: string): string => value.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase()
-            const words = fold(String(args['query'])).split(/[^\p{L}\p{N}]+/u).filter((word) => word !== '')
+            const words = fold(String(argOf(args, 'query'))).split(/[^\p{L}\p{N}]+/u).filter((word) => word !== '')
             if (words.length === 0) return { refused: 'The query has no word.' }
             const items = agentItems(sources)
             const matches = items.filter((item) => {
@@ -294,7 +297,7 @@ const TOOLS: readonly Tool[] = [
             })
             return {
                 data: {
-                    query: args['query'],
+                    query: argOf(args, 'query'),
                     results: matches.map((item) => ({
                         ...itemOut(item, lang, items),
                         family: FAMILIES.find((entry) => entry.id === item.family)?.name[lang] ?? item.family
