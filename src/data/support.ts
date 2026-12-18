@@ -1,5 +1,6 @@
 // The entries of the customer support page, and the customer portal that
-// comes soon (no link until it opens: `live: false`).
+// comes soon (no link until it opens: `live: false`). `confirmed: false`
+// marks a text that the owner has not confirmed yet: the entry still shows.
 
 import type { Text } from '../i18n/lang.ts'
 
@@ -13,6 +14,7 @@ export interface SupportEntry {
     readonly tag: Text
     readonly title: Text
     readonly text: Text
+    readonly confirmed: boolean
     /** The links of the entry. The entry "person" links to the address of `contact`. */
     readonly links: readonly SupportLink[]
 }
@@ -23,11 +25,12 @@ export const SUPPORT: readonly SupportEntry[] = [
     {
         id: 'files',
         tag: { en: 'My files', fr: 'Mes fichiers' },
-        title: { en: 'Where are my files?', fr: 'Où sont mes fichiers ?' },
+        title: { en: 'Where are my files?', fr: 'Où sont mes fichiers ?' },
         text: {
             en: 'Your files come by email right after the purchase. They also stay in your Gumroad library, where you can download them again.',
             fr: "Vos fichiers arrivent par e-mail juste après l'achat. Ils restent aussi dans votre bibliothèque Gumroad, où vous pouvez les télécharger à nouveau."
         },
+        confirmed: false,
         links: [
             {
                 label: { en: 'Open the Gumroad library', fr: 'Ouvrir la bibliothèque Gumroad' },
@@ -38,11 +41,12 @@ export const SUPPORT: readonly SupportEntry[] = [
     {
         id: 'start',
         tag: { en: 'First steps', fr: 'Premiers pas' },
-        title: { en: 'How do I start?', fr: 'Par où commencer ?' },
+        title: { en: 'How do I start?', fr: 'Par où commencer ?' },
         text: {
-            en: 'Knowii Learning Paths gives you the order in which to go through what you own. Its help page answers the common questions.',
-            fr: "Knowii Learning Paths vous donne l'ordre dans lequel parcourir ce que vous possédez. Sa page d'aide répond aux questions fréquentes."
+            en: 'Knowii Learning Paths shows you in which order to go through what you bought. Its help page answers the common questions.',
+            fr: "Knowii Learning Paths vous indique dans quel ordre parcourir ce que vous avez acheté. Sa page d'aide répond aux questions fréquentes."
         },
+        confirmed: true,
         links: [
             { label: { en: 'learn.knowii.net', fr: 'learn.knowii.net' }, href: LEARNING_PATHS },
             { label: { en: 'The help page', fr: "La page d'aide" }, href: `${LEARNING_PATHS}/help` }
@@ -51,14 +55,15 @@ export const SUPPORT: readonly SupportEntry[] = [
     {
         id: 'member',
         tag: { en: 'Members', fr: 'Membres' },
-        title: { en: 'I am a Knowii member', fr: 'Je suis membre de Knowii' },
+        title: { en: "I'm a Knowii member", fr: 'Je suis membre de Knowii' },
         text: {
-            en: 'The Knowii Community is the place to ask your questions and to get help from me and from the other members.',
-            fr: "La Knowii Community est l'endroit où poser vos questions et recevoir de l'aide, de ma part et de celle des autres membres."
+            en: 'Ask your questions in the Knowii Community. I answer there, and so do the other members.',
+            fr: "Posez vos questions dans la Knowii Community. J'y réponds, et les autres membres aussi."
         },
+        confirmed: true,
         links: [
             {
-                label: { en: 'Go to the community', fr: 'Aller à la communauté' },
+                label: { en: 'Go to the community', fr: 'Aller dans la communauté' },
                 href: 'https://www.knowii.net'
             }
         ]
@@ -66,11 +71,12 @@ export const SUPPORT: readonly SupportEntry[] = [
     {
         id: 'person',
         tag: { en: 'A person', fr: 'Une personne' },
-        title: { en: 'I need a person', fr: "J'ai besoin d'une personne" },
+        title: { en: 'I need a person', fr: "Je veux parler à quelqu'un" },
         text: {
-            en: 'Write to me. Say what you bought and what goes wrong, and add the email address of your purchase.',
-            fr: "Écrivez-moi. Dites ce que vous avez acheté et ce qui ne va pas, et ajoutez l'adresse e-mail de votre achat."
+            en: 'Write to me. Tell me what you bought, what goes wrong, and the email address you used for the purchase.',
+            fr: "Écrivez-moi. Dites-moi ce que vous avez acheté, ce qui ne va pas, et l'adresse e-mail utilisée pour l'achat."
         },
+        confirmed: true,
         links: []
     }
 ]
