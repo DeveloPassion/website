@@ -104,7 +104,6 @@ Data files (proposal):
 | `values` | The nine values of "What I care about". |
 | `services` | The services, their formats and one on/off switch for each service. |
 | `topics` | Topics I speak about, audiences, kinds of deal. |
-| `appearances` | Past appearances. |
 | `media-kit` | Headshots, logos, bios, topics, files for download. |
 | `catalog` | Families and items, with links and status. |
 | `numbers` | Numbers that only I know, with the date of the last check. |
@@ -140,7 +139,7 @@ Blocks, in this order (decided):
 
 | # | Block | Source |
 |---|---|---|
-| 1 | Feature me: the topics I speak about, the formats, the media kit, my past appearances. | `topics`, `media-kit`, `appearances` |
+| 1 | Feature me: the topics I speak about, the formats, the media kit. | `topics`, `media-kit` |
 | 2 | Sponsor me or make a deal: who my audiences are, the kinds of deal I accept (for example a discount for paid Knowii members in exchange for something). No price list. | `topics`, `numbers` |
 | 3 | Partner with me: the affiliate program, joint work with other creators and tool makers. Carries the affiliate disclosure. | `topics`, `catalog` |
 
@@ -158,7 +157,6 @@ Main action: download a file or write to me.
 | 2 | Headshots, with download links. | `media-kit` |
 | 3 | Logos, with download links. | `media-kit` |
 | 4 | Topics I speak about. | `topics` |
-| 5 | Past appearances. | `appearances` |
 | 6 | Contact. | `contact` |
 
 Downloads are tracked as events in Plausible.
@@ -369,7 +367,7 @@ Plausible, through the first-party proxy, with events for clicks on the email ad
 6. A page for each product, site or plugin.
 7. Case studies, a now page (a link to the one on dsebastien.net instead), a generated open source list, a search endpoint, the agent skills index.
 8. An English version or a summary of the terms.
-9. A page about the appearances (kept as a section of Media kit and Work with me).
+9. Past appearances. There is none yet, so no page and no section. A section comes with the first one.
 
 ## 6. Open points
 
