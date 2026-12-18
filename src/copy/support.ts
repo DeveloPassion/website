@@ -3,12 +3,13 @@
 // portal come from `support`, the address from `contact`.
 
 import type { Lang } from '../i18n/lang.ts'
+import { fillCopy } from './data-marks.ts'
 
 const en = {
     head: {
         eyebrow: 'Customer support',
         title: 'You bought something from me. Here is where to go.',
-        lead: 'Four entries. Pick the one that matches your question.'
+        lead: '{supportCount} entries. Pick the one that matches your question.'
     },
     portal: {
         label: 'Coming soon:'
@@ -26,7 +27,7 @@ const fr: SupportCopy = {
     head: {
         eyebrow: 'Assistance client',
         title: 'Vous êtes client. Voici où aller.',
-        lead: 'Quatre entrées. Choisissez celle qui correspond à votre question.'
+        lead: '{supportCount} entrées. Choisissez celle qui correspond à votre question.'
     },
     portal: {
         label: 'Bientôt :'
@@ -38,4 +39,4 @@ const fr: SupportCopy = {
     }
 }
 
-export const SUPPORT_COPY: Readonly<Record<Lang, SupportCopy>> = { en, fr }
+export const SUPPORT_COPY: Readonly<Record<Lang, SupportCopy>> = fillCopy({ en, fr })

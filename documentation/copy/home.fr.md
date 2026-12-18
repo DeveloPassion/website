@@ -1,6 +1,6 @@
 # Home (French)
 
-Copy for `/fr/`. Source: `documentation/design/mockups/src/home.fr.html`, hero variant A (the portrait, design decision 1 of 2026-12-18; variant B is dropped). The labels are the same in `home.en.md`.
+Copy for `/fr/`. Source: `documentation/design/mockups/src/home.fr.html`, hero variant A (the portrait). The labels are the same in `home.en.md`.
 
 Conventions: text between `*` is the `<em>` of the title. A line marked "(data)" comes from a data file at build time; the value here is the one of the mockup. A line marked "(not in the mockup)" is a string that the build needs but the mockup does not show. The French values use a non-breaking space before : ; ? ! and inside numbers.
 

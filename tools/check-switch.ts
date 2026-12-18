@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { SITE_ORIGIN } from '../src/site.ts'
 
 // ---------- types ----------
 
@@ -45,7 +46,8 @@ export interface DnsSnapshot {
     records: DnsRecords
 }
 
-export const DEFAULT_TARGET = 'https://developassion.be'
+/** The production host: the canonical origin of the site. */
+export const DEFAULT_TARGET = SITE_ORIGIN
 export const MANUAL_STEP = 'Send one test mail to sebastien@developassion.be and one from it'
 export const AFTER_ONLY_REASON = 'expected after the switch'
 

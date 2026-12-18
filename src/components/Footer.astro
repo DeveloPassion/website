@@ -65,6 +65,7 @@ const groups = [
 const readers = numberById('newsletter-readers')
 const hint = fill(ui.footer.newsletter.hint, { count: formatNumber(readers.value, lang) })
 const logoAlt = `${LEGAL.name}. ${PROFILE.slogan}`
+// The year of the build: each build writes it.
 const year = new Date().getUTCFullYear()
 ---
 

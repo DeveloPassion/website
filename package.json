@@ -13,14 +13,13 @@
         "preview": "wrangler dev",
         "check": "astro check --minimumFailingSeverity warning",
         "tsc": "tsc --noEmit",
-        "test": "bun test",
+        "test": "bun test --path-ignore-patterns=tests/dist.spec.ts",
+        "test:dist": "bun test ./tests/dist.spec.ts",
         "blockers": "bun tools/blockers.ts"
     },
     "dependencies": {
         "@fontsource-variable/noto-sans": "5.3.0",
-        "@tailwindcss/vite": "4.3.5",
-        "astro": "7.4.12",
-        "tailwindcss": "4.3.5"
+        "astro": "7.4.12"
     },
     "devDependencies": {
         "@astrojs/check": "0.9.12",

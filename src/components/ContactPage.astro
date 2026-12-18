@@ -7,7 +7,7 @@ import { CONTACT } from '../data/contact.ts'
 import { enabledService } from '../data/services.ts'
 import { DOORS } from '../data/topics.ts'
 import type { Lang } from '../i18n/lang.ts'
-import { anchorHref, pathOf } from '../i18n/routes.ts'
+import { anchorHref, pathOf, sectionHref } from '../i18n/routes.ts'
 import { fill } from '../i18n/ui.ts'
 import { trackEvent } from '../lib/events.ts'
 
@@ -18,12 +18,11 @@ interface Props {
 const { lang } = Astro.props
 const copy = CONTACT_COPY[lang]
 const minutes = CONTACT.booking.minutes
-const servicesPath = pathOf('services', lang)
 const SERVICE_TOPICS = ['ai-adoption', 'pkm-coaching', 'fractional-cto'] as const
 const topics = [
     ...DOORS.map((door) => ({ href: anchorHref(door.id, lang), ...copy.topics.doors[door.id] })),
     ...SERVICE_TOPICS.filter((id) => enabledService(id) !== undefined).map((id) => ({
-        href: `${servicesPath}#${id}`,
+        href: sectionHref(id, lang),
         ...copy.topics.services[id]
     }))
 ]

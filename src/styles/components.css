@@ -112,6 +112,7 @@
     height: 1.25rem;
     flex: none;
 }
+/* The controls of the header are 36 px for a fine pointer only; 44 px for touch. */
 @media (min-width: 40rem) and (pointer: fine) {
     .site-header .button-quiet {
         min-height: 2.25rem;
@@ -122,6 +123,14 @@
     .site-header .button-icon {
         width: 2.25rem;
         padding: 0;
+    }
+    .header-row .lang > a,
+    .header-row .lang > span {
+        min-width: 2.25rem;
+        min-height: 2.25rem;
+    }
+    .header-row .design-select {
+        min-height: 2.25rem;
     }
 }
 .card {
@@ -282,19 +291,28 @@ a.arrow:hover::after {
     display: inline-flex;
     border: 1px solid var(--border-strong);
     border-radius: var(--r-control);
-    overflow: hidden;
     font-size: 0.8125rem;
     font-weight: 600;
 }
-.lang a,
-.lang span {
+/* Touch targets of 44 px; 36 px in the header for a fine pointer only (below). */
+.lang > a,
+.lang > span {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 2.25rem;
-    min-height: 2.25rem;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
     padding-inline: 0.5rem;
     color: var(--muted);
+}
+/* The corners follow the frame, without clipping the focus ring. */
+.lang > :first-child {
+    border-start-start-radius: calc(var(--r-control) - 1px);
+    border-end-start-radius: calc(var(--r-control) - 1px);
+}
+.lang > :last-child {
+    border-start-end-radius: calc(var(--r-control) - 1px);
+    border-end-end-radius: calc(var(--r-control) - 1px);
 }
 .lang [aria-current] {
     background: var(--surface-up);
@@ -304,9 +322,9 @@ a.arrow:hover::after {
     color: var(--nav-hover);
 }
 .design-select {
-    min-height: 2.25rem;
+    min-height: 2.75rem;
     padding: 0 0.5rem;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--field-border);
     border-radius: var(--r-control);
     background: var(--surface);
     font-size: 0.875rem;
@@ -347,6 +365,29 @@ a.arrow:hover::after {
     border-top: 1px solid var(--border);
     background: var(--surface);
     padding: 0.5rem 1rem 1.5rem;
+    /* A long menu scrolls inside the viewport, under the header row. */
+    max-height: calc(100vh - 4rem);
+    max-height: calc(100dvh - 4rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+/*
+ * With the script (`data-js` on the root, set by the head script), the menu
+ * opens with its button. Without it, the links show under the header row, the
+ * header does not stick, and the menu button stays hidden.
+ */
+:root[data-js] .menu-panel:not([data-open]) {
+    display: none;
+}
+:root:not([data-js]) [data-menu-button],
+:root:not([data-js]) [data-needs-js] {
+    display: none;
+}
+:root:not([data-js]) .site-header {
+    position: relative;
+}
+:root:not([data-js]) .menu-panel {
+    max-height: none;
 }
 .menu-panel a.menu-item {
     display: flex;
@@ -365,8 +406,8 @@ a.arrow:hover::after {
     gap: 0.75rem;
     margin-top: 1rem;
 }
-.menu-panel .lang a,
-.menu-panel .lang span,
+.menu-panel .lang > a,
+.menu-panel .lang > span,
 .menu-panel .design-select {
     min-height: 2.75rem;
     min-width: 2.75rem;
@@ -1015,7 +1056,7 @@ main {
     min-width: 0;
     min-height: 2.75rem;
     padding: 0.5rem 1rem;
-    border: 1px solid var(--border-strong);
+    border: 1px solid var(--field-border);
     border-radius: var(--r-control);
     background: var(--surface);
     color: var(--text);
