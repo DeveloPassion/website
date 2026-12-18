@@ -13,6 +13,7 @@
 @import './themes/signal.css';
 @import './base.css';
 @import './components.css';
+@import './palette.css';
 @import './pages/shared.css';
 @import './pages/work-with-me.css';
 @import './pages/services.css';
