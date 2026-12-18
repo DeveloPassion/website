@@ -1,0 +1,19 @@
+{
+  "domain": "developassion.be",
+  "savedAt": "2026-12-18",
+  "dkimSelectors": [],
+  "records": {
+    "MX": [
+      "1 mx1.mail.ovh.net",
+      "100 mx3.mail.ovh.net",
+      "5 mx2.mail.ovh.net"
+    ],
+    "SPF": [
+      "v=spf1 include:mx.ovh.com ~all"
+    ],
+    "DMARC": [
+      "v=DMARC1; p=none;"
+    ],
+    "DKIM": {}
+  }
+}
