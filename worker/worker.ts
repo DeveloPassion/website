@@ -132,9 +132,10 @@ const MEMORY_LIMITER_KEYS = 10_000
 
 /**
  * A fixed-window limit kept in the memory of one instance: the fallback when
- * the host gives no binding. When it holds more than `MEMORY_LIMITER_KEYS`
- * clients, it drops the ones whose window started first, so that many new
- * clients cannot reset the counts of the others.
+ * the host gives no binding. Its memory is bounded: when it holds more than
+ * `MEMORY_LIMITER_KEYS` clients, it drops the ones whose window started
+ * first. A few new clients no longer reset every count, but 10,000 new
+ * clients within one period still push the oldest ones out.
  */
 export function memoryLimiter(rate: { limit: number; period: number } = MCP_RATE, now: () => number = Date.now): RateLimiter {
     // In the order in which each window started: the first key is the oldest.
