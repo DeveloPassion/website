@@ -1,0 +1,169 @@
+---
+// The Work with me page (section 3.2 of the site map): feature me, sponsor me
+// or make a deal, partner with me. Each section has its anchor of the route
+// table and ends with the address and the booking link. Then a pointer to
+// the services.
+import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
+import { CONTACT } from '../data/contact.ts'
+import { numberById, type HandNumber } from '../data/numbers.ts'
+import {
+    AFFILIATE_PROGRAM,
+    AUDIENCE,
+    DEALS,
+    FEATURE_FORMATS,
+    PUBLIC_NOTES,
+    TOPICS
+} from '../data/topics.ts'
+import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
+import { ANCHORS, pathOf, type AnchorId } from '../i18n/routes.ts'
+import { trackEvent } from '../lib/events.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = WORK_WITH_ME_COPY[lang]
+const anchor = (id: AnchorId): string => ANCHORS[id][lang]
+const jumps: readonly { id: AnchorId; label: string }[] = [
+    { id: 'feature-me', label: copy.feature.title },
+    { id: 'sponsor-or-deal', label: copy.sponsor.title },
+    { id: 'partner', label: copy.partner.title }
+]
+const hand = (number: HandNumber): { value: string; date: string } => ({
+    value: formatNumber(number.value, lang, number.plus),
+    date: formatDate(number.checked, lang)
+})
+const reach = [
+    { ...hand(numberById('newsletter-readers')), label: copy.sponsor.stats.newsletter },
+    { ...hand(numberById('knowii-members')), label: copy.sponsor.stats.members },
+    {
+        value: `${String(Math.round(PUBLIC_NOTES.value / 1000))}K`,
+        date: copy.sponsor.stats.notesDate,
+        label: copy.sponsor.stats.notes
+    }
+]
+const mail = `mailto:${CONTACT.email}`
+---
+
+<section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display" id="page-title">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+        <nav class="jump" aria-label={copy.head.jumpLabel}>
+            {jumps.map((jump) => <a class="button-quiet" href={`#${anchor(jump.id)}`}>{jump.label}</a>)}
+        </nav>
+    </div>
+</section>
+
+<div class="section">
+    <div class="wrap">
+        <section class="split" id={anchor('feature-me')} aria-labelledby="feature-title">
+            <header>
+                <span class="eyebrow">{copy.feature.number}</span>
+                <h2 class="display" id="feature-title">{copy.feature.title}</h2>
+                <p>{copy.feature.audience}</p>
+            </header>
+            <div class="stack">
+                <div>
+                    <h3 class="sub">{copy.feature.topicsTitle}</h3>
+                    <ul class="topic-list">
+                        {TOPICS.map((topic) => <li>{topic[lang]}</li>)}
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="sub">{copy.feature.formatsTitle}</h3>
+                    <ul class="chips">
+                        {FEATURE_FORMATS.map((format) => <li class="chip">{format.text[lang]}</li>)}
+                    </ul>
+                </div>
+                <a class="card" href={pathOf('media-kit', lang)}>
+                    <h3>{copy.feature.mediaKit.title}</h3>
+                    <p>{copy.feature.mediaKit.text}</p>
+                    <span class="more arrow">{copy.feature.mediaKit.link}</span>
+                </a>
+                <div class="cta-row">
+                    <p>{copy.feature.cta.text}</p>
+                    <a class="button mail" href={mail} {...trackEvent('contact_email', 'work-with-me')}>{copy.feature.cta.email}</a>
+                    <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'work-with-me')}>{copy.feature.cta.book}</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="split" id={anchor('sponsor-or-deal')} aria-labelledby="sponsor-title">
+            <header>
+                <span class="eyebrow">{copy.sponsor.number}</span>
+                <h2 class="display" id="sponsor-title">{copy.sponsor.title}</h2>
+                <p>{copy.sponsor.audience}</p>
+            </header>
+            <div class="stack">
+                <div>
+                    <h3 class="sub">{copy.sponsor.reachTitle}</h3>
+                    <dl class="grid cols-3">
+                        {
+                            reach.map((stat) => (
+                                <div class="card stat">
+                                    <dt>{stat.value}</dt>
+                                    <dd>
+                                        {stat.label}
+                                        <span class="date">{stat.date}</span>
+                                    </dd>
+                                </div>
+                            ))
+                        }
+                    </dl>
+                    <p class="muted reach-text">{AUDIENCE[lang]}</p>
+                </div>
+                <div>
+                    <h3 class="sub">{copy.sponsor.dealsTitle}</h3>
+                    <ul class="ticks">
+                        {DEALS.map((deal) => <li>{deal.text[lang]}</li>)}
+                    </ul>
+                </div>
+                <p class="note">{copy.sponsor.note}</p>
+                <div class="cta-row">
+                    <p>{copy.sponsor.cta.text}</p>
+                    <a class="button mail" href={mail} {...trackEvent('contact_email', 'work-with-me')}>{copy.sponsor.cta.email}</a>
+                    <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'work-with-me')}>{copy.sponsor.cta.book}</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="split" id={anchor('partner')} aria-labelledby="partner-title">
+            <header>
+                <span class="eyebrow">{copy.partner.number}</span>
+                <h2 class="display" id="partner-title">{copy.partner.title}</h2>
+                <p>{copy.partner.audience}</p>
+            </header>
+            <div class="stack">
+                <div class="grid cols-2">
+                    <a class="card" href={AFFILIATE_PROGRAM.href} hreflang={lang === 'en' ? undefined : 'en'}>
+                        <h3 lang="en">{AFFILIATE_PROGRAM.name}</h3>
+                        <p>{copy.partner.affiliate.text}</p>
+                        <span class="more arrow">{copy.partner.affiliate.link}</span>
+                    </a>
+                    <div class="card">
+                        <h3>{copy.partner.joint.title}</h3>
+                        <p>{copy.partner.joint.text}</p>
+                    </div>
+                </div>
+                <p class="note">{copy.partner.disclosure}</p>
+                <div class="cta-row">
+                    <p>{copy.partner.cta.text}</p>
+                    <a class="button mail" href={mail} {...trackEvent('contact_email', 'work-with-me')}>{copy.partner.cta.email}</a>
+                    <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'work-with-me')}>{copy.partner.cta.book}</a>
+                </div>
+            </div>
+        </section>
+
+        <div class="rule">
+            <a class="card" href={pathOf('services', lang)}>
+                <span class="tag">{copy.servicesCard.tag}</span>
+                <h3 class="tag-title">{copy.servicesCard.title}</h3>
+                <p>{copy.servicesCard.text}</p>
+                <span class="more arrow">{copy.servicesCard.link}</span>
+            </a>
+        </div>
+    </div>
+</div>

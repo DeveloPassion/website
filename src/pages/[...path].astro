@@ -3,8 +3,12 @@
 // The home page has its blocks; the other pages are placeholders until their
 // own step.
 import type { GetStaticPaths } from 'astro'
+import ContactPage from '../components/ContactPage.astro'
 import HomePage from '../components/HomePage.astro'
 import Placeholder from '../components/Placeholder.astro'
+import ServicesPage from '../components/ServicesPage.astro'
+import SupportPage from '../components/SupportPage.astro'
+import WorkWithMePage from '../components/WorkWithMePage.astro'
 import { PAGES_COPY } from '../copy/pages.ts'
 import { LANGS, type Lang } from '../i18n/lang.ts'
 import { ROUTES, type PageId } from '../i18n/routes.ts'
@@ -29,8 +33,17 @@ interface Props {
 
 const { page, lang, alternates } = Astro.props
 const meta = PAGES_COPY[lang][page]
+/** The component of each page that has its blocks; the other pages are placeholders. */
+const PAGE_COMPONENTS: Partial<Record<PageId, typeof HomePage>> = {
+    home: HomePage,
+    'work-with-me': WorkWithMePage,
+    services: ServicesPage,
+    contact: ContactPage,
+    support: SupportPage
+}
+const Page = PAGE_COMPONENTS[page]
 ---
 
 <Base lang={lang} title={meta.title} description={meta.description} page={page} alternates={alternates}>
-    {page === 'home' ? <HomePage lang={lang} /> : <Placeholder lang={lang} page={page} />}
+    {Page === undefined ? <Placeholder lang={lang} page={page} /> : <Page lang={lang} />}
 </Base>

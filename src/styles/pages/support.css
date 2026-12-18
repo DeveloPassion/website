@@ -1,0 +1,9 @@
+/* Support: the inline styles of the mockup, as classes. Tokens only. */
+@layer components {
+    .portal-note {
+        margin-top: 2rem;
+    }
+    .invoices {
+        margin-top: 3rem;
+    }
+}

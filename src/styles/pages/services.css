@@ -1,0 +1,74 @@
+/* Services: ported from `documentation/design/mockups/pages-a.css`. Tokens only. */
+@layer components {
+    .lead-service h2 {
+        margin-top: 0.75rem;
+        font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+    }
+    .formats h3 {
+        margin: 0 0 0.75rem;
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--eyebrow);
+    }
+    .formats .formats-note {
+        margin-top: 1rem;
+        font-size: 0.875rem;
+    }
+    .proof .card {
+        display: flex;
+        flex-direction: column;
+    }
+    .proof .card .tag {
+        align-self: flex-start;
+    }
+    .proof .card .more {
+        margin-top: auto;
+        padding-top: 1rem;
+    }
+    /* PKM coaching has two actions: write or book a call. */
+    .service-card .service-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+        margin-top: 0;
+    }
+    .service-line {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        gap: 0.25rem 1.5rem;
+        margin-top: 1.5rem;
+        padding: 1.25rem 1.5rem;
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+    }
+    .service-line h3 {
+        font-size: 1.125rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+    .service-line p {
+        color: var(--muted);
+    }
+    .format-card .how {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
+        color: var(--text);
+    }
+    .format-card h3 {
+        font-size: 0.875rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--eyebrow);
+    }
+}

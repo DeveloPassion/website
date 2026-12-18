@@ -1,0 +1,79 @@
+---
+// The Contact page (section 3.7 of the site map): the address and the
+// booking link, what to write about (the three doors and the services whose
+// switch is on), and a pointer to the support page for customers.
+import { CONTACT_COPY } from '../copy/contact.ts'
+import { CONTACT } from '../data/contact.ts'
+import { enabledService } from '../data/services.ts'
+import { DOORS } from '../data/topics.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { anchorHref, pathOf } from '../i18n/routes.ts'
+import { fill } from '../i18n/ui.ts'
+import { trackEvent } from '../lib/events.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = CONTACT_COPY[lang]
+const minutes = CONTACT.booking.minutes
+const servicesPath = pathOf('services', lang)
+const SERVICE_TOPICS = ['ai-adoption', 'pkm-coaching', 'fractional-cto'] as const
+const topics = [
+    ...DOORS.map((door) => ({ href: anchorHref(door.id, lang), ...copy.topics.doors[door.id] })),
+    ...SERVICE_TOPICS.filter((id) => enabledService(id) !== undefined).map((id) => ({
+        href: `${servicesPath}#${id}`,
+        ...copy.topics.services[id]
+    }))
+]
+---
+
+<section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display" id="page-title">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="contact-grid">
+            <section class="card reach" aria-labelledby="reach-title">
+                <h2 class="sub" id="reach-title">{copy.reach.emailTitle}</h2>
+                <a class="link mail-big" href={`mailto:${CONTACT.email}`} {...trackEvent('contact_email', 'contact')}>{CONTACT.email}</a>
+                <p>{copy.reach.emailText}</p>
+                <hr />
+                <h2 class="sub">{copy.reach.callTitle}</h2>
+                <p class="call-text">{fill(copy.reach.callText, { minutes })}</p>
+                <div class="actions">
+                    <a class="button" href={CONTACT.booking.href} {...trackEvent('booking', 'contact')}>
+                        {fill(copy.reach.callButton, { minutes })}
+                    </a>
+                </div>
+            </section>
+
+            <section aria-labelledby="topics-title">
+                <h2 class="sub" id="topics-title">{copy.topics.title}</h2>
+                <ul class="row-links">
+                    {
+                        topics.map((topic) => (
+                            <li>
+                                <a href={topic.href}>
+                                    <strong class="arrow">{topic.title}</strong>
+                                    <span>{topic.text}</span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+        </div>
+
+        <div class="cta-row support-pointer">
+            <p>{copy.support.text}</p>
+            <a class="button-quiet" href={pathOf('support', lang)}>{copy.support.button}</a>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,220 @@
+---
+// The Services page (section 3.4 of the site map): the lead service when its
+// switch is on, the proof beside it, PKM coaching, fractional CTO, one line
+// for software work, and the four fixed formats. A service whose switch is
+// off shows nowhere: not in the blocks, not in the links of the page head.
+// No price anywhere.
+import { SERVICES_COPY } from '../copy/services.ts'
+import { ITEMS } from '../data/catalog.ts'
+import { CONTACT } from '../data/contact.ts'
+import { numberById } from '../data/numbers.ts'
+import { enabledService, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import { fill } from '../i18n/ui.ts'
+import { trackEvent } from '../lib/events.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = SERVICES_COPY[lang]
+const lead = leadService()
+const pkm = enabledService('pkm-coaching')
+const cto = enabledService('fractional-cto')
+const software = enabledService('software')
+const years = numberById('years-in-it').value
+const slides = ITEMS.find((item) => item.id === LEAD_PROOF.slidesItem)
+const mail = `mailto:${CONTACT.email}`
+const jumps = [
+    ...[lead, pkm, cto, software].flatMap((service) =>
+        service === undefined ? [] : [{ href: `#${service.id}`, label: copy.jump[service.id] }]
+    ),
+    { href: '#formats', label: copy.jump.formats }
+]
+const leadFormats = FORMATS.filter((format) => lead?.formats.includes(format.id))
+---
+
+<section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display" id="page-title">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+        <nav class="jump" aria-label={copy.jump.label}>
+            {jumps.map((jump) => <a class="button-quiet" href={jump.href}>{jump.label}</a>)}
+        </nav>
+    </div>
+</section>
+
+{
+    lead !== undefined && (
+        <section class="section" id={lead.id} aria-labelledby="lead-title">
+            <div class="wrap">
+                <div class="card lead-service">
+                    <div>
+                        <span class="tag">{lead.audience[lang]}</span>
+                        <h2 id="lead-title">{lead.name[lang]}</h2>
+                        <p>{lead.summary[lang]}</p>
+                        <ul class="ticks">
+                            {lead.points.map((point) => (
+                                <li>{point[lang]}</li>
+                            ))}
+                        </ul>
+                        <div class="actions">
+                            <a class="button mail" href={mail} {...trackEvent('contact_email', 'services')}>
+                                {copy.ai.primary}
+                            </a>
+                            <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'services')}>
+                                {copy.ai.secondary}
+                            </a>
+                        </div>
+                    </div>
+                    <div class="formats">
+                        <h3>{copy.ai.formatsTitle}</h3>
+                        <ul>
+                            {leadFormats.map((format) => (
+                                <li>
+                                    <span>{format.name[lang]}</span>
+                                    <span>{format.how[lang]}</span>
+                                </li>
+                            ))}
+                        </ul>
+                        <p class="formats-note muted">
+                            {copy.ai.formatsNote} <a class="link" href="#formats">{copy.ai.formatsLink}</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
+
+{
+    lead !== undefined && (
+        <section class="section section-tight" aria-labelledby="proof-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">{copy.proof.eyebrow}</span>
+                    <h2 class="display" id="proof-title">
+                        {fill(copy.proof.title, { years })}
+                    </h2>
+                </div>
+                <div class="grid cols-3 proof">
+                    <div class="card">
+                        <h3>{copy.proof.background.title}</h3>
+                        <p>{fill(copy.proof.background.text, { years })}</p>
+                        <a class="more arrow" href={pathOf('about', lang)}>
+                            {copy.proof.background.link}
+                        </a>
+                    </div>
+                    <div class="card">
+                        <h3>{copy.proof.aiWork.title}</h3>
+                        <p>{copy.proof.aiWork.text}</p>
+                        <a class="more arrow" href={LEAD_PROOF.articles} hreflang={lang === 'en' ? undefined : 'en'}>
+                            {copy.proof.aiWork.link}
+                        </a>
+                    </div>
+                    {slides !== undefined && (
+                        <div class="card">
+                            <span class="tag">{copy.proof.workshop.tag}</span>
+                            <h3>{copy.proof.workshop.title}</h3>
+                            <p>{copy.proof.workshop.text}</p>
+                            <a class="more arrow" href={slides.href} hreflang="fr">
+                                {copy.proof.workshop.link}
+                            </a>
+                        </div>
+                    )}
+                </div>
+            </div>
+        </section>
+    )
+}
+
+{
+    (pkm !== undefined || cto !== undefined || software !== undefined) && (
+        <section class="section section-tight" aria-labelledby="more-title">
+            <div class="wrap">
+                <div class="section-head">
+                    <span class="eyebrow">{copy.more.eyebrow}</span>
+                    <h2 class="display" id="more-title">
+                        {copy.more.title}
+                    </h2>
+                </div>
+                {(pkm !== undefined || cto !== undefined) && (
+                    <div class="grid cols-2">
+                        {pkm !== undefined && (
+                            <div class="card service-card" id={pkm.id}>
+                                <span class="tag">{pkm.audience[lang]}</span>
+                                <h3>{pkm.name[lang]}</h3>
+                                <p>{pkm.summary[lang]}</p>
+                                <p class="service-actions">
+                                    <a class="more arrow" href={mail} {...trackEvent('contact_email', 'services')}>
+                                        {copy.pkm.write}
+                                    </a>
+                                    <a class="more arrow" href={CONTACT.booking.href} {...trackEvent('booking', 'services')}>
+                                        {copy.pkm.book}
+                                    </a>
+                                </p>
+                            </div>
+                        )}
+                        {cto !== undefined && (
+                            <div class="card service-card" id={cto.id}>
+                                <span class="tag">{cto.audience[lang]}</span>
+                                <h3>{cto.name[lang]}</h3>
+                                <p>{cto.summary[lang]}</p>
+                                <p class="service-actions">
+                                    <a class="more arrow" href={mail} {...trackEvent('contact_email', 'services')}>
+                                        {copy.cto.write}
+                                    </a>
+                                </p>
+                            </div>
+                        )}
+                    </div>
+                )}
+                {software !== undefined && (
+                    <div class="service-line" id={software.id}>
+                        <h3>{software.name[lang]}</h3>
+                        <p>
+                            {software.summary[lang]}{' '}
+                            <a class="link" href={mail} {...trackEvent('contact_email', 'services')}>
+                                {copy.software.write}
+                            </a>
+                        </p>
+                    </div>
+                )}
+            </div>
+        </section>
+    )
+}
+
+<section class="band" id="formats" aria-labelledby="formats-title">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">{copy.formats.eyebrow}</span>
+            <h2 class="display" id="formats-title">{copy.formats.title}</h2>
+            <p>{copy.formats.text}</p>
+        </div>
+        <div class="grid cols-4">
+            {
+                FORMATS.map((format) => (
+                    <div class="card format-card">
+                        <h3>{format.name[lang]}</h3>
+                        <span class="how">{copy.formats.items[format.id].length}</span>
+                        <p>{copy.formats.items[format.id].text}</p>
+                    </div>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="cta-row">
+            <p>{copy.cta.text}</p>
+            <a class="button mail" href={mail} {...trackEvent('contact_email', 'services')}>{copy.cta.primary}</a>
+            <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'services')}>{copy.cta.secondary}</a>
+        </div>
+    </div>
+</section>
