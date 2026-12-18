@@ -62,14 +62,14 @@ const book = (id: string): string => itemById(id).name
                 <div class="dl-row">
                     <dt>{copy.facts.plugins.term}</dt>
                     <dd>
-                        {fill(copy.facts.plugins.value, { n: value('obsidian-plugins') })}
+                        {fill(copy.facts.plugins.value, { n: value('obsidian-plugins') })}{' '}
                         <span class="asof">{date('obsidian-plugins')}</span>
                     </dd>
                 </div>
                 <div class="dl-row">
                     <dt>{copy.facts.newsletter.term}</dt>
                     <dd>
-                        {fill(copy.facts.newsletter.value, { n: value('newsletter-readers') })}
+                        {fill(copy.facts.newsletter.value, { n: value('newsletter-readers') })}{' '}
                         <span class="asof">{date('newsletter-readers')}</span>
                     </dd>
                 </div>
