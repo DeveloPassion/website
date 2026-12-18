@@ -13,6 +13,9 @@ import { UI } from '../i18n/ui.ts'
 import { BAR_MEDIA, headScript } from '../lib/theme.ts'
 import { SITE_NAME, SITE_ORIGIN } from '../site.ts'
 import { BAR_COLORS } from '../styles/themes/bar.ts'
+import { SOCIAL_IMAGE } from '../data/media-kit.ts'
+import { LLMS_PATH, markdownPath } from '../agents/paths.ts'
+import { jsonForHtml, structuredData } from '../agents/structured-data.ts'
 
 interface Props {
     lang: Lang
@@ -30,6 +33,10 @@ const { lang, title, description, page, alternates, indexable = true } = Astro.p
 const ui = UI[lang]
 const fullTitle = `${title} | ${SITE_NAME}`
 const canonical = new URL(alternates[lang], SITE_ORIGIN).href
+// The files for agents: the Markdown form of the page and its structured data (a data block, no code).
+const socialImage = new URL(SOCIAL_IMAGE.path, SITE_ORIGIN).href
+const markdown = indexable ? new URL(markdownPath(alternates[lang]), SITE_ORIGIN).href : undefined
+const jsonLd = indexable && page !== undefined ? jsonForHtml(structuredData(page, lang)) : undefined
 ---
 
 <!doctype html>
@@ -54,6 +61,17 @@ const canonical = new URL(alternates[lang], SITE_ORIGIN).href
         <meta property="og:url" content={canonical} />
         <meta property="og:locale" content={OG_LOCALE[lang]} />
         <meta property="og:locale:alternate" content={OG_LOCALE[otherLang(lang)]} />
+        <meta property="og:image" content={socialImage} />
+        <meta property="og:image:type" content={SOCIAL_IMAGE.type} />
+        <meta property="og:image:width" content={String(SOCIAL_IMAGE.width)} />
+        <meta property="og:image:height" content={String(SOCIAL_IMAGE.height)} />
+        <meta property="og:image:alt" content={SOCIAL_IMAGE.alt[lang]} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content={socialImage} />
+        <meta name="twitter:image:alt" content={SOCIAL_IMAGE.alt[lang]} />
+        {markdown !== undefined && <link rel="alternate" type="text/markdown" href={markdown} />}
+        <link rel="describedby" type="text/plain" href={LLMS_PATH} />
+        {jsonLd !== undefined && <script is:inline type="application/ld+json" set:html={jsonLd} />}
         <meta name="theme-color" content={BAR_COLORS.dark} media={BAR_MEDIA.dark} data-mode="dark" />
         <meta name="theme-color" content={BAR_COLORS.light} media={BAR_MEDIA.light} data-mode="light" />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

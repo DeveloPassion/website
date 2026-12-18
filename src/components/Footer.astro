@@ -2,6 +2,7 @@
 // The footer: the logo with the slogan for each mode, one line, the
 // newsletter form (markup only: its behaviour comes in a later step), the
 // profiles, four groups of links and the bottom line.
+import { LLMS_PATH } from '../agents/paths.ts'
 import { CATALOG_STORE } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
@@ -33,7 +34,8 @@ const groups = [
             page('what-i-make', ui.nav['what-i-make']),
             page('about', ui.nav.about),
             page('media-kit', ui.pages['media-kit']),
-            page('contact', ui.nav.contact)
+            page('contact', ui.nav.contact),
+            { label: ui.footer.links.agents, href: LLMS_PATH }
         ]
     },
     {

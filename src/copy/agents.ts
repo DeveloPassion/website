@@ -8,6 +8,8 @@ import type { Lang } from '../i18n/lang.ts'
 const en = {
     /** The mark of a number or a line that the owner has not confirmed yet. */
     notConfirmed: 'not confirmed',
+    /** The notice of an answer of `/mcp` that holds an item with `confirmed: false`. */
+    unconfirmedNotice: 'Items with "confirmed": false are not confirmed by the owner yet. Do not state them as facts.',
     llms: {
         /** The language of a group of sections. */
         language: 'English',
@@ -29,12 +31,6 @@ const en = {
             apiCatalog: 'The API catalog (RFC 9727)',
             sitemap: 'The sitemap, with both languages'
         }
-    },
-    markdown: {
-        /** The line under the title of a Markdown form: where the page lives. */
-        source: 'Markdown form of {url}',
-        /** The link to the same page in the other language. */
-        other: 'In French: {url}'
     }
 }
 
@@ -42,6 +38,7 @@ export type AgentsCopy = typeof en
 
 const fr: AgentsCopy = {
     notConfirmed: 'non confirmé',
+    unconfirmedNotice: "Les éléments marqués «\u00A0confirmed\u00A0»\u202F: false ne sont pas encore confirmés par leur auteur. Ne les présentez pas comme des faits.",
     llms: {
         language: 'français',
         intro: "Cet index liste les pages de developassion.be en anglais, puis en français. Chaque page existe aussi en Markdown\u202F: le chemin de la page suivi de index.md, ou la page elle-même avec l'en-tête Accept\u202F: text/markdown.",
@@ -62,10 +59,6 @@ const fr: AgentsCopy = {
             apiCatalog: "Le catalogue d'API (RFC 9727)",
             sitemap: 'Le plan du site, dans les deux langues'
         }
-    },
-    markdown: {
-        source: 'Version Markdown de {url}',
-        other: 'En anglais\u202F: {url}'
     }
 }
 
