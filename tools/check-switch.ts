@@ -303,7 +303,7 @@ function loadSnapshot(): DnsSnapshot | undefined {
 
 // ---------- the checks ----------
 
-async function checkPdf(id: number, base: string, name: string): Promise<{ ok: boolean; reason: string }> {
+async function checkPdf(_id: number, base: string, name: string): Promise<{ ok: boolean; reason: string }> {
     const file = repoFile(name)
     if (!file) return { ok: false, reason: `${name}: not found in static/ or public/` }
     const r = await http(`${base}/${name}`, { follow: true })
