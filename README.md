@@ -121,6 +121,8 @@ Some names, links and numbers come from other sites, read once at each build (se
 
 `src/data/catalog.ts` keeps what the sources do not hold: the family of each item, its line in both languages, its status (`on-hold`), `shown` and the order. A store item is `from: 'store'`, a plugin `from: 'obsidian'`; any other item has its own name and link. A store item keeps a name of its own only where the feed has a sales title (two items). The computed numbers (`src/data/numbers.ts`, with a `source`) are the plugins, the public repositories, the public notes and the books (the count of the Books family); they carry the date of the snapshot. The counts of the other families come from their items. Hand numbers keep their `checked` date and their `confirmed` flag.
 
+Each name from a source loses its line breaks and control characters, so that it cannot add a heading or a list item to the files for agents. A store link must be a plain https URL on `store.dsebastien.net`, `www.store.dsebastien.net`, `www.dsebastien.net` or `notes.dsebastien.net` (`STORE_LINK_HOSTS` of `src/sources/config.ts`), with no user name or port; a plugin link is `https://github.com/<owner>/<repository>` for one of the two owners. Any other link is a wrong shape.
+
 The rules. When a source does not answer or its shape is wrong, `bun run build` stops with a message that names the source, keeps the snapshot as it was, and nothing is deployed: the last good version of the site stays live. The same holds for these errors of the merge:
 
 1. A feed id that the catalog does not know: the message says what to add. A new product is not launched until it is in the data of this site.

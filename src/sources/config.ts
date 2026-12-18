@@ -6,6 +6,13 @@
 /** The store feed: the products, by id. The build reads `id`, `name`, `href` and `mainCategory`; never a price. */
 export const STORE_FEED_URL = 'https://www.store.dsebastien.net/products-light.json'
 
+/**
+ * The hosts that a link of the store feed may point to: the store, and the
+ * newsletter and notes sites where some free items live. Any other host, a
+ * port, a user name or a link that is not in its plain form stops the build.
+ */
+export const STORE_LINK_HOSTS: readonly string[] = ['store.dsebastien.net', 'www.store.dsebastien.net', 'www.dsebastien.net', 'notes.dsebastien.net']
+
 /** The list of the community plugins of Obsidian. */
 export const PLUGIN_LIST_URL =
     'https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-plugins.json'

@@ -3,10 +3,23 @@
 
 import { absolute } from './paths.ts'
 
-/** A text as Markdown text: the signs that would start markup are escaped. */
+/** A run of white space that holds a line break or another control character. */
+const BREAK = /\s*[\p{Cc}\p{Zl}\p{Zp}][\s\p{Cc}\p{Zl}\p{Zp}]*/gu
+
+/**
+ * A text as inline Markdown text: on one line (a line break, with the white
+ * space around it, becomes one space, or nothing at an end), and the signs
+ * that would start markup are escaped.
+ */
 export function text(value: string): string {
-    return value.replace(/[\\`*_[\]<>]/gu, (sign) => `\\${sign}`).replace(/^([#>+-]|\d+\.)(?=\s)/u, '\\$1')
+    return value
+        .replace(BREAK, (run: string, at: number) => (at === 0 || at + run.length === value.length ? '' : ' '))
+        .replace(/[\\`*_[\]<>]/gu, (sign) => `\\${sign}`)
+        .replace(/^([#>+-]|\d+\.)(?=\s)/u, '\\$1')
 }
+
+/** The signs of a URL that would end a Markdown link or break its line: encoded. */
+const URL_SIGNS = /[\s\p{Cc}\p{Zl}\p{Zp}<>]/gu
 
 /** A URL of a link: a site path becomes an absolute URL on the canonical origin. */
 export function url(href: string, origin?: string): string {
@@ -14,9 +27,10 @@ export function url(href: string, origin?: string): string {
     return absolute(href, origin)
 }
 
-/** A Markdown link. The label is escaped; a parenthesis in the URL is encoded. */
+/** A Markdown link. The label is escaped; a parenthesis, white space or an angle bracket in the URL is encoded. */
 export function link(label: string, href: string, origin?: string): string {
-    return `[${text(label)}](${url(href, origin).replaceAll('(', '%28').replaceAll(')', '%29')})`
+    const target = url(href, origin).replaceAll('(', '%28').replaceAll(')', '%29').replace(URL_SIGNS, (sign) => encodeURIComponent(sign))
+    return `[${text(label)}](${target})`
 }
 
 /** A bulleted list. */

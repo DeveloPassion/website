@@ -3,7 +3,7 @@
 // source with a wrong shape stops the build, as a source that does not answer.
 // This module runs in the build, the tests and the Worker: no Node module.
 
-import { NOTES_INDEX_HEADING, NOTES_ORIGIN, PLUGIN_OWNERS } from './config.ts'
+import { NOTES_INDEX_HEADING, NOTES_ORIGIN, PLUGIN_OWNERS, STORE_LINK_HOSTS } from './config.ts'
 
 /** A problem with a source: it did not answer, or its shape is wrong. */
 export class SourceError extends Error {
@@ -45,21 +45,47 @@ function text(value: unknown): value is string {
     return typeof value === 'string' && value.trim() !== ''
 }
 
-function count(value: unknown): value is number {
-    return typeof value === 'number' && Number.isInteger(value) && value >= 0
+/** Control characters (line breaks included), the line and paragraph separators and the bidirectional controls. */
+const UNSAFE_RUN =
+    /\s*[\p{Cc}\p{Zl}\p{Zp}\u200E\u200F\u202A-\u202E\u2066-\u2069][\s\p{Cc}\p{Zl}\p{Zp}\u200E\u200F\u202A-\u202E\u2066-\u2069]*/gu
+
+/**
+ * A name or a label from an outside source, on one line: each run of white
+ * space that holds a control character becomes one space, and the ends are
+ * trimmed. Such a text cannot add a heading or a list item to the Markdown
+ * files for agents. `undefined` for a value that is not a string.
+ */
+export function plainText(value: unknown): string | undefined {
+    return typeof value === 'string' ? value.replace(UNSAFE_RUN, ' ').trim() : undefined
 }
 
-function httpsUrl(value: unknown): value is string {
+/** A link of the store feed: https, on one of `STORE_LINK_HOSTS`, with no user name or port, and in its plain form. */
+function storeLink(value: unknown): value is string {
     if (typeof value !== 'string') return false
     try {
-        return new URL(value).protocol === 'https:'
+        const url = new URL(value)
+        return (
+            url.protocol === 'https:' &&
+            url.username === '' &&
+            url.password === '' &&
+            url.port === '' &&
+            STORE_LINK_HOSTS.includes(url.hostname) &&
+            url.href === value
+        )
     } catch {
         return false
     }
 }
 
+const STORE_LINK_RULE = `https "href" on ${STORE_LINK_HOSTS.join(', ')}`
+
+function count(value: unknown): value is number {
+    return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
 const ID = /^[a-z0-9][a-z0-9-]*$/u
-const REPO = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u
+/** `owner/repository` on GitHub; `.` and `..` are not repository names. */
+const REPO = /^[A-Za-z0-9_.-]+\/(?!\.{1,2}$)[A-Za-z0-9_.-]+$/u
 const DATE = /^\d{4}-\d{2}-\d{2}$/u
 
 /** The products of the store feed (`products-light.json`): id, name, link and category of each. */
@@ -79,14 +105,16 @@ export function parseStoreFeed(raw: unknown): StoreProduct[] {
     return products.map((product, index) => {
         const at = `${where}, product ${String(index + 1)}`
         if (!isRecord(product)) throw new SourceError(`${at} is not an object.`)
-        const { id, name, href, mainCategory } = product
+        const { id, href } = product
+        const name = plainText(product['name'])
+        const category = plainText(product['mainCategory'])
         if (typeof id !== 'string' || !ID.test(id)) throw new SourceError(`${at} has no valid "id".`)
         if (seen.has(id)) throw new SourceError(`${where} lists the id "${id}" twice.`)
         seen.add(id)
         if (!text(name)) throw new SourceError(`${at} ("${id}") has no "name".`)
-        if (!httpsUrl(href)) throw new SourceError(`${at} ("${id}") has no https "href".`)
-        if (!text(mainCategory)) throw new SourceError(`${at} ("${id}") has no "mainCategory".`)
-        return { id, name: name.trim(), href, category: mainCategory }
+        if (!storeLink(href)) throw new SourceError(`${at} ("${id}") has no ${STORE_LINK_RULE}.`)
+        if (!text(category)) throw new SourceError(`${at} ("${id}") has no "mainCategory".`)
+        return { id, name, href, category }
     })
 }
 
@@ -110,11 +138,13 @@ export function parsePluginList(raw: unknown, owners: readonly string[] = PLUGIN
     raw.forEach((entry: unknown, index) => {
         const at = `${where}, entry ${String(index + 1)}`
         if (!isRecord(entry)) throw new SourceError(`${at} is not an object.`)
-        const { id, name, author, repo } = entry
+        const { author, repo } = entry
+        const id = plainText(entry['id'])
+        const name = plainText(entry['name'])
         if (!text(id) || !text(name) || typeof author !== 'string' || typeof repo !== 'string' || !REPO.test(repo)) {
             throw new SourceError(`${at} lacks "id", "name", "author" or an "owner/repository" "repo".`)
         }
-        if (isMine(repo, owners)) mine.push({ id, name: name.trim(), repo })
+        if (isMine(repo, owners)) mine.push({ id, name, repo })
     })
     if (mine.length === 0) {
         throw new SourceError(`${where} has no plugin of ${owners.join(' or ')}: the list or its shape changed.`)
@@ -190,19 +220,26 @@ export function parseSnapshot(raw: unknown): Snapshot {
         throw new SourceError(`${where} lacks "store", "plugins", "githubPublicRepos" or "publicNotes".`)
     }
     const products = store.map((product: unknown) => {
-        if (!isRecord(product) || !text(product['id']) || !text(product['name']) || !httpsUrl(product['href']) || !text(product['category'])) {
+        const id = isRecord(product) ? plainText(product['id']) : undefined
+        const name = isRecord(product) ? plainText(product['name']) : undefined
+        const category = isRecord(product) ? plainText(product['category']) : undefined
+        if (!isRecord(product) || !text(id) || !text(name) || typeof product['href'] !== 'string' || !text(category)) {
             throw new SourceError(`${where} has a store product without "id", "name", "href" or "category".`)
         }
-        return { id: product['id'], name: product['name'], href: product['href'], category: product['category'] }
+        const href = product['href']
+        if (!storeLink(href)) throw new SourceError(`${where} has the store product "${id}" with no ${STORE_LINK_RULE}.`)
+        return { id, name, href, category }
     })
     const mine = plugins.map((plugin: unknown) => {
-        if (!isRecord(plugin) || !text(plugin['id']) || !text(plugin['name']) || typeof plugin['repo'] !== 'string' || !REPO.test(plugin['repo'])) {
+        const id = isRecord(plugin) ? plainText(plugin['id']) : undefined
+        const name = isRecord(plugin) ? plainText(plugin['name']) : undefined
+        if (!isRecord(plugin) || !text(id) || !text(name) || typeof plugin['repo'] !== 'string' || !REPO.test(plugin['repo'])) {
             throw new SourceError(`${where} has a plugin without "id", "name" or "repo".`)
         }
         if (!isMine(plugin['repo'])) {
             throw new SourceError(`${where} has the plugin ${plugin['repo']}, whose owner is not ${PLUGIN_OWNERS.join(' or ')}.`)
         }
-        return { id: plugin['id'], name: plugin['name'], repo: plugin['repo'] }
+        return { id, name, repo: plugin['repo'] }
     })
     return { fetchedAt, store: products, plugins: mine, githubPublicRepos, publicNotes }
 }
