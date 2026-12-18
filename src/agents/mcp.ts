@@ -218,7 +218,13 @@ export async function answerPost(request: Request, context: ToolContext): Promis
     if (!/^application\/json\b/iu.test(type)) {
         return error(null, ERRORS.invalidRequest, 'Send the message as Content-Type: application/json.', undefined, 415)
     }
-    const raw = await readBody(request)
+    let raw: string | undefined
+    try {
+        raw = await readBody(request)
+    } catch {
+        // The client went away or its body stream failed midway.
+        return error(null, ERRORS.invalidRequest, 'The body could not be read.', undefined, 400)
+    }
     if (raw === undefined) return error(null, ERRORS.invalidRequest, 'The message is too long.', undefined, 413)
     let message: unknown
     try {

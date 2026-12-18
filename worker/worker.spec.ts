@@ -389,6 +389,27 @@ describe('/mcp, transport rules', () => {
         expect(((await over.json()) as RpcAnswer).error?.message).toBe('The message is too long.')
     })
 
+    test('a body that fails while it is read answers 400 with a JSON-RPC error', async () => {
+        let pulled = 0
+        const body = new ReadableStream<Uint8Array>({
+            pull(controller) {
+                pulled += 1
+                if (pulled === 1) controller.enqueue(new TextEncoder().encode('{"jsonrpc":'))
+                else controller.error(new Error('connection reset'))
+            }
+        })
+        const own = createWorker({ limiter: memoryLimiter({ limit: 1000, period: 60 }) })
+        const response = await own.fetch(
+            new Request(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body, duplex: 'half' } as RequestInit),
+            env
+        )
+        expect(response.status).toBe(400)
+        expect(response.headers.get('content-type')).toBe('application/json')
+        const answer = (await response.json()) as RpcAnswer
+        expect(answer.error?.code).toBe(ERRORS.invalidRequest)
+        expect(answer.error?.message).toBe('The body could not be read.')
+    })
+
     test('the rate limit runs before the body is read', async () => {
         let pulled = 0
         const body = new ReadableStream<Uint8Array>(
