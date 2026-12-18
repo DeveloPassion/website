@@ -1,0 +1,32 @@
+/*
+ * The states of the newsletter form of the footer (`src/newsletter/form.ts`).
+ * The hint and the live region share one grid cell: a message takes the
+ * place of the hint, and every message is shorter than the hint, so the form
+ * keeps its height. The state is in the words of the message, never in a
+ * colour alone.
+ */
+.newsletter-note {
+    display: grid;
+}
+.newsletter-note > * {
+    grid-area: 1 / 1;
+}
+.newsletter-status {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--text);
+}
+.newsletter[data-state] .hint {
+    visibility: hidden;
+}
+.newsletter[data-state='error'] .newsletter-status {
+    font-weight: 600;
+}
+.newsletter[data-state='sending'] .button {
+    cursor: progress;
+}
+/* A thicker edge that does not move the field. */
+.newsletter .field[aria-invalid='true'] {
+    border-color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--text);
+}

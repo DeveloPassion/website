@@ -42,6 +42,38 @@ The site is a static Astro site, served as a Cloudflare Worker with static asset
 1. The hash of the one inline script, the head script that shows the mode and the theme before the first paint. The build reads it from the built pages, and it stops when a page holds another inline script. Every other script and every style sheet is a file of the site.
 2. The origin of the analytics proxy, from the environment variable `ANALYTICS_ORIGIN` at build time (for example `ANALYTICS_ORIGIN=https://stats.example.com bun run build`). Without it, the policy names no analytics origin.
 
+The template also allows `https://www.dsebastien.net` in `connect-src` (the members API, for the newsletter form) and in `form-action` (its newsletter page, for the form without JavaScript).
+
+## Analytics
+
+Plausible, through the first-party proxy of the owner. The settings come from environment variables at build time; none of them is in the repository. With none set (a local build, the tests, CI), the pages have no analytics tag and send nothing.
+
+| Variable | Holds |
+|---|---|
+| `ANALYTICS_ORIGIN` | The https origin of the proxy, with no path. It turns the analytics on, gives the host of the script and of the events, and is the one analytics origin of `script-src` and `connect-src`. |
+| `ANALYTICS_DOMAIN` | The site id in Plausible. Required with `ANALYTICS_ORIGIN`. |
+| `ANALYTICS_SCRIPT_PATH` | Optional. The path of the `script.manual.js` on the proxy (default: `/js/script.manual.js`). |
+| `ANALYTICS_EVENT_PATH` | Optional. The path of the events on the proxy (default: `/api/event`). |
+
+A build with a part of them (the origin without the domain, a domain or a path without the origin) stops and names the missing variable. Run `bun run test:dist` with the same environment as the build: it checks that the analytics origin, and only it, is in the policy and on every page.
+
+The script is the `manual` variant: each page sends its own page view (`src/analytics/track.ts`), in both languages. A not found page sends `/404` as its address, with the missing path as the property `path`. The events (`src/lib/events.ts`), for the goals of Plausible:
+
+| Event | Sent on | Properties |
+|---|---|---|
+| `contact_email` | a click on the email address | `page` |
+| `booking` | a click on the booking link | `page` |
+| `media_kit_download` | a click on a file of the media kit | `page`, `file` (the file name) |
+| `link_out` | a click (or a middle click) on a link to another site | `page`, `host` (the host of the target) |
+| `palette_open` | an opening of the command palette | `page`, `via` (`button` or `key`) |
+| `newsletter_submit` | a submit of the newsletter form | `page`, `result` (`sent`, `already`, `invalid`, `refused` or `failed`) |
+
+`page` is the id of the page in the route table (`home`, `contact`, `media-kit`, ...), the same in both languages, or `not-found`. For the goals: a custom event goal for each event, a pageview goal for `/404`, and the custom properties `page`, `file`, `host`, `via`, `result` and `path`. A signup is the goal `newsletter_submit` with `result` `sent`.
+
+## Newsletter form
+
+The form of the footer subscribes a reader to the newsletter of `https://www.dsebastien.net` (Ghost), as the notes website does: an integrity token from its members API, then the signup with that token (`src/newsletter/signup.ts`). Ghost sends a mail that the reader must confirm. The form checks the address first, then shows "sending", the success or the error in a live region in the place of the hint (`src/newsletter/form.ts`); the messages come from `src/i18n/ui.ts`. Without JavaScript the form opens the newsletter page of dsebastien.net; its field has no name, so the address never goes into an address bar. `bun test src/newsletter` checks it with a fake network: never post a real address to the live service from a test or a trial.
+
 ## Fixed files
 
 The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes: `tests/fixed-files.spec.ts` compares their SHA-256 hashes. `.well-known/security.txt` must have an `Expires` date less than one year ahead: `bun run test:dist` fails when the date is not later than the build, and prints a warning when fewer than 60 days are left. Then set a new date.

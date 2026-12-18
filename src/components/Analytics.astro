@@ -1,0 +1,14 @@
+---
+// The analytics tag of the head (`src/analytics/settings.ts`): the script of
+// the proxy, as a file with its settings in data attributes. A build without
+// the settings writes no tag, and the module of the page view and the events
+// (`src/scripts/analytics.ts`, a file of the build) then does nothing.
+import { analyticsOfEnvironment, analyticsTag } from '../analytics/settings.ts'
+
+const settings = analyticsOfEnvironment(process.env)
+---
+
+{settings !== undefined && <script is:inline {...analyticsTag(settings)} />}
+<script>
+    import '../scripts/analytics.ts'
+</script>

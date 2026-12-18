@@ -1,6 +1,8 @@
 ---
 // The footer: the logo with the slogan for each mode, one line, the
-// newsletter form (markup only: its behaviour comes in a later step), the
+// newsletter form (its script is `src/newsletter/form.ts`: without
+// JavaScript, the form opens the newsletter page of dsebastien.net, and its
+// field has no name, so the address stays out of the address bar), the
 // profiles, four groups of links and the bottom line.
 import { CATALOG_STORE } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
@@ -13,6 +15,8 @@ import { formatNumber, type Lang } from '../i18n/lang.ts'
 import { trackEvent, type EventPage } from '../lib/events.ts'
 import { pathOf, type PageId } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
+import { MESSAGE_KEYS, messageAttribute } from '../newsletter/form.ts'
+import { NEWSLETTER_PAGE } from '../newsletter/signup.ts'
 import Icon from './Icon.astro'
 
 interface Props {
@@ -76,22 +80,30 @@ const year = new Date().getUTCFullYear()
                 <img class="footer-logo only-dark" src="/images/developassion-logo-slogan-on-dark.svg" width="328" height="68" alt={logoAlt} lang="en" />
                 <img class="footer-logo only-light" src="/images/developassion-logo-slogan-on-light.svg" width="328" height="68" alt={logoAlt} lang="en" />
                 <p>{ui.footer.line}</p>
-                <form class="newsletter" action="#" data-newsletter>
+                <form
+                    class="newsletter"
+                    action={NEWSLETTER_PAGE}
+                    method="get"
+                    data-newsletter
+                    {...Object.fromEntries(MESSAGE_KEYS.map((key) => [messageAttribute(key), ui.footer.newsletter[key]]))}
+                >
                     <label for="newsletter-email">{ui.footer.newsletter.label}</label>
                     <div class="row">
                         <input
                             class="field"
                             id="newsletter-email"
-                            name="email"
                             type="email"
                             autocomplete="email"
                             required
                             placeholder={ui.footer.newsletter.placeholder}
-                            aria-describedby="newsletter-hint"
+                            aria-describedby="newsletter-hint newsletter-status"
                         />
                         <button class="button" type="submit">{ui.footer.newsletter.button}</button>
                     </div>
-                    <p class="hint" id="newsletter-hint">{hint}</p>
+                    <div class="newsletter-note">
+                        <p class="hint" id="newsletter-hint">{hint}</p>
+                        <p class="newsletter-status" id="newsletter-status" role="status" data-newsletter-status></p>
+                    </div>
                 </form>
                 <ul class="profiles" aria-label={ui.footer.profiles}>
                     {
@@ -130,3 +142,6 @@ const year = new Date().getUTCFullYear()
         </div>
     </div>
 </footer>
+<script>
+    import '../scripts/newsletter.ts'
+</script>
