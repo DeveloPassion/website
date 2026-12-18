@@ -1,7 +1,8 @@
-// The copy of the home page, in each language: the draft text of the
-// approved mockups. The final copy comes later from `documentation/copy/`.
-// Names, links and numbers are not here: they come from the data files.
-// `{name}` marks a value that the page puts in.
+// The copy of the home page, in each language: the final text of
+// `documentation/copy/home.*.md`. Names, links and numbers are not here: they
+// come from the data files (the doors from `topics`, the lead service from
+// `services`, the numbers from `numbers`, the tiles from `catalog`, the
+// values from `values`). `{name}` marks a value that the page puts in.
 
 import type { Lang } from '../i18n/lang.ts'
 
@@ -11,28 +12,38 @@ const en = {
         titleStart: "I'm Sébastien Dubois, an ",
         titleAccent: 'AI and knowledge management',
         titleEnd: ' expert and a software architect.',
-        lead: 'DeveloPassion is my company. This is the place to work with me: feature me, sponsor my work, build something together, or bring me into your organisation.',
+        lead: 'DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.',
         primary: 'Work with me',
         secondary: 'See what I make',
         since: 'since {month}'
     },
     doors: {
         eyebrow: 'Work with me',
-        title: 'You have a proposal. Pick your door.'
+        title: 'You have a proposal. Pick the door that fits.'
     },
     numbers: {
         title: 'In numbers'
     },
     services: {
         eyebrow: 'Services',
-        title: 'For organisations, and for people',
-        formats: 'Four fixed formats',
-        more: 'See the services'
+        title: 'For organizations and for individuals',
+        lead: {
+            tag: 'For organizations',
+            items: {
+                governance: 'AI governance',
+                sdlc: 'AI in the software development life cycle',
+                marketplace: 'Setup of an internal AI marketplace',
+                tools: 'Help with GitHub Copilot Enterprise, Claude and Claude Code'
+            },
+            primary: 'See the services',
+            secondary: 'Book a call'
+        },
+        formats: 'Four fixed formats'
     },
     make: {
         eyebrow: 'What I make',
         title: 'Nine families, one page',
-        lead: 'Each thing has one line and one link to the place where it lives.'
+        lead: 'Each item gets one line and one link to the place where it lives.'
     },
     about: {
         eyebrow: 'About',
@@ -41,7 +52,8 @@ const en = {
     },
     contact: {
         title: 'Have something in mind? Write to me.',
-        text: 'Tell me who you are and what you propose. Or book a {minutes}-minute call.'
+        text: 'Tell me who you are and what you propose. Or book a {minutes}-minute call.',
+        book: 'Book a call'
     }
 }
 
@@ -53,28 +65,38 @@ const fr: HomeCopy = {
         titleStart: 'Je suis Sébastien Dubois, expert en ',
         titleAccent: 'IA et en gestion des connaissances',
         titleEnd: ', et architecte logiciel.',
-        lead: "DeveloPassion est mon entreprise. C'est ici que l'on travaille avec moi : m'inviter, sponsoriser mon travail, construire quelque chose ensemble, ou me faire intervenir dans votre organisation.",
+        lead: "DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.",
         primary: 'Travailler avec moi',
         secondary: 'Voir ce que je crée',
         since: 'depuis {month}'
     },
     doors: {
         eyebrow: 'Travailler avec moi',
-        title: 'Vous avez une proposition. Choisissez votre porte.'
+        title: "Vous avez une proposition. Voici trois portes d'entrée."
     },
     numbers: {
         title: 'En chiffres'
     },
     services: {
         eyebrow: 'Services',
-        title: 'Pour les organisations, et pour les personnes',
-        formats: 'Quatre formats fixes',
-        more: 'Voir les services'
+        title: 'Pour les organisations et pour les particuliers',
+        lead: {
+            tag: 'Pour les organisations',
+            items: {
+                governance: "Gouvernance de l'IA",
+                sdlc: "L'IA dans le cycle de développement logiciel",
+                marketplace: "Mise en place d'une marketplace IA interne",
+                tools: 'Accompagnement sur GitHub Copilot Enterprise, Claude et Claude Code'
+            },
+            primary: 'Voir les services',
+            secondary: 'Réserver un appel'
+        },
+        formats: 'Quatre formats fixes'
     },
     make: {
         eyebrow: 'Ce que je crée',
         title: 'Neuf familles, une seule page',
-        lead: "Chaque chose a une ligne et un lien vers l'endroit où elle vit."
+        lead: "Chaque élément a une ligne et un lien vers l'endroit où il se trouve."
     },
     about: {
         eyebrow: 'À propos',
@@ -82,8 +104,9 @@ const fr: HomeCopy = {
         more: 'En savoir plus sur moi'
     },
     contact: {
-        title: 'Une idée en tête ? Écrivez-moi.',
-        text: 'Dites-moi qui vous êtes et ce que vous proposez. Ou réservez un appel de {minutes} minutes.'
+        title: 'Une idée en tête ? Écrivez-moi.',
+        text: 'Dites-moi qui vous êtes et ce que vous proposez. Ou réservez un appel de {minutes} minutes.',
+        book: 'Réserver un appel'
     }
 }
 

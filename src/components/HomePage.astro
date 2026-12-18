@@ -15,7 +15,8 @@ import { DOORS } from '../data/topics.ts'
 import { homeValues } from '../data/values.ts'
 import { formatMonth, formatNumber, type Lang } from '../i18n/lang.ts'
 import { anchorHref, pathOf } from '../i18n/routes.ts'
-import { fill, UI } from '../i18n/ui.ts'
+import { fill } from '../i18n/ui.ts'
+import { trackEvent } from '../lib/events.ts'
 import NumberStat from './NumberStat.astro'
 
 interface Props {
@@ -24,7 +25,6 @@ interface Props {
 
 const { lang } = Astro.props
 const copy = HOME_COPY[lang]
-const ui = UI[lang]
 const lead = leadService()
 const others = enabledServices().filter((service) => !service.lead)
 const servicesPath = pathOf('services', lang)
@@ -116,20 +116,20 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
             {
                 lead !== undefined && (
                     <div>
-                        <span class="tag">{lead.audience[lang]}</span>
+                        <span class="tag">{copy.services.lead.tag}</span>
                         <h3>{lead.name[lang]}</h3>
-                        <p>{lead.summary[lang]}</p>
+                        <p>{lead.short[lang]}</p>
                         <ul class="ticks">
-                            {lead.points.map((point) => (
-                                <li>{point[lang]}</li>
+                            {Object.values(copy.services.lead.items).map((item) => (
+                                <li>{item}</li>
                             ))}
                         </ul>
                         <div class="actions">
                             <a class="button" href={servicesPath}>
-                                {copy.services.more}
+                                {copy.services.lead.primary}
                             </a>
-                            <a class="button-quiet" href={CONTACT.booking.href}>
-                                {ui.actions.book}
+                            <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'home')}>
+                                {copy.services.lead.secondary}
                             </a>
                         </div>
                     </div>
@@ -214,8 +214,8 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
                 <p>{fill(copy.contact.text, { minutes: CONTACT.booking.minutes })}</p>
             </div>
             <div class="actions">
-                <a class="button mail" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
-                <a class="button-quiet" href={CONTACT.booking.href}>{ui.actions.book}</a>
+                <a class="button mail" href={`mailto:${CONTACT.email}`} {...trackEvent('contact_email', 'home')}>{CONTACT.email}</a>
+                <a class="button-quiet" href={CONTACT.booking.href} {...trackEvent('booking', 'home')}>{copy.contact.book}</a>
             </div>
         </div>
     </div>
