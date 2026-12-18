@@ -35,6 +35,7 @@
     --theme-card-edge-hover: #a78bfa;
     --theme-border: rgb(196 181 253 / 0.14);
     --theme-border-strong: rgb(196 181 253 / 0.3);
+    --theme-field-border: rgb(196 181 253 / 0.54);
     --theme-shadow-raised: 0 24px 60px -20px rgb(0 0 0 / 0.85);
     --theme-shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 16px 40px -20px rgb(0 0 0 / 0.8);
     --theme-shadow-card-hover:
@@ -72,6 +73,7 @@
     --theme-card-edge-hover: #c4b5fd;
     --theme-border: rgb(23 22 43 / 0.08);
     --theme-border-strong: rgb(23 22 43 / 0.2);
+    --theme-field-border: rgb(23 22 43 / 0.52);
     --theme-shadow-raised: 0 24px 60px -20px rgb(76 29 149 / 0.35);
     --theme-shadow-card: 0 1px 2px rgb(23 22 43 / 0.06), 0 12px 32px -16px rgb(76 29 149 / 0.25);
     --theme-shadow-card-hover:

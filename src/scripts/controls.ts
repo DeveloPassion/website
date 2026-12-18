@@ -68,22 +68,28 @@ for (const select of selects) {
     })
 }
 
-// Phone menu
+// Phone menu: below 76rem. It closes with Escape, and when the window grows
+// past the breakpoint, where the navigation shows in the header row.
 const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]')
 const panel = document.querySelector<HTMLElement>('[data-menu-panel]')
 if (menuButton !== null && panel !== null) {
+    const isOpen = (): boolean => panel.dataset['open'] !== undefined
     const setMenu = (open: boolean): void => {
-        panel.hidden = !open
+        if (open) panel.dataset['open'] = ''
+        else delete panel.dataset['open']
         menuButton.setAttribute('aria-expanded', String(open))
     }
     menuButton.addEventListener('click', () => {
-        setMenu(panel.hidden)
+        setMenu(!isOpen())
     })
     document.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && !panel.hidden) {
+        if (event.key === 'Escape' && isOpen()) {
             setMenu(false)
             menuButton.focus()
         }
+    })
+    matchMedia('(min-width: 76rem)').addEventListener('change', (event) => {
+        if (event.matches) setMenu(false)
     })
 }
 

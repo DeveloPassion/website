@@ -86,6 +86,8 @@ export function showDesign(design: string, page: Document): void {
  * first paint. It reads the stored choices and the query, and writes nothing.
  */
 export const headScript = `{
+    // The page runs scripts: the phone menu waits for its button (\`src/styles/components.css\`).
+    document.documentElement.dataset.js = ''
     const query = new URLSearchParams(location.search)
     let mode = null
     let design = null

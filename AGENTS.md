@@ -19,7 +19,7 @@ Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run b
 5. **One route table.** A new page gets its row in `src/i18n/routes.ts` first. No redirect on the browser language.
 6. **A service whose switch is off shows nowhere.** Read the services through `enabledServices()` and `leadService()`.
 7. **Fixed files keep their bytes.** The two terms PDF files and `.well-known/funding-manifest-urls` must not change. A test checks the hashes.
-8. **Accessibility is WCAG 2.2 AA.** One h1 per page, landmarks, a visible focus, touch targets of 44 px, no motion when the reader asks for less.
+8. **Accessibility is WCAG 2.2 AA.** One h1 per page, landmarks, a visible focus, touch targets of 44 px (2.75rem) for a touch pointer (the controls of the header shrink to 36 px only for a fine pointer, `pointer: fine`, as in the design), field borders of 3:1, no motion when the reader asks for less.
 9. **No secret in the repository.** No account id, no API key, no private host name.
 10. Record the source of copied code in `ORIGIN.md`.
 11. **No inline script, no inline style.** The content security policy (`public/_headers`) allows the files of the site and the hash of the head script only. A new script is a file (a `<script>` that Astro bundles), a new style goes in `src/styles/`, and a new external origin goes in `public/_headers`.

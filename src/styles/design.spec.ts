@@ -106,15 +106,41 @@ async function themeBlock(selector: string, file: string): Promise<string> {
     return text.slice(start, text.indexOf('\n}', start))
 }
 
-/** The hex colors of one block of a theme. */
+/** The colors of one block of a theme: hex values and `rgb()` values, with or without alpha. */
 async function themeValues(selector: string, file: string): Promise<Map<string, string>> {
     const block = await themeBlock(selector, file)
     return new Map(
-        [...block.matchAll(/--theme-([a-z0-9-]+):\s*(#[0-9a-fA-F]{6})\s*;/gu)].map(([, name = '', value = '']) => [
+        [...block.matchAll(/--theme-([a-z0-9-]+):\s*(#[0-9a-fA-F]{6}|rgb\([^)]*\))\s*;/gu)].map(([, name = '', value = '']) => [
             name,
             value
         ])
     )
+}
+
+interface Color {
+    readonly rgb: readonly [number, number, number]
+    readonly alpha: number
+}
+
+/** A color of a theme: `#rrggbb`, `rgb(r g b)` or `rgb(r g b / a)`. */
+function parseColor(value: string): Color {
+    if (value.startsWith('#')) {
+        const [r = 0, g = 0, b = 0] = [1, 3, 5].map((at) => Number.parseInt(value.slice(at, at + 2), 16))
+        return { rgb: [r, g, b], alpha: 1 }
+    }
+    const match = /^rgb\(\s*(\d+)\s+(\d+)\s+(\d+)\s*(?:\/\s*([\d.]+)(%?)\s*)?\)$/u.exec(value)
+    if (match === null) {
+        throw new Error(`Not a color: ${value}`)
+    }
+    const [, r = '0', g = '0', b = '0', a, percent] = match
+    const alpha = a === undefined ? 1 : Number(a) / (percent === '%' ? 100 : 1)
+    return { rgb: [Number(r), Number(g), Number(b)], alpha }
+}
+
+/** A color with alpha laid on an opaque surface: the color that the eye sees. */
+function over(color: Color, surface: Color): Color {
+    const mix = (at: 0 | 1 | 2): number => color.rgb[at] * color.alpha + surface.rgb[at] * (1 - color.alpha)
+    return { rgb: [mix(0), mix(1), mix(2)], alpha: 1 }
 }
 
 /** The names of the variables of one block of a theme. */
@@ -123,21 +149,30 @@ async function themeNames(selector: string, file: string): Promise<string[]> {
     return [...block.matchAll(/--theme-([a-z0-9-]+):/gu)].map(([, name = '']) => name)
 }
 
-/** The relative luminance of a color (WCAG 2.2). */
-function luminance(hex: string): number {
-    const [r = 0, g = 0, b = 0] = [1, 3, 5].map((at) => {
-        const channel = Number.parseInt(hex.slice(at, at + 2), 16) / 255
+/** The relative luminance of an opaque color (WCAG 2.2). */
+function luminance(color: Color): number {
+    const [r = 0, g = 0, b = 0] = color.rgb.map((value) => {
+        const channel = value / 255
         return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4
     })
     return 0.2126 * r + 0.7152 * g + 0.0722 * b
 }
 
-function contrast(one: string, two: string): number {
-    const [light, dark] = [luminance(one), luminance(two)].sort((a, b) => b - a)
+/** The contrast of a color (alpha allowed) on an opaque surface. */
+function contrast(one: string, surface: string): number {
+    const fill = parseColor(surface)
+    if (fill.alpha !== 1) {
+        throw new Error(`A surface must be opaque: ${surface}`)
+    }
+    const [light, dark] = [luminance(over(parseColor(one), fill)), luminance(fill)].sort((a, b) => b - a)
     return ((light ?? 0) + 0.05) / ((dark ?? 0) + 0.05)
 }
 
-/** The surfaces that text lies on. The glow is the decoration of the page and of a band. */
+/**
+ * The surfaces that text and controls lie on: the page, the bar and the
+ * cards, the raised surface (`--surface-up`), the well of the footer and of
+ * the bands, and the glow, the decoration of the page and of a band.
+ */
 const SURFACES = ['background', 'surface', 'surface-elevated', 'well', 'glow']
 
 /** Each pair that must pass, with its minimum: text 4.5, a part of the interface 3 (WCAG 1.4.3, 1.4.11). */
@@ -150,6 +185,8 @@ const PAIRS: readonly (readonly [string, string, number])[] = [
     ...['focus', 'link-decoration', 'link-decoration-end'].flatMap((line) =>
         SURFACES.map((surface) => [line, surface, 3] as const)
     ),
+    // The edge of a field and of a select (WCAG 1.4.11).
+    ...SURFACES.map((surface) => ['field-border', surface, 3] as const),
     // The flower of the header is a graphic on the bar (the surface).
     ['brand', 'surface', 3],
     // The text of a button on its fill, at rest and under the pointer.
@@ -197,5 +234,14 @@ describe('contrast of the themes', () => {
     test('measures a known pair', () => {
         expect(contrast('#ffffff', '#000000')).toBeCloseTo(21, 5)
         expect(contrast('#ffffff', '#37404c')).toBeCloseTo(10.5, 1)
+    })
+
+    test('measures a color with alpha on its surface', () => {
+        expect(contrast('rgb(255 255 255)', '#000000')).toBeCloseTo(21, 5)
+        expect(contrast('rgb(0 0 0 / 0)', '#ffffff')).toBeCloseTo(1, 5)
+        // Half black on white is #808080: 3.95:1.
+        expect(contrast('rgb(0 0 0 / 0.5)', '#ffffff')).toBeCloseTo(contrast('#808080', '#ffffff'), 1)
+        expect(contrast('rgb(0 0 0 / 50%)', '#ffffff')).toBeCloseTo(contrast('rgb(0 0 0 / 0.5)', '#ffffff'), 5)
+        expect(() => contrast('#000000', 'rgb(0 0 0 / 0.5)')).toThrow()
     })
 })

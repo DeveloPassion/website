@@ -2,7 +2,8 @@
 // The header: the flower and the site name, the five entries of the
 // navigation, the support link, the language switcher, the theme controls,
 // the search button (the command palette comes in a later step) and the
-// phone menu below 76rem.
+// phone menu below 76rem. Without a script, the links of the menu show under
+// the header row (`src/styles/components.css`).
 import type { Lang } from '../i18n/lang.ts'
 import { pathOf, type PageId } from '../i18n/routes.ts'
 import { UI } from '../i18n/ui.ts'
@@ -65,7 +66,7 @@ const here = (id: PageId): 'page' | undefined => (id === current ? 'page' : unde
             </button>
         </div>
     </div>
-    <div class="menu-panel" id="menu-panel" data-menu-panel hidden>
+    <div class="menu-panel" id="menu-panel" data-menu-panel>
         <nav aria-label={ui.controls.menu}>
             {
                 entries.map((entry) => (

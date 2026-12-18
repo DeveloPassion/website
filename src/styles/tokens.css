@@ -42,6 +42,8 @@
     --card-edge-hover: var(--theme-card-edge-hover);
     --border: var(--theme-border);
     --border-strong: var(--theme-border-strong);
+    /* The edge of a field or a select: 3:1 on every surface (WCAG 1.4.11). */
+    --field-border: var(--theme-field-border);
     --shadow-raised: var(--theme-shadow-raised);
     --shadow-card: var(--theme-shadow-card);
     --shadow-card-hover: var(--theme-shadow-card-hover);
