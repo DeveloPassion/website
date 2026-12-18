@@ -999,6 +999,10 @@ main {
     display: grid;
     gap: 3rem;
 }
+/* A grid item is never narrower than its content: the newsletter field made the footer 343px wide at 320px (WCAG 1.4.10, reflow). */
+.footer-top > * {
+    min-width: 0;
+}
 @media (min-width: 64rem) {
     .footer-top {
         grid-template-columns: 1fr 1.6fr;
