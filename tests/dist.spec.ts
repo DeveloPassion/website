@@ -299,6 +299,17 @@ describe('files for agents', () => {
         expect((JSON.parse(read('/.well-known/ai-catalog.json')) as { entries: unknown[] }).entries.length).toBeGreaterThan(0)
     })
 
+    test('no page, no Markdown file and no llms.txt keeps a mark of the public notes', () => {
+        const files = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
+            .filter((file) => /\.(?:html|md)$/u.test(file) || file.endsWith('llms.txt'))
+            .map((file) => `/${file.split(sep).join('/')}`)
+        expect(files).toContain('/llms.txt')
+        expect(files).toContain('/index.md')
+        for (const file of files) {
+            expect(read(file), file).not.toContain('{publicNotes')
+        }
+    })
+
     test('the footer links to llms.txt on every page', () => {
         for (const page of PAGES) {
             expect(tags(read(page.file), 'a').some((a) => a['href'] === '/llms.txt'), page.path).toBe(true)

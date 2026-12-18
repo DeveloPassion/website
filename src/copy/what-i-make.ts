@@ -67,7 +67,7 @@ const en = {
     parts: '{first} and {second}.',
     /** The number under the line of a site, with its date. */
     asof: {
-        'public-notes': 'about {n} notes · {date}',
+        'public-notes': '{publicNotes} notes · {date}',
         concepts: '{n} concepts · {date}'
     },
     cta: {
@@ -138,7 +138,7 @@ const fr: WhatIMakeCopy = {
     },
     parts: '{first} et {second}.',
     asof: {
-        'public-notes': 'environ {n} notes · {date}',
+        'public-notes': '{publicNotes} notes · {date}',
         concepts: '{n} concepts · {date}'
     },
     cta: {

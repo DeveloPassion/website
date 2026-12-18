@@ -128,7 +128,6 @@ function workWithMe(lang: Lang): string {
     const stat = (id: NumberId, label: string): string => {
         return `${strong(numberFact(id, lang).text)} ${text(label)} ${dateNote(id, lang)}`
     }
-    const notes = numberById('public-notes')
     return blocks([
         `# ${text(copy.head.title)}`,
         text(copy.head.lead),
@@ -147,7 +146,7 @@ function workWithMe(lang: Lang): string {
         list([
             stat('newsletter-readers', copy.sponsor.stats.newsletter),
             stat('knowii-members', copy.sponsor.stats.members),
-            `${strong(`${String(Math.round(notes.value / 1000))}K`)} ${text(copy.sponsor.stats.notes)} (${text(copy.sponsor.stats.notesDate)})`
+            `${strong(copy.sponsor.stats.notesValue)} ${text(copy.sponsor.stats.notes)} (${text(copy.sponsor.stats.notesDate)})`
         ]),
         text(AUDIENCE[lang]),
         `### ${text(copy.sponsor.dealsTitle)}`,

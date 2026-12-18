@@ -1,9 +1,8 @@
 import { describe, expect, test } from 'bun:test'
 import { FAMILIES } from '../data/catalog.ts'
-import { numberById } from '../data/numbers.ts'
+import { roundedOf } from '../data/numbers.ts'
 import { FORMATS } from '../data/services.ts'
-import { valueHome, homeValues } from '../data/values.ts'
-import { formatNumber } from '../i18n/lang.ts'
+import { homeValues, valueHome, valueLine, VALUES } from '../data/values.ts'
 import { countWord, fillMarks } from '../lib/counts.ts'
 import { ABOUT_COPY } from './about.ts'
 import { DATA_MARKS } from './data-marks.ts'
@@ -46,10 +45,17 @@ describe('data marks', () => {
         expect(ABOUT_COPY.en.values.title).toBe('Nine things I hold to')
         expect(ABOUT_COPY.fr.story.p3).toStartWith("J'ai publié quatre livres\u202F: {typescript}, deux volumes de {devConcepts}")
         expect(PAGES_COPY.en.contact.description).toBe('Write to me at sebastien@developassion.be, or book a 60-minute call.')
+        const notes = roundedOf('public-notes')
         const [sharing] = homeValues()
-        expect(sharing === undefined ? '' : valueHome(sharing, 'fr')).toBe(
-            `Environ ${formatNumber(numberById('public-notes').value, 'fr')} de mes notes sont publiques.`
-        )
+        expect(sharing === undefined ? '' : valueHome(sharing, 'en')).toBe(`I've made ${notes.short.en} of my notes public.`)
+        expect(sharing === undefined ? '' : valueHome(sharing, 'fr')).toBe(`Plus de ${notes.plain.fr} de mes notes sont publiques.`)
+        const [line] = VALUES
+        expect(line === undefined ? '' : valueLine(line, 'en')).toStartWith(`I've made ${notes.short.en} of my notes public on notes.dsebastien.net,`)
+        expect(line === undefined ? '' : valueLine(line, 'fr')).toStartWith(`Plus de ${notes.plain.fr} de mes notes sont publiques sur notes.dsebastien.net,`)
+        expect(WHAT_I_MAKE_COPY.en.asof['public-notes']).toBe(`${notes.short.en} notes · {date}`)
+        expect(WHAT_I_MAKE_COPY.fr.asof['public-notes']).toBe(`${notes.short.fr} notes · {date}`)
+        expect(WORK_WITH_ME_COPY.en.sponsor.stats.notesValue).toBe(notes.short.en)
+        expect(WORK_WITH_ME_COPY.fr.sponsor.stats.notesValue).toBe(notes.short.fr)
     })
 
     test('no dictionary keeps a data mark', () => {

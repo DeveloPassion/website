@@ -1,12 +1,14 @@
 // The marks of the copy that the data files fill, so that no dictionary
 // repeats a count or a value by hand: `{formatCount}` is the number of
-// formats, in words ("four", "Quatre"); `{contactEmail}` is the address.
+// formats, in words ("four", "Quatre"); `{contactEmail}` is the address;
+// `{publicNotes}` and `{publicNotesPlain}` are the rounded count of public
+// notes (`NUMBER_MARKS` of `numbers.ts`).
 // Each dictionary goes through `fillCopy()` once, where it is exported.
 
 import type { Lang } from '../i18n/lang.ts'
 import { FAMILIES, itemById } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
-import { numberById } from '../data/numbers.ts'
+import { NUMBER_MARKS, numberById } from '../data/numbers.ts'
 import { FORMATS } from '../data/services.ts'
 import { SUPPORT } from '../data/support.ts'
 import { DOORS } from '../data/topics.ts'
@@ -25,7 +27,8 @@ export const DATA_MARKS: DataMarks = {
     },
     values: {
         contactEmail: CONTACT.email,
-        bookingMinutes: CONTACT.booking.minutes
+        bookingMinutes: CONTACT.booking.minutes,
+        ...NUMBER_MARKS
     }
 }
 

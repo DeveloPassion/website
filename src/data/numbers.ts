@@ -8,7 +8,7 @@
 //    of `src/sources/`, written before each build) or the catalog itself. Its
 //    `checked` is the date of the build that read the source.
 
-import { formatNumber, type Text } from '../i18n/lang.ts'
+import { formatNumber, type Lang, type Text } from '../i18n/lang.ts'
 import { SNAPSHOT } from '../sources/snapshot.ts'
 import { itemCount } from './catalog.ts'
 
@@ -39,8 +39,8 @@ export interface HandNumber {
      */
     readonly period?: { readonly from: number; readonly to?: number }
     readonly confirmed: boolean
-    /** A short form of the number in each language, where the copy rounds it: "20K". */
-    readonly short?: Text
+    /** The rounded forms of a count that the copy shows rounded, from `roundedForms()`. */
+    readonly rounded?: RoundedForms
     /** The source of a computed number. A number without it is a hand number. */
     readonly source?: NumberSource
 }
@@ -48,10 +48,33 @@ export interface HandNumber {
 /** The date of the build that read the sources: the date of each computed number. */
 const BUILD_DATE = SNAPSHOT.fetchedAt
 
-/** A count in thousands, rounded: "22K" in English, "22 000" in French. */
-function thousands(value: number): Text {
-    const rounded = Math.round(value / 1000)
-    return { en: `${String(rounded)}K`, fr: formatNumber(rounded * 1000, 'fr') }
+/**
+ * The two forms of a rounded count in each language. `short` is a floor with
+ * a plus sign, for a stat or a line: "20K+", "20 000+". `plain` is the same
+ * floor without the sign, for a sentence such as "Plus de 20 000".
+ */
+export interface RoundedForms {
+    readonly short: Text
+    readonly plain: Text
+}
+
+/**
+ * A count rounded down to the ten thousand ("20K+" for 21,683), or to the
+ * thousand below 10,000 ("9K+" for 9,500). Below 1,000 the count stays as
+ * it is, without the sign: a floor of zero says nothing.
+ */
+export function roundedForms(value: number): RoundedForms {
+    if (value < 1000) {
+        const plain: Text = { en: formatNumber(value, 'en'), fr: formatNumber(value, 'fr') }
+        return { short: plain, plain }
+    }
+    const step = value < 10_000 ? 1000 : 10_000
+    const floor = Math.floor(value / step) * step
+    const plain: Text = { en: formatNumber(floor, 'en'), fr: formatNumber(floor, 'fr') }
+    return {
+        short: { en: `${String(floor / 1000)}K+`, fr: `${plain.fr}+` },
+        plain
+    }
 }
 
 export const NUMBERS: readonly HandNumber[] = [
@@ -156,7 +179,7 @@ export const NUMBERS: readonly HandNumber[] = [
         },
         checked: BUILD_DATE,
         confirmed: true,
-        short: thousands(SNAPSHOT.publicNotes),
+        rounded: roundedForms(SNAPSHOT.publicNotes),
         source: 'notes-website'
     }
 ]
@@ -178,4 +201,28 @@ export function numberById(id: NumberId): HandNumber {
         throw new Error(`No number "${id}"`)
     }
     return entry
+}
+
+/** A number as a page shows it: its short form when the copy shows it rounded, in full with its plus sign otherwise. */
+export function numberText(number: HandNumber, lang: Lang, plus = number.plus): string {
+    return number.rounded?.short[lang] ?? formatNumber(number.value, lang, plus)
+}
+
+/** The rounded forms of a number that the copy shows rounded. */
+export function roundedOf(id: NumberId): RoundedForms {
+    const { rounded } = numberById(id)
+    if (rounded === undefined) {
+        throw new Error(`The number "${id}" has no rounded forms`)
+    }
+    return rounded
+}
+
+/**
+ * The marks of the copy that the rounded counts fill, in each language:
+ * `{publicNotes}` is the short form ("20K+", "20 000+"), `{publicNotesPlain}`
+ * the plain form ("20,000", "20 000").
+ */
+export const NUMBER_MARKS: Readonly<Record<string, Text>> = {
+    publicNotes: roundedOf('public-notes').short,
+    publicNotesPlain: roundedOf('public-notes').plain
 }

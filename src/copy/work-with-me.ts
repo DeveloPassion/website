@@ -39,6 +39,7 @@ const en = {
         stats: {
             newsletter: 'newsletter readers, by email',
             members: 'Knowii Community members',
+            notesValue: '{publicNotes}',
             notes: 'public notes on notes.dsebastien.net',
             notesDate: 'computed at each build'
         },
@@ -112,6 +113,7 @@ const fr: WorkWithMeCopy = {
         stats: {
             newsletter: 'lecteurs de ma newsletter, par e-mail',
             members: 'membres de la Knowii Community',
+            notesValue: '{publicNotes}',
             notes: 'notes publiques sur notes.dsebastien.net',
             notesDate: 'recalculé à chaque mise à jour du site'
         },

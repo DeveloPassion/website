@@ -5,7 +5,7 @@
 // the services.
 import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
 import { CONTACT } from '../data/contact.ts'
-import { numberById, type HandNumber } from '../data/numbers.ts'
+import { numberById, numberText, type HandNumber } from '../data/numbers.ts'
 import {
     AFFILIATE_PROGRAM,
     AUDIENCE,
@@ -13,7 +13,7 @@ import {
     FEATURE_FORMATS,
     TOPICS
 } from '../data/topics.ts'
-import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
+import { formatDate, type Lang } from '../i18n/lang.ts'
 import { ANCHORS, pathOf, type AnchorId } from '../i18n/routes.ts'
 import { trackEvent } from '../lib/events.ts'
 
@@ -30,14 +30,14 @@ const jumps: readonly { id: AnchorId; label: string }[] = [
     { id: 'partner', label: copy.partner.title }
 ]
 const hand = (number: HandNumber): { value: string; date: string } => ({
-    value: formatNumber(number.value, lang, number.plus),
+    value: numberText(number, lang),
     date: formatDate(number.checked, lang)
 })
 const reach = [
     { ...hand(numberById('newsletter-readers')), label: copy.sponsor.stats.newsletter },
     { ...hand(numberById('knowii-members')), label: copy.sponsor.stats.members },
     {
-        value: `${String(Math.round(numberById('public-notes').value / 1000))}K`,
+        value: copy.sponsor.stats.notesValue,
         date: copy.sponsor.stats.notesDate,
         label: copy.sponsor.stats.notes
     }

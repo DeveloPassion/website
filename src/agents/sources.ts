@@ -12,10 +12,10 @@
 //    and `/llms.txt` and the structured data leave it out.
 
 import { ITEMS, type Item } from '../data/catalog.ts'
-import { numberById, type HandNumber, type NumberId } from '../data/numbers.ts'
+import { numberById, numberText, type HandNumber, type NumberId } from '../data/numbers.ts'
 import { enabledService, SERVICES, type Service } from '../data/services.ts'
 import { AGENTS_COPY } from '../copy/agents.ts'
-import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
+import { formatDate, type Lang } from '../i18n/lang.ts'
 import { SERVICE_ITEMS } from '../palette/entries.ts'
 
 export interface AgentSources {
@@ -48,7 +48,8 @@ export function numberFact(id: NumberId, lang: Lang, plus?: boolean): NumberFact
     return {
         id,
         value: number.value,
-        text: formatNumber(number.value, lang, plus ?? number.plus),
+        // A count that the copy shows rounded keeps its exact value, with its short form as text.
+        text: numberText(number, lang, plus),
         checked: number.checked,
         date: formatDate(number.checked, lang),
         confirmed: number.confirmed

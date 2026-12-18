@@ -14,7 +14,7 @@ import {
     type Item
 } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
-import { numberById, type HandNumber } from '../data/numbers.ts'
+import { numberById, numberText, type HandNumber } from '../data/numbers.ts'
 import { profileById } from '../data/profiles.ts'
 import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
 import { pathOf, sectionHash, sectionId } from '../i18n/routes.ts'
@@ -35,7 +35,7 @@ const countOf = (family: Family): { value: string; number?: HandNumber } => {
         return { value: formatNumber(itemCount(family.id), lang) }
     }
     const number = numberById(family.count.id)
-    return { value: formatNumber(number.value, lang, number.plus), number }
+    return { value: numberText(number, lang), number }
 }
 
 /** The line of an item in the page language, or the English line, marked, when the French one is missing. */
@@ -51,7 +51,7 @@ const asofOf = (item: Item): string | undefined => {
     const number = numberById(item.number)
     const template = copy.asof[item.number as keyof typeof copy.asof]
     return fill(template, {
-        n: formatNumber(number.value, lang, number.plus),
+        n: numberText(number, lang),
         date: formatDate(number.checked, lang)
     })
 }

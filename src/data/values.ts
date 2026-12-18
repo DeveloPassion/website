@@ -1,11 +1,13 @@
 // "What I care about": the nine values, one line each (the About page). `home`
 // is the shorter line of the three values that the home page shows, in this
-// order. `{publicNotes}` in a line is the count of public notes of
-// `numbers.ts`: read a line through `valueLine()` (its short form, "20K") and
-// a home line through `valueHome()` (in full, "20,000").
+// order. `{publicNotes}` ("20K+") and `{publicNotesPlain}` ("20 000") in a
+// line are the rounded count of public notes (`NUMBER_MARKS` of
+// `numbers.ts`): read a line through `valueLine()` and a home line through
+// `valueHome()`, which fill them.
 
-import { formatNumber, type Lang, type Text } from '../i18n/lang.ts'
-import { numberById } from './numbers.ts'
+import type { Lang, Text } from '../i18n/lang.ts'
+import { fillMarks } from '../lib/counts.ts'
+import { NUMBER_MARKS } from './numbers.ts'
 
 export interface Value {
     readonly id: string
@@ -19,12 +21,12 @@ export const VALUES: readonly Value[] = [
         id: 'sharing',
         title: { en: 'Sharing what I learn', fr: "Partager ce que j'apprends" },
         line: {
-            en: 'About {publicNotes} of my notes are public on notes.dsebastien.net, and my community plugins for Obsidian are open source.',
-            fr: 'Environ {publicNotes} de mes notes sont publiques sur notes.dsebastien.net, et mes plugins de la communauté Obsidian sont open source.'
+            en: "I've made {publicNotes} of my notes public on notes.dsebastien.net, and my community plugins for Obsidian are open source.",
+            fr: 'Plus de {publicNotesPlain} de mes notes sont publiques sur notes.dsebastien.net, et mes plugins de la communauté Obsidian sont open source.'
         },
         home: {
-            en: 'About {publicNotes} of my notes are public.',
-            fr: 'Environ {publicNotes} de mes notes sont publiques.'
+            en: "I've made {publicNotes} of my notes public.",
+            fr: 'Plus de {publicNotesPlain} de mes notes sont publiques.'
         }
     },
     {
@@ -107,16 +109,19 @@ export const VALUES: readonly Value[] = [
     }
 ]
 
-/** The line of a value in a language, with its numbers filled. */
-export function valueLine(value: Value, lang: Lang): string {
-    const notes = numberById('public-notes')
-    return value.line[lang].replace('{publicNotes}', notes.short?.[lang] ?? String(notes.value))
+/** A text of a value with its number marks filled. */
+function filled(text: string, lang: Lang): string {
+    return fillMarks(text, lang, { counts: {}, values: NUMBER_MARKS })
 }
 
-/** The short line of a value for the home page, with its numbers filled in full. */
+/** The line of a value in a language, with its numbers filled. */
+export function valueLine(value: Value, lang: Lang): string {
+    return filled(value.line[lang], lang)
+}
+
+/** The short line of a value for the home page, with its numbers filled. */
 export function valueHome(value: Value & { readonly home: Text }, lang: Lang): string {
-    const notes = numberById('public-notes')
-    return value.home[lang].replace('{publicNotes}', formatNumber(notes.value, lang))
+    return filled(value.home[lang], lang)
 }
 
 /** The values of the home page, with their short line. */

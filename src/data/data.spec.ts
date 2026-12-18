@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { SNAPSHOT } from '../sources/snapshot.ts'
 import { catalogEntries, FAMILIES, ITEMS, itemCount, sourceProblems } from './catalog.ts'
 import { DATA, DATA_FILES } from './check.ts'
-import { HOME_BAND, NUMBERS, numberById } from './numbers.ts'
+import { HOME_BAND, NUMBER_MARKS, NUMBERS, numberById, numberText, roundedForms } from './numbers.ts'
 import { PROFILES } from './profiles.ts'
 import { enabledServices, FORMATS, SERVICES } from './services.ts'
 import { DOORS } from './topics.ts'
@@ -51,6 +51,29 @@ describe('data files', () => {
         for (const number of NUMBERS.filter((entry) => entry.source === undefined)) {
             expect(number.checked).not.toBe('')
         }
+    })
+
+    test('a rounded count is a floor: to the ten thousand, to the thousand below 10,000', () => {
+        const nnbsp = '\u202F'
+        const cases: readonly [number, string, string, string, string][] = [
+            [21_683, '20K+', `20${nnbsp}000+`, '20,000', `20${nnbsp}000`],
+            [20_000, '20K+', `20${nnbsp}000+`, '20,000', `20${nnbsp}000`],
+            [29_999, '20K+', `20${nnbsp}000+`, '20,000', `20${nnbsp}000`],
+            [30_000, '30K+', `30${nnbsp}000+`, '30,000', `30${nnbsp}000`],
+            [9500, '9K+', `9${nnbsp}000+`, '9,000', `9${nnbsp}000`],
+            [999, '999', '999', '999', '999']
+        ]
+        for (const [count, shortEn, shortFr, plainEn, plainFr] of cases) {
+            expect(roundedForms(count), String(count)).toEqual({ short: { en: shortEn, fr: shortFr }, plain: { en: plainEn, fr: plainFr } })
+        }
+    })
+
+    test('the public notes show rounded, from the snapshot, and the marks of the copy are their forms', () => {
+        const notes = numberById('public-notes')
+        expect(notes.rounded).toEqual(roundedForms(SNAPSHOT.publicNotes))
+        expect(numberText(notes, 'en')).toBe(roundedForms(SNAPSHOT.publicNotes).short.en)
+        expect(NUMBER_MARKS['publicNotes']).toEqual(roundedForms(SNAPSHOT.publicNotes).short)
+        expect(NUMBER_MARKS['publicNotesPlain']).toEqual(roundedForms(SNAPSHOT.publicNotes).plain)
     })
 
     test('the number of books is the count of the Books family', () => {

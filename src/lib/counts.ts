@@ -1,7 +1,7 @@
 // The counts of the copy in words ("four fixed formats", "Neuf familles"),
 // and the fill of the marks that come from the data files in a dictionary.
 
-import { formatNumber, type Lang } from '../i18n/lang.ts'
+import { formatNumber, type Lang, type Text } from '../i18n/lang.ts'
 
 const WORDS: Readonly<Record<Lang, readonly string[]>> = {
     en: ['', '', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'],
@@ -14,10 +14,10 @@ export function countWord(count: number, lang: Lang): string {
     return word === undefined || word === '' ? formatNumber(count, lang) : word
 }
 
-/** The marks that the data files fill: counts (written in words) and plain values. */
+/** The marks that the data files fill: counts (written in words), and values, the same in each language or one for each. */
 export interface DataMarks {
     readonly counts: Readonly<Record<string, number>>
-    readonly values: Readonly<Record<string, string | number>>
+    readonly values: Readonly<Record<string, string | number | Text>>
 }
 
 /** A text with its data marks filled. A count at the start of a sentence takes a capital. Other marks stay. */
@@ -30,7 +30,8 @@ export function fillMarks(text: string, lang: Lang, marks: DataMarks): string {
             return sentenceStart ? word.charAt(0).toUpperCase() + word.slice(1) : word
         }
         const value = marks.values[name]
-        return value === undefined ? mark : String(value)
+        if (value === undefined) return mark
+        return typeof value === 'object' ? value[lang] : String(value)
     })
 }
 

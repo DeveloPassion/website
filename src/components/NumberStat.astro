@@ -1,7 +1,7 @@
 ---
 // One hand number with its label and its date (or its period).
-import type { HandNumber } from '../data/numbers.ts'
-import { formatDate, formatNumber, type Lang } from '../i18n/lang.ts'
+import { numberText, type HandNumber } from '../data/numbers.ts'
+import { formatDate, type Lang } from '../i18n/lang.ts'
 import { fill, UI } from '../i18n/ui.ts'
 
 interface Props {
@@ -20,7 +20,7 @@ const when =
 ---
 
 <div class="stat" data-number={number.id}>
-    <dt>{formatNumber(number.value, lang, number.plus)}</dt>
+    <dt>{numberText(number, lang)}</dt>
     <dd>
         {number.label[lang]}<span class="date">{when}</span>
     </dd>

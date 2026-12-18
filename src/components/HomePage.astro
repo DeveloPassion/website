@@ -8,7 +8,7 @@ import { HOME_COPY } from '../copy/home.ts'
 import { FAMILIES, itemCount, type Family } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
-import { HOME_BAND, numberById } from '../data/numbers.ts'
+import { HOME_BAND, numberById, numberText } from '../data/numbers.ts'
 import { PROFILE } from '../data/profile.ts'
 import { enabledServices, FORMATS, leadService } from '../data/services.ts'
 import { DOORS } from '../data/topics.ts'
@@ -33,7 +33,7 @@ const count = (family: Family): string => {
         return formatNumber(itemCount(family.id), lang)
     }
     const number = numberById(family.count.id)
-    return formatNumber(number.value, lang, number.plus)
+    return numberText(number, lang)
 }
 const years = numberById('years-in-it').value
 const pad = (index: number): string => String(index + 1).padStart(2, '0')
