@@ -2,7 +2,7 @@
 
 ## Stack
 
-- Astro (static output), TypeScript in strict mode, Tailwind CSS (theme and utilities, no reset), Bun.
+- Astro (static output), TypeScript in strict mode, plain CSS with tokens (no CSS framework), Bun.
 - Hosting: a Cloudflare Worker with static assets. `wrangler.jsonc` is for a local run only: no account, no route, no deploy settings.
 - Exact dependency versions only (no `^` or `~`).
 
@@ -13,7 +13,7 @@ Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run b
 ## Rules
 
 1. **Never push to `master`.** A push to `master` still deploys the old site until the switch to Cloudflare. Work on a branch.
-2. **Tokens only.** Components read the tokens of `src/styles/tokens.css` (CSS names such as `var(--surface)`, or Tailwind utilities such as `bg-surface`). No raw colour, no `--theme-*` variable outside `src/styles/themes/`. `src/styles/design.spec.ts` checks it, and checks the contrast (WCAG 2.2 AA) of both themes in both modes.
+2. **Tokens only.** Components read the tokens of `src/styles/tokens.css` (CSS names such as `var(--surface)`). No raw colour, no `--theme-*` variable outside `src/styles/themes/`. `src/styles/design.spec.ts` checks it, and checks the contrast (WCAG 2.2 AA) of both themes in both modes.
 3. **Data files are the single source.** Names, links and numbers come from `src/data/`. No page repeats them by hand. A number that only the owner knows has the date of its last check, and the page shows that date.
 4. **Both languages are required.** Each text of a data file is `{ en, fr }`. The build stops when a language is missing, except for catalog lines, which show the English line marked as English and print a warning. The copy of each page has the same keys in both languages: the compiler and the tests check it.
 5. **One route table.** A new page gets its row in `src/i18n/routes.ts` first. No redirect on the browser language.

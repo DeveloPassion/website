@@ -29,6 +29,8 @@ async function componentFiles(): Promise<string[]> {
         .filter((file) => /\.(astro|css|ts)$/u.test(file))
         .filter((file) => !file.startsWith(join('styles', 'themes')))
         .filter((file) => file !== join('styles', 'tokens.css'))
+        // The `@font-face` rule names the font of the token `--theme-font-sans`.
+        .filter((file) => file !== join('styles', 'fonts.css'))
         .filter((file) => !file.endsWith('.spec.ts'))
         .map((file) => join(SOURCE, file))
 }
@@ -93,12 +95,6 @@ describe('tokens only', () => {
         }
     )
 
-    test('the contract switches off the default palette, fonts, radii and shadows of Tailwind', async () => {
-        const tokens = await readFile(join(SOURCE, 'styles', 'tokens.css'), 'utf8')
-        for (const reset of ['--color-*: initial', '--font-*: initial', '--radius-*: initial', '--shadow-*: initial']) {
-            expect(tokens).toContain(reset)
-        }
-    })
 })
 
 /** The text of the block whose selector is given. */

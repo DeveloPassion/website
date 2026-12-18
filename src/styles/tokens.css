@@ -1,61 +1,8 @@
 /*
  * The token contract. A theme (`themes/*.css`) gives each `--theme-*` value,
- * in a dark and a light mode. Components read only the names of this file:
- * the short names below in CSS (`var(--surface)`), or the Tailwind
- * utilities that `@theme` makes (`bg-surface`, `text-muted`,
- * `rounded-card`). Never a raw color, never a `--theme-*` variable.
+ * in a dark and a light mode. Components read only the names of this file
+ * (`var(--surface)`): never a raw color, never a `--theme-*` variable.
  */
-
-/* The modes: the attribute `data-theme` of the page. */
-@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
-@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
-
-/* The default palette, fonts, radii and shadows of Tailwind are switched off. */
-@theme {
-    --color-*: initial;
-    --font-*: initial;
-    --radius-*: initial;
-    --shadow-*: initial;
-}
-
-@theme inline {
-    --color-background: var(--theme-background);
-    --color-surface: var(--theme-surface);
-    --color-surface-elevated: var(--theme-surface-elevated);
-    --color-well: var(--theme-well);
-    --color-overlay: var(--theme-overlay);
-    --color-primary: var(--theme-primary);
-    --color-muted: var(--theme-muted);
-    --color-secondary: var(--theme-secondary);
-    --color-secondary-hover: var(--theme-secondary-hover);
-    /* Large or decorative text only: it fails AA for normal text in the dark mode. */
-    --color-secondary-text: var(--theme-secondary-text);
-    --color-on-secondary: var(--theme-on-secondary);
-    --color-link: var(--theme-link);
-    --color-link-hover: var(--theme-link-hover);
-    --color-nav-hover: var(--theme-nav-hover);
-    --color-focus: var(--theme-focus);
-    --color-eyebrow: var(--theme-eyebrow);
-    --color-brand: var(--theme-brand);
-    --color-border: var(--theme-border);
-    --color-border-strong: var(--theme-border-strong);
-
-    --font-sans: var(--theme-font-sans);
-    --font-eyebrow: var(--theme-font-eyebrow);
-
-    --radius-control: var(--theme-radius-control);
-    --radius-card: var(--theme-radius-card);
-    --radius-pill: var(--theme-radius-pill);
-
-    --shadow-raised: var(--theme-shadow-raised);
-    --shadow-card: var(--theme-shadow-card);
-    --shadow-card-hover: var(--theme-shadow-card-hover);
-    --shadow-header: var(--theme-shadow-header);
-
-    --ease-standard: var(--theme-ease-standard);
-    --default-transition-duration: var(--quick);
-    --default-transition-timing-function: var(--theme-ease-standard);
-}
 
 /*
  * The names that the components read in CSS. They are set again on any
