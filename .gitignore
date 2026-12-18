@@ -1,29 +1,23 @@
-# Project dependencies
-.cache
-node_modules
-yarn-error.log
+# Dependencies
+node_modules/
 
-# Build directory
-public
-.tmp
+# Build output and caches
+dist/
+.astro/
+.wrangler/
 
-# OS Specific
+# Environment files
+.env
+.env.*
+.dev.vars*
+
+# OS files
 .DS_Store
 Desktop.ini
 Thumbs.db
-*.swp
 
-# Patch files
-*.patch
-
-# Tools
-.idea
+# Editors
+.idea/
 *.iml
-.webstorm
-
-# IDE - VSCode
 .vscode/*
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
 !.vscode/extensions.json
