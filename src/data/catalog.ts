@@ -10,17 +10,25 @@
 //    version shows the English line, marked as English, and the build prints
 //    a warning (`src/data/check.ts`). This is the one place where a language
 //    may be missing.
-// 4. The products and the plugins come from their sources (the store feed,
-//    the Obsidian community list) in a later step; until then they are listed
-//    here as in the approved mockups. The id of an item is its id in the store
-//    feed when it has one (the plugins: their repository name), otherwise a
-//    short id.
+// 4. The store items and the plugins take their name and their link from
+//    their source (the store feed, the Obsidian community list), through the
+//    snapshot of the sources (`src/sources/`, written before each build).
+//    This file keeps what the sources do not hold: the family, the line in
+//    both languages, the status, `shown` and the order. The id of an item is
+//    its id in the store feed (`from: 'store'`), its repository name for a
+//    plugin (`from: 'obsidian'`), otherwise a short id. The merge rules are in
+//    `src/sources/merge.ts`: a feed id that this file does not know stops the
+//    build (a new product is not launched until it is here), a store item that
+//    left the feed is left out with a warning, a plugin that left the list
+//    stops the build. No price is read.
 // 5. A store item that the page does not show as a line (`shown: false`)
 //    stays here with its line: the command palette, the Markdown form and
 //    `/mcp` read the whole catalog.
 
 import type { PartialText, Text } from '../i18n/lang.ts'
 import type { NumberId } from './numbers.ts'
+import { mergeCatalog } from '../sources/merge.ts'
+import { SNAPSHOT, SNAPSHOT_PROBLEM } from '../sources/snapshot.ts'
 
 export type FamilyId =
     | 'products'
@@ -142,17 +150,28 @@ export interface Item {
     readonly number?: NumberId
 }
 
-const store = (slug: string): string => `https://www.store.dsebastien.net/product/${slug}`
-const plugin = (repo: string): string => `https://github.com/dsebastien/${repo}`
+/** What every entry of this file holds: what the sources do not hold. */
+type EntryCommon = Omit<Item, 'name' | 'href'>
 
-export const ITEMS: readonly Item[] = [
-    // Products: from the store feed in a later step. The Knowii Community is
-    // a product too, but it shows in the Community family only.
+/**
+ * An entry of this file. A store item (`from: 'store'`, the id of the store
+ * feed) and a plugin (`from: 'obsidian'`, the repository name) get their name
+ * and their link from their source (`src/sources/merge.ts`); any other entry
+ * has its own. A store item may keep a `name` of its own only where the name
+ * of the feed is a sales title that does not read as a name on this site.
+ */
+export type CatalogEntry =
+    | (EntryCommon & { readonly from: 'store'; readonly name?: string })
+    | (EntryCommon & { readonly from: 'obsidian' })
+    | (EntryCommon & { readonly from?: undefined; readonly name: string; readonly href: string })
+
+const ENTRIES: readonly CatalogEntry[] = [
+    // Products, from the store feed. The Knowii Community is a product too,
+    // but it shows in the Community family only.
     {
         id: 'obsidian-starter-kit',
+        from: 'store',
         family: 'products',
-        name: 'Obsidian Starter Kit',
-        href: store('obsidian-starter-kit'),
         line: {
             en: 'A ready-made Obsidian vault with templates, automation and an AI assistant.',
             fr: "Un coffre Obsidian prêt à l'emploi, avec des modèles, des automatisations et un assistant IA."
@@ -161,9 +180,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'knowii-voice-ai',
+        from: 'store',
         family: 'products',
-        name: 'Knowii Voice AI',
-        href: store('knowii-voice-ai'),
         line: {
             en: 'A desktop voice-to-text app. The AI runs on your own machine.',
             fr: "Une application de bureau qui transforme la voix en texte. L'IA tourne sur votre propre machine."
@@ -172,9 +190,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'knowledge-worker-kit',
+        from: 'store',
         family: 'products',
-        name: 'Knowledge Worker Kit',
-        href: store('knowledge-worker-kit'),
         line: {
             en: 'Everything I know about knowledge work, as a guide with a private community.',
             fr: 'Tout ce que je sais du travail intellectuel, sous forme de guide, avec une communauté privée.'
@@ -183,9 +200,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'ai-ghostwriter-guide',
+        from: 'store',
         family: 'products',
-        name: 'Build Your AI Ghostwriter',
-        href: store('ai-ghostwriter-guide'),
         line: {
             en: 'A guide to train an AI to write in your voice.',
             fr: 'Un guide pour apprendre à une IA à écrire avec votre voix.'
@@ -194,9 +210,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'it-concepts-wall',
+        from: 'store',
         family: 'products',
-        name: 'IT Concepts Wall',
-        href: store('it-concepts-wall'),
         line: {
             en: 'My personal IT research collection, for IT people.',
             fr: 'Ma collection personnelle de recherches en informatique, pour les informaticiens.'
@@ -205,9 +220,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'everything-knowledge-bundle',
+        from: 'store',
         family: 'products',
-        name: 'Everything Knowledge Bundle',
-        href: store('everything-knowledge-bundle'),
         line: {
             en: 'Most of my knowledge management products, in one bundle.',
             fr: 'La plupart de mes produits de gestion des connaissances, dans un seul pack.'
@@ -216,9 +230,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'pkm-coaching',
+        from: 'store',
         family: 'products',
-        name: 'Personal Knowledge Management Coaching',
-        href: store('pkm-coaching'),
         line: {
             en: 'One hour of one-to-one coaching on your knowledge management system.',
             fr: 'Une heure de coaching en tête-à-tête sur votre système de gestion des connaissances.'
@@ -231,9 +244,10 @@ export const ITEMS: readonly Item[] = [
     // Free resources.
     {
         id: 'pkm-library',
-        family: 'free-resources',
+        from: 'store',
+        // The feed names it "PKM Library: Nearly 2,000 Free PKM Resources", a sales title that the line repeats.
         name: 'PKM Library',
-        href: store('pkm-library'),
+        family: 'free-resources',
         line: {
             en: 'Nearly 2,000 resources about personal knowledge management, in my public notes.',
             fr: 'Près de 2\u202F000 ressources sur la gestion des connaissances personnelles, dans mes notes publiques.'
@@ -253,9 +267,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'ai-ready-starter',
+        from: 'store',
         family: 'free-resources',
-        name: 'AI Ready Starter',
-        href: store('ai-ready-starter'),
         line: {
             en: 'A setup guide and four skills, so that your AI follows the rules of your vault.',
             fr: "Un guide d'installation et quatre skills, pour que votre IA suive les règles de votre coffre."
@@ -264,9 +277,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'beginners-guide-obsidian',
+        from: 'store',
         family: 'free-resources',
-        name: "Beginner's Guide to Mastering Obsidian",
-        href: 'https://www.dsebastien.net/free-beginners-guide-to-mastering-obsidian',
         line: {
             en: 'A PDF guide for people who start with Obsidian.',
             fr: 'Un guide PDF pour bien démarrer avec Obsidian.'
@@ -275,9 +287,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-automation-guide',
+        from: 'store',
         family: 'free-resources',
-        name: 'Complete Guide to Obsidian Automation',
-        href: 'https://www.dsebastien.net/free-complete-guide-to-obsidian-automation',
         line: {
             en: 'A PDF guide to automate Obsidian, from templates to AI agents.',
             fr: "Un guide PDF pour automatiser Obsidian, des modèles aux agents d'IA."
@@ -286,9 +297,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-search-cheat-sheet',
+        from: 'store',
         family: 'free-resources',
-        name: 'Obsidian Search Cheat Sheet',
-        href: 'https://www.dsebastien.net/free-obsidian-search-cheat-sheet/',
         line: {
             en: 'Which Obsidian search tool to use, in which order. The free companion of The Obsidian Search Handbook.',
             fr: "Quel outil de recherche d'Obsidian utiliser, et dans quel ordre. Le compagnon gratuit de The Obsidian Search Handbook."
@@ -297,9 +307,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'knowledge-system-checklist',
+        from: 'store',
         family: 'free-resources',
-        name: 'Knowledge Management System Checklist',
-        href: 'https://www.dsebastien.net/free-knowledge-management-system-checklist',
         line: {
             en: 'A checklist to build your own knowledge system.',
             fr: 'Une checklist pour construire votre propre système de connaissances.'
@@ -344,9 +353,8 @@ export const ITEMS: readonly Item[] = [
     // Courses.
     {
         id: 'obsidian-starter-course',
+        from: 'store',
         family: 'courses',
-        name: 'Obsidian Starter Course',
-        href: store('obsidian-starter-course'),
         line: {
             en: 'A video course on Obsidian and personal knowledge management, for beginners.',
             fr: 'Un cours vidéo sur Obsidian et la gestion des connaissances personnelles, pour les débutants.'
@@ -355,9 +363,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'knowledge-management-for-beginners',
+        from: 'store',
         family: 'courses',
-        name: 'Knowledge Management for Beginners',
-        href: store('knowledge-management-for-beginners'),
         line: {
             en: 'A video course in nine modules, from the problems to your own system.',
             fr: 'Un cours vidéo en neuf modules, des problèmes de départ à votre propre système.'
@@ -366,9 +373,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'ai-master-prompt',
+        from: 'store',
         family: 'courses',
-        name: 'Knowii AI Master Prompt Workshop',
-        href: store('ai-master-prompt'),
         line: {
             en: 'A workshop recording: stop starting from zero each time you open ChatGPT or Claude.',
             fr: "L'enregistrement d'un atelier\u202F: arrêter de repartir de zéro à chaque fois que vous ouvrez ChatGPT ou Claude."
@@ -377,9 +383,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'model-context-protocol',
+        from: 'store',
         family: 'courses',
-        name: 'Knowii Model Context Protocol (MCP) Masterclass',
-        href: store('model-context-protocol'),
         line: {
             en: 'A workshop recording, to connect AI to your own data and tools.',
             fr: "L'enregistrement d'un atelier, pour connecter l'IA à vos propres données et outils."
@@ -388,9 +393,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'clarity-101',
+        from: 'store',
         family: 'courses',
-        name: 'Knowii Clarity 101 Workshop',
-        href: store('clarity-101'),
         line: {
             en: 'A workshop recording, to stop drifting and start designing your life.',
             fr: "L'enregistrement d'un atelier, pour arrêter de dériver et commencer à concevoir votre vie."
@@ -399,9 +403,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'personal-organization-101',
+        from: 'store',
         family: 'courses',
-        name: 'Knowii Personal Organization 101',
-        href: store('personal-organization-101'),
         line: {
             en: 'A workshop recording for beginners, to get your tasks under control.',
             fr: "L'enregistrement d'un atelier pour débutants, pour reprendre la main sur vos tâches."
@@ -410,9 +413,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'journaling-deep-dive',
+        from: 'store',
         family: 'courses',
-        name: 'Journaling Deep Dive Workshop',
-        href: store('journaling-deep-dive'),
         line: {
             en: 'A workshop recording on your journal as the operating system of your life.',
             fr: "L'enregistrement d'un atelier sur le journal comme système d'exploitation de votre vie."
@@ -434,9 +436,8 @@ export const ITEMS: readonly Item[] = [
     // Books.
     {
         id: 'obsidian-search-handbook',
+        from: 'store',
         family: 'books',
-        name: 'The Obsidian Search Handbook',
-        href: store('obsidian-search-handbook'),
         line: {
             en: 'How to find any note in Obsidian, when you need it. PDF and EPUB.',
             fr: "Comment retrouver n'importe quelle note dans Obsidian, au moment où vous en avez besoin. PDF et EPUB."
@@ -472,9 +473,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'dev-concepts-volume-01',
+        from: 'store',
         family: 'books',
-        name: 'Dev Concepts Volume 1 - Software Craft',
-        href: store('dev-concepts-volume-01'),
         line: {
             en: 'The first e-book of the series, on the mindset of software craft, for junior developers.',
             fr: "Le premier e-book de la série, sur l'état d'esprit de l'artisan logiciel, pour les développeurs juniors."
@@ -485,9 +485,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'dev-concepts-volume-02',
+        from: 'store',
         family: 'books',
-        name: 'Dev Concepts Volume 2 - What Clients Need',
-        href: store('dev-concepts-volume-02'),
         line: {
             en: 'The second e-book of the series, on what clients need, for junior developers.',
             fr: 'Le deuxième e-book de la série, sur ce dont les clients ont besoin, pour les développeurs juniors.'
@@ -498,9 +497,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'dev-concepts-starter-bundle',
+        from: 'store',
         family: 'books',
-        name: 'Dev Concepts Starter Bundle',
-        href: store('dev-concepts-starter-bundle'),
         line: {
             en: 'The first two Dev Concepts e-books, together.',
             fr: 'Les deux premiers e-books de Dev Concepts, ensemble.'
@@ -697,9 +695,11 @@ export const ITEMS: readonly Item[] = [
     // Community: the Knowii Community shows here only (store id).
     {
         id: 'knowii-community',
-        family: 'community',
+        from: 'store',
+        // The feed names it "Knowii: Complete Knowledge System & Community", a sales title; the copy of
+        // the catalog page puts this name in a sentence.
         name: 'Knowii Community',
-        href: store('knowii-community'),
+        family: 'community',
         line: {
             en: "A community of practice for knowledge work and AI. It's at the center of everything I do.",
             fr: 'Une communauté de pratique autour du travail intellectuel et de l\'IA. Elle est au centre de tout ce que je fais.'
@@ -718,12 +718,11 @@ export const ITEMS: readonly Item[] = [
         status: 'on-hold'
     },
 
-    // Plugins: from the Obsidian community list in a later step. The id is the repository name.
+    // Plugins, from the Obsidian community list. The id is the repository name.
     {
         id: 'obsidian-dataview-serializer',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Dataview Serializer',
-        href: plugin('obsidian-dataview-serializer'),
         line: {
             en: 'Writes the results of Dataview queries as Markdown.',
             fr: 'Écrit les résultats des requêtes Dataview en Markdown.'
@@ -732,9 +731,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-update-time',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Update Time',
-        href: plugin('obsidian-update-time'),
         line: {
             en: 'Keeps the creation and update times of each note.',
             fr: 'Garde la date de création et de mise à jour de chaque note.'
@@ -743,9 +741,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-journal-base',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Journal Bases',
-        href: plugin('obsidian-journal-base'),
         line: {
             en: 'Base views for journaling and periodic reviews.',
             fr: 'Des vues Bases pour le journal et les revues périodiques.'
@@ -754,9 +751,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-life-tracker-base-view',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Life Tracker',
-        href: plugin('obsidian-life-tracker-base-view'),
         line: {
             en: 'Capture and visualize life data in Bases.',
             fr: 'Capturer et visualiser les données de votre vie dans Bases.'
@@ -765,9 +761,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-kanban-action-planner',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Kanban Action Planner',
-        href: plugin('obsidian-kanban-action-planner'),
         line: {
             en: 'Kanban boards and calendars in Bases.',
             fr: 'Des tableaux Kanban et des calendriers dans Bases.'
@@ -776,9 +771,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-graph-explorer-base-view',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Graph Explorer Base View',
-        href: plugin('obsidian-graph-explorer-base-view'),
         line: {
             en: 'An interactive graph as a Bases view.',
             fr: 'Un graphe interactif sous forme de vue Bases.'
@@ -787,9 +781,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-bookshelf',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Bookshelf Base',
-        href: plugin('obsidian-bookshelf'),
         line: {
             en: 'A bookshelf view for Bases, with real covers.',
             fr: 'Une vue bibliothèque pour Bases, avec les vraies couvertures.'
@@ -798,9 +791,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-time-machine',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Time Machine',
-        href: plugin('obsidian-time-machine'),
         line: {
             en: 'Browse, compare and restore snapshots of a note.',
             fr: "Parcourir, comparer et restaurer les versions d'une note."
@@ -809,9 +801,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-hidden-folders-access',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Hidden Folders Access',
-        href: plugin('obsidian-hidden-folders-access'),
         line: {
             en: 'Index hidden root folders such as .claude.',
             fr: 'Indexer les dossiers cachés à la racine, comme .claude.'
@@ -820,9 +811,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-expander',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Expander',
-        href: plugin('obsidian-expander'),
         line: {
             en: 'Replace variables across the vault.',
             fr: 'Remplacer des variables dans tout le coffre.'
@@ -831,9 +821,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-cli-rest',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'REST and MCP server',
-        href: plugin('obsidian-cli-rest'),
         line: {
             en: 'Obsidian CLI commands as a local HTTP API and MCP server.',
             fr: "Les commandes de l'Obsidian CLI comme API HTTP locale et serveur MCP."
@@ -842,9 +831,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-agentic-resource-discovery-server',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Agentic Resource Discovery Server',
-        href: plugin('obsidian-agentic-resource-discovery-server'),
         line: {
             en: 'Serves AI skills and tools to agents.',
             fr: "Met des skills et des outils d'IA à disposition des agents."
@@ -853,9 +841,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-ai-editor',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'AI Editors',
-        href: plugin('obsidian-ai-editor'),
         line: {
             en: 'AI editors and panels to review and draft notes.',
             fr: 'Des éditeurs et des panneaux IA pour relire et rédiger vos notes.'
@@ -864,9 +851,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-transcriber',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Transcriber',
-        href: plugin('obsidian-transcriber'),
         line: {
             en: 'Images to Markdown, with local vision models.',
             fr: 'Des images en Markdown, avec des modèles de vision locaux.'
@@ -875,9 +861,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-replicate',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Replicate',
-        href: plugin('obsidian-replicate'),
         line: {
             en: 'AI image generation through Replicate.',
             fr: "La génération d'images par IA avec Replicate."
@@ -886,9 +871,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-typefully',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Typefully',
-        href: plugin('obsidian-typefully'),
         line: {
             en: 'Social posts through Typefully.',
             fr: 'Vos publications sur les réseaux sociaux avec Typefully.'
@@ -897,9 +881,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-ghost-publish',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Ghost Publish',
-        href: plugin('obsidian-ghost-publish'),
         line: {
             en: 'Publish notes to a Ghost blog.',
             fr: 'Publier vos notes sur un blog Ghost.'
@@ -908,9 +891,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-book-exporter',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Book Exporter',
-        href: plugin('obsidian-book-exporter'),
         line: {
             en: 'Export books to EPUB and PDF.',
             fr: 'Exporter des livres en EPUB et en PDF.'
@@ -919,9 +901,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-remarkable-sync',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Remarkable Synchronizer',
-        href: plugin('obsidian-remarkable-sync'),
         line: {
             en: 'Sync reMarkable notebook pages as images.',
             fr: 'Synchroniser les pages de vos carnets reMarkable en images.'
@@ -930,9 +911,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-music-practice',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Music Practice',
-        href: plugin('obsidian-music-practice'),
         line: {
             en: 'A practice log and session plans for musicians.',
             fr: 'Un journal de pratique et des plans de séance pour les musiciens.'
@@ -941,9 +921,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-note-village',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Note Village',
-        href: plugin('obsidian-note-village'),
         line: {
             en: 'A pixel-art village where your notes become villagers.',
             fr: 'Un village en pixel art où vos notes deviennent des villageois.'
@@ -952,9 +931,8 @@ export const ITEMS: readonly Item[] = [
     },
     {
         id: 'obsidian-knowii-community',
+        from: 'obsidian',
         family: 'plugins',
-        name: 'Knowii Community',
-        href: 'https://github.com/knowii-oss/obsidian-knowii-community',
         line: {
             en: 'The Knowii Community, inside your vault.',
             fr: 'La Knowii Community, dans votre coffre.'
@@ -1052,6 +1030,27 @@ export const ITEMS: readonly Item[] = [
         status: 'live'
     }
 ]
+
+const MERGED = mergeCatalog(ENTRIES, SNAPSHOT)
+
+/** The items of the catalog: the entries above, with the names and links of their sources. */
+export const ITEMS: readonly Item[] = MERGED.items
+
+/** The entries of this file, before the merge with the sources: for `tools/sources.ts`. */
+export function catalogEntries(): readonly CatalogEntry[] {
+    return ENTRIES
+}
+
+/**
+ * The problems of the sources: errors stop the build (the data check), and
+ * warnings are printed. A wrong snapshot is an error.
+ */
+export function sourceProblems(): { readonly errors: readonly string[]; readonly warnings: readonly string[] } {
+    return {
+        errors: [...(SNAPSHOT_PROBLEM === undefined ? [] : [SNAPSHOT_PROBLEM]), ...MERGED.errors],
+        warnings: MERGED.warnings
+    }
+}
 
 /** The links of a family on the catalog page, beside its items. */
 export const FAMILY_LINKS: Readonly<Partial<Record<FamilyId, string>>> = {

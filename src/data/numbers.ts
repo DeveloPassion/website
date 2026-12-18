@@ -1,12 +1,16 @@
-// The numbers that only I know, each with the date of its last check
-// (`checked`, `YYYY-MM-DD`). Rule of the site map (section 3.6): a page shows
+// The numbers of the site. Rule of the site map (section 3.6): a page shows
 // the date with the number; a number with no source and no date stays out.
-// A number that a build can compute (store feed, Obsidian community list,
-// GitHub) moves to its source in a later step. `confirmed: false` marks a
-// number that is not confirmed yet: it still shows, and `bun run blockers`
-// lists it.
+// 1. A number that only I know has the date of its last check (`checked`,
+//    `YYYY-MM-DD`). `confirmed: false` marks a number that is not confirmed
+//    yet: it still shows, and `bun run blockers` lists it.
+// 2. A number that a build can compute comes from its source (`source`): the
+//    Obsidian community list, GitHub, the notes website (through the snapshot
+//    of `src/sources/`, written before each build) or the catalog itself. Its
+//    `checked` is the date of the build that read the source.
 
-import type { Text } from '../i18n/lang.ts'
+import { formatNumber, type Text } from '../i18n/lang.ts'
+import { SNAPSHOT } from '../sources/snapshot.ts'
+import { itemCount } from './catalog.ts'
 
 export type NumberId =
     | 'years-in-it'
@@ -18,6 +22,9 @@ export type NumberId =
     | 'github-repositories'
     | 'concepts'
     | 'public-notes'
+
+/** Where a computed number comes from. */
+export type NumberSource = 'obsidian-community' | 'github' | 'notes-website' | 'catalog'
 
 export interface HandNumber {
     readonly id: NumberId
@@ -34,6 +41,17 @@ export interface HandNumber {
     readonly confirmed: boolean
     /** A short form of the number in each language, where the copy rounds it: "20K". */
     readonly short?: Text
+    /** The source of a computed number. A number without it is a hand number. */
+    readonly source?: NumberSource
+}
+
+/** The date of the build that read the sources: the date of each computed number. */
+const BUILD_DATE = SNAPSHOT.fetchedAt
+
+/** A count in thousands, rounded: "22K" in English, "22 000" in French. */
+function thousands(value: number): Text {
+    const rounded = Math.round(value / 1000)
+    return { en: `${String(rounded)}K`, fr: formatNumber(rounded * 1000, 'fr') }
 }
 
 export const NUMBERS: readonly HandNumber[] = [
@@ -80,35 +98,41 @@ export const NUMBERS: readonly HandNumber[] = [
         confirmed: false
     },
     {
+        // My plugins in the Obsidian community list.
         id: 'obsidian-plugins',
-        value: 22,
+        value: SNAPSHOT.plugins.length,
         plus: false,
         label: {
             en: 'Obsidian plugins on the community site',
             fr: 'plugins Obsidian sur le site de la communauté'
         },
-        checked: '2026-12-17',
-        confirmed: true
+        checked: BUILD_DATE,
+        confirmed: true,
+        source: 'obsidian-community'
     },
     {
+        // The count of the Books family of the catalog.
         id: 'books',
-        value: 4,
+        value: itemCount('books'),
         plus: false,
         label: { en: 'books published', fr: 'livres publiés' },
-        checked: '2026-12-18',
+        checked: BUILD_DATE,
         period: { from: 2019, to: 2026 },
-        confirmed: true
+        confirmed: true,
+        source: 'catalog'
     },
     {
+        // The `public_repos` of my GitHub account.
         id: 'github-repositories',
-        value: 211,
+        value: SNAPSHOT.githubPublicRepos,
         plus: false,
         label: {
             en: 'public repositories on GitHub',
             fr: 'dépôts publics sur GitHub'
         },
-        checked: '2026-12-17',
-        confirmed: true
+        checked: BUILD_DATE,
+        confirmed: true,
+        source: 'github'
     },
     {
         id: 'concepts',
@@ -122,17 +146,18 @@ export const NUMBERS: readonly HandNumber[] = [
         confirmed: true
     },
     {
-        // The public notes of notes.dsebastien.net: a later step computes it at each build.
+        // The public notes of notes.dsebastien.net: the sum of the indexes by note type of its `llms.txt`.
         id: 'public-notes',
-        value: 20000,
+        value: SNAPSHOT.publicNotes,
         plus: false,
         label: {
             en: 'public notes on notes.dsebastien.net',
             fr: 'notes publiques sur notes.dsebastien.net'
         },
-        checked: '2026-12-18',
+        checked: BUILD_DATE,
         confirmed: true,
-        short: { en: '20K', fr: '20\u202F000' }
+        short: thousands(SNAPSHOT.publicNotes),
+        source: 'notes-website'
     }
 ]
 

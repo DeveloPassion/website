@@ -9,7 +9,8 @@
     "packageManager": "bun@1.4.4",
     "scripts": {
         "dev": "astro dev",
-        "build": "astro build",
+        "build": "bun tools/sources.ts && astro build",
+        "sources": "bun tools/sources.ts",
         "preview": "wrangler dev",
         "check": "astro check --minimumFailingSeverity warning",
         "tsc": "tsc --noEmit",

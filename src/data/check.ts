@@ -6,6 +6,9 @@
 // again when a file of `src/data/`, `src/copy/` or `src/i18n/` changes
 // (`src/integrations/data-check.ts`); the tests run it too.
 //
+// The errors of the sources stop the build too (`sourceProblems()` of
+// `src/data/catalog.ts`); their warnings are printed by the integration.
+//
 // Every export of every data file is checked: the list of files below is
 // compared with the files of `src/data/` by `src/data/data.spec.ts`.
 
@@ -129,6 +132,9 @@ export function checkData(): CheckResult {
             }
         }
     }
+    // The merge of the catalog with the sources: a feed id that the catalog
+    // does not know, a plugin that left the community list, a wrong snapshot.
+    errors.push(...catalog.sourceProblems().errors)
     errors.push(...keyDifferences(UI, 'ui'))
     for (const [page, dictionary] of Object.entries(COPY)) {
         errors.push(...keyDifferences(dictionary, `copy.${page}`))

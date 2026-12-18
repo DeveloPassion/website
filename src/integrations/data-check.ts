@@ -8,6 +8,7 @@
 
 import { fileURLToPath } from 'node:url'
 import type { AstroIntegration } from 'astro'
+import { sourceProblems } from '../data/catalog.ts'
 import { checkData, warningSummary, type CheckResult } from '../data/check.ts'
 
 const WATCHED = /[\\/]src[\\/](?:data|copy|i18n)[\\/][^\\/]+\.ts$/u
@@ -30,6 +31,8 @@ export function dataCheck(): AstroIntegration {
                 root = config.root
                 const { warning, error } = report(checkData())
                 if (warning !== undefined) logger.warn(warning)
+                // The warnings of the sources: a store item that left the feed, a plugin that the catalog does not know.
+                for (const problem of sourceProblems().warnings) logger.warn(problem)
                 if (error !== undefined) throw new Error(error)
             },
             'astro:server:setup': ({ server, logger }) => {

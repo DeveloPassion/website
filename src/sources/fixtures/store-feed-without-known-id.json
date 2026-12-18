@@ -1,0 +1,7 @@
+{
+    "count": 2,
+    "products": [
+        { "id": "starter-kit", "name": "Starter Kit", "mainCategory": "kits-and-templates", "href": "https://store.dsebastien.net/product/starter-kit" },
+        { "id": "free-guide", "name": "Free Guide", "mainCategory": "free", "href": "https://www.dsebastien.net/free-guide/" }
+    ]
+}
