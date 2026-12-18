@@ -1,0 +1,92 @@
+// The controls of the header: the mode button, the theme select and the
+// phone menu. Labels come from data attributes that the layout fills from the
+// dictionary (`data-to-light`, `data-to-dark`), so this script holds no text.
+
+import { DEFAULT_DESIGN, DESIGN_KEY, MODE_KEY, showDesign, showMode } from '../lib/theme.ts'
+
+const root = document.documentElement
+
+function store(key: string, value: string): void {
+    try {
+        localStorage.setItem(key, value)
+    } catch {
+        // Storage can be off: the choice then lasts for this page only.
+    }
+}
+
+function stored(key: string): string | null {
+    try {
+        return localStorage.getItem(key)
+    } catch {
+        return null
+    }
+}
+
+// Mode
+const modeButtons = document.querySelectorAll<HTMLButtonElement>('[data-mode-switch]')
+const currentMode = (): 'dark' | 'light' => (root.dataset['theme'] === 'light' ? 'light' : 'dark')
+const markMode = (): void => {
+    for (const button of modeButtons) {
+        const label = currentMode() === 'dark' ? button.dataset['toLight'] : button.dataset['toDark']
+        if (label !== undefined) {
+            button.setAttribute('aria-label', label)
+            button.title = label
+        }
+    }
+}
+const chooseMode = (mode: 'dark' | 'light'): void => {
+    showMode(mode, document)
+    store(MODE_KEY, mode)
+    markMode()
+}
+markMode()
+for (const button of modeButtons) {
+    button.addEventListener('click', () => {
+        chooseMode(currentMode() === 'dark' ? 'light' : 'dark')
+    })
+}
+// Without a stored choice, the page follows a change of the mode of the system.
+matchMedia('(prefers-color-scheme: light)').addEventListener('change', (event) => {
+    if (stored(MODE_KEY) === null) {
+        showMode(event.matches ? 'light' : 'dark', document)
+        markMode()
+    }
+})
+
+// Theme
+const selects = document.querySelectorAll<HTMLSelectElement>('[data-design-switch]')
+const markDesign = (design: string): void => {
+    for (const select of selects) select.value = design
+}
+markDesign(root.dataset['design'] ?? DEFAULT_DESIGN)
+for (const select of selects) {
+    select.addEventListener('change', () => {
+        showDesign(select.value, document)
+        store(DESIGN_KEY, select.value)
+        markDesign(select.value)
+    })
+}
+
+// Phone menu
+const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]')
+const panel = document.querySelector<HTMLElement>('[data-menu-panel]')
+if (menuButton !== null && panel !== null) {
+    const setMenu = (open: boolean): void => {
+        panel.hidden = !open
+        menuButton.setAttribute('aria-expanded', String(open))
+    }
+    menuButton.addEventListener('click', () => {
+        setMenu(panel.hidden)
+    })
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.hidden) {
+            setMenu(false)
+            menuButton.focus()
+        }
+    })
+}
+
+// Newsletter form: markup only for now, its behaviour comes in a later step.
+document.querySelector('[data-newsletter]')?.addEventListener('submit', (event) => {
+    event.preventDefault()
+})

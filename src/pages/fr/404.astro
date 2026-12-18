@@ -1,0 +1,19 @@
+---
+import NotFound from '../../components/NotFound.astro'
+import { NOT_FOUND_COPY } from '../../copy/not-found.ts'
+import { pathOf } from '../../i18n/routes.ts'
+import Base from '../../layouts/Base.astro'
+
+const lang = 'fr'
+const copy = NOT_FOUND_COPY[lang]
+---
+
+<Base
+    lang={lang}
+    title={copy.title}
+    description={copy.lead}
+    alternates={{ en: pathOf('home', 'en'), fr: pathOf('home', 'fr') }}
+    indexable={false}
+>
+    <NotFound lang={lang} />
+</Base>

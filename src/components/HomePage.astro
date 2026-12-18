@@ -1,0 +1,222 @@
+---
+// The home page, in seven blocks (section 3.1 of the site map): who I am,
+// three doors, the numbers with their dates, the services, what I make, a
+// short about, the contact block.
+import { Image } from 'astro:assets'
+import portrait from '../assets/sebastien-dubois-portrait.jpg'
+import { HOME_COPY } from '../copy/home.ts'
+import { FAMILIES, itemCount, type Family } from '../data/catalog.ts'
+import { CONTACT } from '../data/contact.ts'
+import { LEGAL } from '../data/legal.ts'
+import { HOME_BAND, numberById } from '../data/numbers.ts'
+import { PROFILE } from '../data/profile.ts'
+import { enabledServices, FORMATS, leadService } from '../data/services.ts'
+import { DOORS } from '../data/topics.ts'
+import { homeValues } from '../data/values.ts'
+import { formatMonth, formatNumber, type Lang } from '../i18n/lang.ts'
+import { anchorHref, pathOf } from '../i18n/routes.ts'
+import { fill, UI } from '../i18n/ui.ts'
+import NumberStat from './NumberStat.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = HOME_COPY[lang]
+const ui = UI[lang]
+const lead = leadService()
+const others = enabledServices().filter((service) => !service.lead)
+const servicesPath = pathOf('services', lang)
+const count = (family: Family): string => {
+    if (family.count.from === 'items') {
+        return formatNumber(itemCount(family.id), lang)
+    }
+    const number = numberById(family.count.id)
+    return formatNumber(number.value, lang, number.plus)
+}
+const years = numberById('years-in-it').value
+const pad = (index: number): string => String(index + 1).padStart(2, '0')
+---
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+        <div>
+            <span class="eyebrow">{copy.hero.eyebrow}</span>
+            <h1 class="display" id="hero-title">
+                {copy.hero.titleStart}<em>{copy.hero.titleAccent}</em>{copy.hero.titleEnd}
+            </h1>
+            <p class="lead">{copy.hero.lead}</p>
+            <div class="actions">
+                <a class="button" href={pathOf('work-with-me', lang)}>{copy.hero.primary}</a>
+                <a class="button-quiet" href={pathOf('what-i-make', lang)}>{copy.hero.secondary}</a>
+            </div>
+            <p class="hero-meta">
+                {`${LEGAL.name} ${LEGAL.form} · ${PROFILE.country[lang]} · ${fill(copy.hero.since, { month: formatMonth(PROFILE.companyStart, lang) })}`}
+            </p>
+        </div>
+        <div class="hero-art">
+            <div class="portrait">
+                <Image
+                    src={portrait}
+                    alt={PROFILE.portrait.alt[lang]}
+                    widths={[640, 960, 1280, 1600]}
+                    sizes="(min-width: 60rem) 50rem, 28rem"
+                    loading="eager"
+                    fetchpriority="high"
+                />
+            </div>
+            <div class="portrait-badge">
+                <img class="only-dark" src="/images/developassion-symbol-on-dark.svg" width="40" height="40" alt="" />
+                <img class="only-light" src="/images/developassion-symbol-on-light.svg" width="40" height="40" alt="" />
+                <span>{PROFILE.name}<small>{PROFILE.founderOf[lang]}</small></span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="doors-title">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">{copy.doors.eyebrow}</span>
+            <h2 class="display" id="doors-title">{copy.doors.title}</h2>
+        </div>
+        <div class="grid cols-3">
+            {
+                DOORS.map((door, index) => (
+                    <a class="card door" href={anchorHref(door.id, lang)}>
+                        <span class="num">{pad(index)}</span>
+                        <h3>{door.title[lang]}</h3>
+                        <p>{door.text[lang]}</p>
+                        <span class="more arrow">{door.more[lang]}</span>
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<section class="band" aria-labelledby="numbers-title">
+    <div class="wrap">
+        <p class="slogan" lang="en">{PROFILE.slogan}</p>
+        <h2 class="sr-only" id="numbers-title">{copy.numbers.title}</h2>
+        <dl class="stats">
+            {HOME_BAND.map((id) => <NumberStat number={numberById(id)} lang={lang} />)}
+        </dl>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="services-title">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">{copy.services.eyebrow}</span>
+            <h2 class="display" id="services-title">{copy.services.title}</h2>
+        </div>
+        <div class="card lead-service">
+            {
+                lead !== undefined && (
+                    <div>
+                        <span class="tag">{lead.audience[lang]}</span>
+                        <h3>{lead.name[lang]}</h3>
+                        <p>{lead.summary[lang]}</p>
+                        <ul class="ticks">
+                            {lead.points.map((point) => (
+                                <li>{point[lang]}</li>
+                            ))}
+                        </ul>
+                        <div class="actions">
+                            <a class="button" href={servicesPath}>
+                                {copy.services.more}
+                            </a>
+                            <a class="button-quiet" href={CONTACT.booking.href}>
+                                {ui.actions.book}
+                            </a>
+                        </div>
+                    </div>
+                )
+            }
+            <div class="formats">
+                <h4>{copy.services.formats}</h4>
+                <ul>
+                    {
+                        FORMATS.map((format) => (
+                            <li>
+                                <span>{format.name[lang]}</span>
+                                <span>{format.how[lang]}</span>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+        </div>
+        <div class="grid cols-3 services-more">
+            {
+                others.map((service) => (
+                    <a class="card" href={`${servicesPath}#${service.id}`}>
+                        <h3>{service.name[lang]}</h3>
+                        <p>{service.short[lang]}</p>
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="make-title">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">{copy.make.eyebrow}</span>
+            <h2 class="display" id="make-title">{copy.make.title}</h2>
+            <p>{copy.make.lead}</p>
+        </div>
+        <div class="grid cols-3">
+            {
+                FAMILIES.map((family) => (
+                    <a class="card tile" href={`${pathOf('what-i-make', lang)}#${family.id}`}>
+                        <div>
+                            <h3>{family.name[lang]}</h3>
+                            <p>{family.blurb[lang]}</p>
+                        </div>
+                        <span class="count">{count(family)}</span>
+                    </a>
+                ))
+            }
+        </div>
+    </div>
+</section>
+
+<section class="section" aria-labelledby="about-title">
+    <div class="wrap about-short">
+        <div>
+            <span class="eyebrow">{copy.about.eyebrow}</span>
+            <h2 class="display" id="about-title">{fill(copy.about.title, { years })}</h2>
+            <p class="lead">{PROFILE.summary[lang]}</p>
+            <ul class="values">
+                {
+                    homeValues().map((value) => (
+                        <li>
+                            <strong>{value.title[lang]}</strong>
+                            {value.home[lang]}
+                        </li>
+                    ))
+                }
+            </ul>
+            <p class="more-link"><a class="link arrow" href={pathOf('about', lang)}>{copy.about.more}</a></p>
+        </div>
+    </div>
+</section>
+
+<section class="section section-flush" aria-labelledby="contact-title">
+    <div class="wrap">
+        <div class="card contact-block">
+            <div>
+                <h2 class="display" id="contact-title">{copy.contact.title}</h2>
+                <p>{fill(copy.contact.text, { minutes: CONTACT.booking.minutes })}</p>
+            </div>
+            <div class="actions">
+                <a class="button mail" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <a class="button-quiet" href={CONTACT.booking.href}>{ui.actions.book}</a>
+            </div>
+        </div>
+    </div>
+</section>
