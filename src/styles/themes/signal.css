@@ -30,6 +30,7 @@
     --theme-eyebrow: #ff6fb5;
     --theme-glow: #2e2236;
     --theme-brand: #3ecbcc;
+    --theme-slogan: #3ecbcc;
     --theme-violet: #ff3d9a;
     --theme-card-edge-hover: #e5007d;
     --theme-border: rgb(255 255 255 / 0.09);
@@ -102,6 +103,7 @@
     --theme-eyebrow: #b8005f;
     --theme-glow: #fbe0ee;
     --theme-brand: #00787d;
+    --theme-slogan: #006b70;
     --theme-violet: #d10070;
     --theme-card-edge-hover: #d10070;
     --theme-border: rgb(27 18 32 / 0.09);

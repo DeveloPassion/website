@@ -87,9 +87,9 @@
     /* The small title over a section, and the glow of a band. */
     --eyebrow: var(--theme-eyebrow);
     --glow: var(--theme-glow);
-    /* The turquoise of the flower, and the slogan in the band. */
+    /* The turquoise of the flower (a graphic, 3:1), and of the slogan in the band (text, 4.5:1). */
     --brand: var(--theme-brand);
-    --slogan: var(--theme-brand);
+    --slogan: var(--theme-slogan);
     /* The second accent: violet in Aurora, magenta in Signal. */
     --violet: var(--theme-violet);
     --card-edge-hover: var(--theme-card-edge-hover);
