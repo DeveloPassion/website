@@ -2,6 +2,9 @@ name: CI
 
 # Each push to any branch runs the checks: type check, Astro check, tests,
 # the build and the tests of the built site. A step that fails fails the run. This workflow does not deploy.
+# The type check, the Astro check and the tests read the committed snapshot of
+# the sources (no network). The build fetches the live sources first: a source
+# that does not answer fails the step "Build" with a message that names it.
 on:
     push:
     workflow_dispatch:
@@ -45,6 +48,10 @@ jobs:
 
             - name: Build
               run: bun run build
+              env:
+                  # The token of this job, for the one GitHub API request: the
+                  # anonymous rate limit is shared by the runners.
+                  GITHUB_TOKEN: ${{ github.token }}
 
             - name: Tests of the built site
               run: bun run test:dist

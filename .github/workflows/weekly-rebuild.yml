@@ -1,0 +1,90 @@
+name: Weekly rebuild
+
+# Once a week, and on a manual start: builds the site with the live sources
+# (the store feed, the Obsidian community plugin list, GitHub, the notes
+# website), runs the checks and the tests of the built site, then deploys the
+# Worker with its assets in one `wrangler deploy`, only when the repository
+# variable WEEKLY_DEPLOY is `true`. When a source does not answer, or a check
+# fails, the job fails and nothing is deployed: the last good version stays
+# live. GitHub runs the schedule from the default branch only.
+on:
+    schedule:
+        # Mondays at 05:17 UTC.
+        - cron: '17 5 * * 1'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# One rebuild at a time; a new one waits for the running one.
+concurrency:
+    group: weekly-rebuild
+    cancel-in-progress: false
+
+env:
+    ASTRO_TELEMETRY_DISABLED: 1
+    # The analytics of the production build (README, section Analytics). Unset: no analytics.
+    ANALYTICS_ORIGIN: ${{ vars.ANALYTICS_ORIGIN }}
+    ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
+    ANALYTICS_SCRIPT_PATH: ${{ vars.ANALYTICS_SCRIPT_PATH }}
+    ANALYTICS_EVENT_PATH: ${{ vars.ANALYTICS_EVENT_PATH }}
+
+jobs:
+    rebuild:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version-file: package.json
+
+            # Astro and Wrangler have a `node` shebang.
+            - name: Setup Node
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Install
+              run: bun install --frozen-lockfile
+
+            # Fetches the sources once (`tools/sources.ts`), then builds. A source
+            # that does not answer or has a wrong shape stops the job here.
+            - name: Build with the live sources
+              run: bun run build
+              env:
+                  # The token of this job, for the one GitHub API request: the
+                  # anonymous rate limit is shared by the runners.
+                  GITHUB_TOKEN: ${{ github.token }}
+
+            # The checks and the tests run on the snapshot that the build just wrote.
+            - name: Type check
+              run: bun run tsc
+
+            - name: Astro check
+              run: bun run check
+
+            - name: Tests
+              run: bun run test
+
+            - name: Tests of the built site
+              run: bun run test:dist
+
+            - name: Deploy
+              if: ${{ vars.WEEKLY_DEPLOY == 'true' }}
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+              run: |
+                  if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+                      echo "::error::WEEKLY_DEPLOY is true, but the secret CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing. Nothing was deployed."
+                      exit 1
+                  fi
+                  # `--config` names the settings of the repository (main, assets, bindings) and
+                  # turns off the framework detection of Wrangler; `--keep-vars` keeps the
+                  # variables set in the dashboard.
+                  bunx wrangler deploy --config wrangler.jsonc --keep-vars
+

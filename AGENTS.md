@@ -8,7 +8,7 @@
 
 ## Commands
 
-Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run build`, `bun run test:dist`. CI runs the same steps on every pushed branch.
+Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run build`, `bun run test:dist`. CI runs the same steps on every pushed branch. `bun run build` fetches the live sources first and fails when one does not answer; with no network, `SITE_SOURCES=snapshot bun run build` uses the committed snapshot (README, section Sources).
 
 ## Rules
 
