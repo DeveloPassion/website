@@ -40,6 +40,14 @@ const worker = createWorker()
 const get = (path: string, headers: Record<string, string> = {}, method = 'GET'): Promise<Response> =>
     worker.fetch(new Request(`${BASE}${path}`, { method, headers }), env)
 
+describe('the Worker module', () => {
+    test('every named export is a function or an object: the Workers runtime refuses to start on any other value', async () => {
+        const exported = Object.entries(await import('./worker.ts')).filter(([name]) => name !== 'default')
+        const wrong = exported.filter(([, value]) => typeof value !== 'function' && (typeof value !== 'object' || value === null)).map(([name]) => name)
+        expect(wrong).toEqual([])
+    })
+})
+
 describe('Markdown negotiation', () => {
     test('a page asked for as text/markdown gets its Markdown form, with Vary and Link', async () => {
         const response = await get('/fr/a-propos/', { accept: 'text/markdown' })

@@ -128,7 +128,7 @@ export function clientKey(address: string): string | undefined {
 }
 
 /** The most clients that the fallback limit keeps in memory. */
-export const MEMORY_LIMITER_KEYS = 10_000
+const MEMORY_LIMITER_KEYS = 10_000
 
 /**
  * A fixed-window limit kept in the memory of one instance: the fallback when
