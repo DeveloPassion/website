@@ -1,0 +1,60 @@
+import { describe, expect, test } from 'bun:test'
+import { FAMILIES, ITEMS, itemCount } from './catalog.ts'
+import { HOME_BAND, NUMBERS, numberById } from './numbers.ts'
+import { PROFILES } from './profiles.ts'
+import { enabledServices, FORMATS, SERVICES } from './services.ts'
+import { DOORS } from './topics.ts'
+import { homeValues, VALUES } from './values.ts'
+
+describe('data files', () => {
+    test('each hand number has a real date of its last check', () => {
+        for (const number of NUMBERS) {
+            expect(number.checked).toMatch(/^\d{4}-\d{2}-\d{2}$/u)
+            expect(Number.isNaN(Date.parse(number.checked))).toBe(false)
+        }
+        for (const id of HOME_BAND) {
+            expect(numberById(id).id).toBe(id)
+        }
+    })
+
+    test('the number of books is the count of the Books family', () => {
+        expect(itemCount('books')).toBe(numberById('books').value)
+    })
+
+    test('an item on hold shows no number', () => {
+        for (const item of ITEMS.filter((entry) => entry.status === 'on-hold')) {
+            expect(item.line.en).not.toMatch(/\d|weekly|monthly|daily|regular/iu)
+        }
+    })
+
+    test('ids are unique and each item is in a family', () => {
+        const ids = ITEMS.map((item) => item.id)
+        expect(new Set(ids).size).toBe(ids.length)
+        const families = FAMILIES.map((family) => family.id)
+        for (const item of ITEMS) {
+            expect(families).toContain(item.family)
+        }
+        expect(new Set(PROFILES.map((profile) => profile.id)).size).toBe(PROFILES.length)
+    })
+
+    test('a switched off service shows nowhere', () => {
+        expect(enabledServices().every((service) => service.enabled)).toBe(true)
+        expect(SERVICES.filter((service) => service.lead)).toHaveLength(1)
+        const formats = FORMATS.map((format) => format.id)
+        for (const service of SERVICES) {
+            for (const format of service.formats) {
+                expect(formats).toContain(format)
+            }
+        }
+    })
+
+    test('nine values, three of them on the home page, and three doors', () => {
+        expect(VALUES).toHaveLength(9)
+        expect(homeValues()).toHaveLength(3)
+        expect(DOORS).toHaveLength(3)
+    })
+
+    test('the footer shows the eight official profiles', () => {
+        expect(PROFILES.filter((profile) => profile.footer)).toHaveLength(8)
+    })
+})
