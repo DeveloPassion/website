@@ -177,14 +177,49 @@ export function answerMessage(message: unknown, headers: RequestHeaders, context
     }
 }
 
+/** The largest body of a message, in bytes. */
+export const MAX_BODY_BYTES = 64 * 1024
+
+/**
+ * The body of a request as text, or `undefined` when it is over `limit`
+ * bytes. A `content-length` over the limit is refused before any byte is
+ * read; any other body is read through a byte count that stops at the limit,
+ * so that a body with no or a false `content-length` is never taken in whole.
+ */
+export async function readBody(request: Request, limit = MAX_BODY_BYTES): Promise<string | undefined> {
+    const declared = request.headers.get('content-length')?.trim()
+    if (declared !== undefined && /^\d+$/u.test(declared) && Number(declared) > limit) return undefined
+    if (request.body === null) return ''
+    const reader = request.body.getReader()
+    const chunks: Uint8Array[] = []
+    let size = 0
+    for (;;) {
+        const { done, value } = await reader.read()
+        if (done) break
+        size += value.byteLength
+        if (size > limit) {
+            await reader.cancel()
+            return undefined
+        }
+        chunks.push(value)
+    }
+    const bytes = new Uint8Array(size)
+    let at = 0
+    for (const chunk of chunks) {
+        bytes.set(chunk, at)
+        at += chunk.byteLength
+    }
+    return new TextDecoder().decode(bytes)
+}
+
 /** The answer of a POST to `/mcp`: the body is read and parsed here. */
 export async function answerPost(request: Request, context: ToolContext): Promise<Answer | undefined> {
     const type = request.headers.get('content-type') ?? ''
     if (!/^application\/json\b/iu.test(type)) {
         return error(null, ERRORS.invalidRequest, 'Send the message as Content-Type: application/json.', undefined, 415)
     }
-    const raw = await request.text()
-    if (raw.length > 64 * 1024) return error(null, ERRORS.invalidRequest, 'The message is too long.', undefined, 413)
+    const raw = await readBody(request)
+    if (raw === undefined) return error(null, ERRORS.invalidRequest, 'The message is too long.', undefined, 413)
     let message: unknown
     try {
         message = JSON.parse(raw)

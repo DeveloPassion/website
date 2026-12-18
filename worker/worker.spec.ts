@@ -307,6 +307,74 @@ describe('/mcp, transport rules', () => {
         expect(text.status).toBe(415)
     })
 
+    test('a body over 64 KB is refused with 413 before it is read: by its content-length, or by a byte count', async () => {
+        /** A streamed body of `chunks` pieces of 1 KB; `pulled` counts the pieces read. */
+        const streamed = (chunks: number, headers: Record<string, string> = {}): { request: Request; pulled: () => number } => {
+            let pulled = 0
+            const piece = new TextEncoder().encode(' '.repeat(1024))
+            const body = new ReadableStream<Uint8Array>(
+                {
+                    pull(controller) {
+                        pulled += 1
+                        controller.enqueue(piece)
+                        if (pulled >= chunks) controller.close()
+                    }
+                },
+                { highWaterMark: 0 }
+            )
+            const request = new Request(`${BASE}/mcp`, {
+                method: 'POST',
+                headers: { 'content-type': 'application/json', ...headers },
+                body,
+                duplex: 'half'
+            } as RequestInit)
+            return { request, pulled: () => pulled }
+        }
+        const status = async (request: Request): Promise<number> => (await worker.fetch(request, env)).status
+
+        // A content-length over the limit: 413 at once, no byte read.
+        const declared = streamed(1024, { 'content-length': String(1024 * 1024) })
+        expect(await status(declared.request)).toBe(413)
+        expect(declared.pulled()).toBe(0)
+        // No content-length: the count stops at the limit.
+        const chunked = streamed(1024)
+        expect(await status(chunked.request)).toBe(413)
+        expect(chunked.pulled()).toBeLessThanOrEqual(65)
+        // A false content-length: the same.
+        const lying = streamed(1024, { 'content-length': '10' })
+        expect(await status(lying.request)).toBe(413)
+        expect(lying.pulled()).toBeLessThanOrEqual(65)
+        // The limit is in bytes: 64 KB of white space around a message is served.
+        const padded = `${JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping' })}${' '.repeat(64 * 1024 - 40)}`
+        const fits = await worker.fetch(new Request(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: padded }), env)
+        expect(fits.status).toBe(200)
+        const multiByte = `"${'é'.repeat(33 * 1024)}"`
+        const over = await worker.fetch(new Request(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: multiByte }), env)
+        expect(over.status).toBe(413)
+        expect(((await over.json()) as RpcAnswer).error?.message).toBe('The message is too long.')
+    })
+
+    test('the rate limit runs before the body is read', async () => {
+        let pulled = 0
+        const body = new ReadableStream<Uint8Array>(
+            {
+                pull(controller) {
+                    pulled += 1
+                    controller.enqueue(new TextEncoder().encode('{}'))
+                    controller.close()
+                }
+            },
+            { highWaterMark: 0 }
+        )
+        const blocked: RateLimiter = { limit: () => Promise.resolve({ success: false }) }
+        const response = await worker.fetch(
+            new Request(`${BASE}/mcp`, { method: 'POST', headers: { 'content-type': 'application/json' }, body, duplex: 'half' } as RequestInit),
+            { ...env, MCP_RATE_LIMITER: blocked }
+        )
+        expect(response.status).toBe(429)
+        expect(pulled).toBe(0)
+    })
+
     test('a request from another site is refused (403); the site itself and agents with no Origin are served', async () => {
         expect((await legacy({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: 'https://evil.example' })).status).toBe(403)
         expect((await legacy({ jsonrpc: '2.0', id: 1, method: 'ping' }, { origin: BASE })).status).toBe(200)
