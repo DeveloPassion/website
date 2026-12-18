@@ -5,8 +5,10 @@ import { describe, expect, test } from 'bun:test'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { ROUTES } from '../src/i18n/routes.ts'
 import { inlineScripts, scriptHash } from '../src/integrations/security-headers.ts'
 import { headScript } from '../src/lib/theme.ts'
+import { SITE_ORIGIN } from '../src/site.ts'
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
 
@@ -75,5 +77,135 @@ describe('content security policy', () => {
             expect(html, file).not.toMatch(/\sstyle\s*=/iu)
             expect(html, file).not.toMatch(/<[a-z][^>]*\son[a-z]+\s*=/iu)
         }
+    })
+})
+
+/** The attributes of the tags of a name: `[{ rel: 'canonical', href: '/' }]`. */
+function tags(html: string, name: string): Record<string, string>[] {
+    return [...html.matchAll(new RegExp(`<${name}\\b([^>]*)>`, 'giu'))].map(([, attributes = '']) =>
+        Object.fromEntries(
+            [...attributes.matchAll(/([\w:-]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/gu)].map(
+                ([, key = '', double, single, bare]) => [key.toLowerCase(), double ?? single ?? bare ?? '']
+            )
+        )
+    )
+}
+
+/** The built file of a site path: `/about/` is `/about/index.html`. */
+function fileOf(path: string): string {
+    return path.endsWith('/') ? `${path}index.html` : path
+}
+
+/** The ids of a built page. */
+function idsOf(html: string): Set<string> {
+    return new Set([...html.matchAll(/\sid\s*=\s*"([^"]+)"/gu)].map(([, id = '']) => id))
+}
+
+const PAGES = ROUTES.flatMap((route) =>
+    (['en', 'fr'] as const).map((lang) => ({ route, lang, path: route[lang], file: fileOf(route[lang]) }))
+)
+
+describe('pages', () => {
+    test('every page of the route table is built, and both not found pages', () => {
+        for (const page of PAGES) {
+            expect(HTML_FILES, page.path).toContain(page.file)
+        }
+        expect(HTML_FILES).toContain('/404.html')
+        expect(HTML_FILES).toContain('/fr/404.html')
+    })
+
+    test.each(PAGES.map((page) => [page.path, page] as const))('%s: one h1, its language, canonical and hreflang on the apex host', (_path, page) => {
+        const html = read(page.file)
+        expect(html.match(/<h1\b/giu)?.length).toBe(1)
+        expect(tags(html, 'html')[0]?.['lang']).toBe(page.lang)
+        const links = tags(html, 'link')
+        expect(links.filter((link) => link['rel'] === 'canonical').map((link) => link['href'])).toEqual([`${SITE_ORIGIN}${page.path}`])
+        const alternates = Object.fromEntries(
+            links.filter((link) => link['rel'] === 'alternate' && link['hreflang'] !== undefined).map((link) => [link['hreflang'], link['href']])
+        )
+        expect(alternates).toEqual({
+            en: `${SITE_ORIGIN}${page.route.en}`,
+            fr: `${SITE_ORIGIN}${page.route.fr}`,
+            'x-default': `${SITE_ORIGIN}${page.route.en}`
+        })
+    })
+
+    test.each(PAGES.map((page) => [page.path, page] as const))('%s: the language switcher points to the pair of the page', (_path, page) => {
+        const other = page.lang === 'en' ? 'fr' : 'en'
+        const switchers = tags(read(page.file), 'a').filter((a) => a['hreflang'] !== undefined && a['class'] === undefined)
+        expect(switchers.length).toBeGreaterThan(0)
+        for (const link of switchers) {
+            expect(link['hreflang']).toBe(other)
+            expect(link['href']).toBe(page.route[other])
+        }
+    })
+
+    test.each([
+        ['/404.html', 'en'],
+        ['/fr/404.html', 'fr']
+    ] as const)('%s: one h1, its language, no index', (file, lang) => {
+        const html = read(file)
+        expect(html.match(/<h1\b/giu)?.length).toBe(1)
+        expect(tags(html, 'html')[0]?.['lang']).toBe(lang)
+        expect(tags(html, 'meta').some((meta) => meta['name'] === 'robots' && meta['content'] === 'noindex')).toBe(true)
+    })
+})
+
+describe('no other host for fonts, styles and scripts', () => {
+    const external = (url: string | undefined): boolean => url !== undefined && /^(?:[a-z]+:)?\/\//iu.test(url) && !url.startsWith(SITE_ORIGIN)
+
+    test('the pages load their scripts, styles, fonts and icons from the site', () => {
+        for (const file of HTML_FILES) {
+            const html = read(file)
+            for (const script of tags(html, 'script')) {
+                expect(external(script['src']), `${file}: ${String(script['src'])}`).toBe(false)
+            }
+            for (const link of tags(html, 'link').filter((tag) => tag['rel'] !== 'canonical' && tag['rel'] !== 'alternate')) {
+                expect(external(link['href']), `${file}: ${String(link['href'])}`).toBe(false)
+            }
+        }
+    })
+
+    test('the style sheets and scripts of the build import nothing from another host', () => {
+        const assets = readdirSync(join(DIST, '_astro')).filter((file) => /\.(?:css|js)$/u.test(file))
+        expect(assets.length).toBeGreaterThan(0)
+        for (const asset of assets) {
+            const text = readFileSync(join(DIST, '_astro', asset), 'utf8')
+            const urls = [
+                ...[...text.matchAll(/url\(\s*["']?([^"')]+)/gu)].map(([, url = '']) => url),
+                ...[...text.matchAll(/@import\s+(?:url\()?["']([^"']+)/gu)].map(([, url = '']) => url),
+                ...[...text.matchAll(/\bimport\s*\(\s*["']([^"']+)/gu)].map(([, url = '']) => url),
+                ...[...text.matchAll(/\bfrom\s*["']([^"']+)/gu)].map(([, url = '']) => url)
+            ]
+            for (const url of urls) {
+                expect(external(url), `${asset}: ${url}`).toBe(false)
+            }
+        }
+    })
+})
+
+describe('internal links', () => {
+    test('every internal href leads to a built file, and every fragment to an id of its page', () => {
+        const broken: string[] = []
+        for (const file of HTML_FILES) {
+            const html = read(file)
+            const base = new URL(file.replace(/index\.html$/u, ''), SITE_ORIGIN)
+            for (const tag of [...tags(html, 'a'), ...tags(html, 'link'), ...tags(html, 'area')]) {
+                const href = tag['href']
+                if (href === undefined || href === '' || /^(?:mailto|tel|data|javascript):/iu.test(href)) continue
+                const url = new URL(href, base)
+                if (url.origin !== SITE_ORIGIN) continue
+                const target = url.pathname === base.pathname && href.startsWith('#') ? file : fileOf(decodeURIComponent(url.pathname))
+                if (!existsSync(join(DIST, target))) {
+                    broken.push(`${file}: ${href} (no ${target})`)
+                    continue
+                }
+                const fragment = decodeURIComponent(url.hash.slice(1))
+                if (fragment !== '' && target.endsWith('.html') && !idsOf(read(target)).has(fragment)) {
+                    broken.push(`${file}: ${href} (no id "${fragment}" in ${target})`)
+                }
+            }
+        }
+        expect(broken).toEqual([])
     })
 })
