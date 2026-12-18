@@ -3,8 +3,8 @@
 // see ORIGIN.md), without its notes features. The labels of the controls come
 // from the dictionary through data attributes, so the scripts hold no text.
 //
-// Mode: a stored choice wins, then the mode of the system, and dark when the
-// system states none. Theme: `?design=` wins (and is stored), then the stored
+// Mode: `?mode=` wins (not stored), then a stored choice, then the mode of
+// the system, and dark when the system states none. Theme: `?design=` wins (and is stored), then the stored
 // choice, then Aurora. The head script runs before any style, so a page
 // never shows the wrong mode first.
 
@@ -13,6 +13,9 @@ export const MODE_KEY = 'mode'
 
 /** The key of the stored theme. */
 export const DESIGN_KEY = 'design'
+
+/** The query parameter that shows a mode without storing it: `?mode=light`. */
+export const MODE_PARAMETER = 'mode'
 
 /** The query parameter that chooses a theme: `?design=signal`. */
 export const DESIGN_PARAMETER = 'design'
@@ -82,6 +85,9 @@ export const headScript = `{
     try {
         stored = localStorage.getItem(${JSON.stringify(MODE_KEY)})
     } catch {}
+    // \`?mode=dark\` or \`?mode=light\` shows a mode without storing it (reviews, screenshots).
+    const askedMode = new URLSearchParams(location.search).get(${JSON.stringify(MODE_PARAMETER)})
+    if (askedMode === 'dark' || askedMode === 'light') stored = askedMode
     ;(${showMode.toString()})(
         (${modeOf.toString()})(stored, matchMedia('(prefers-color-scheme: light)').matches),
         document

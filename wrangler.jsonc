@@ -4,7 +4,7 @@
 {
     "$schema": "./node_modules/wrangler/config-schema.json",
     "name": "developassion-website",
-    "compatibility_date": "2026-12-01",
+    "compatibility_date": "2026-11-26",
     "assets": {
         "directory": "./dist",
         // `/about` answers with a redirect to `/about/`.
