@@ -10,6 +10,7 @@ import { HOME_BAND, NUMBER_MARKS, NUMBERS, numberById, numberText, roundedForms 
 import { PROFILE } from './profile.ts'
 import { PROFILES } from './profiles.ts'
 import { enabledServices, FORMATS, SERVICES } from './services.ts'
+import { LEARNING_PATHS, SUPPORT } from './support.ts'
 import { DOORS } from './topics.ts'
 import { homeValues, VALUES } from './values.ts'
 
@@ -33,6 +34,21 @@ describe('data files', () => {
             confirmed: true
         })
         expect(numberById('knowii-members')).toMatchObject({ value: 600, plus: true, checked: '2026-12-20', confirmed: true })
+    })
+
+    test('the support entry "files" links to the Gumroad library and to Knowii Learning Paths', () => {
+        const files = SUPPORT.find((entry) => entry.id === 'files')
+        expect(files?.confirmed).toBe(true)
+        expect(files?.text.en).toBe(
+            "Your files come by email right after the purchase and stay in your Gumroad library, where you can download them again. If you can't find the email, write to me with the email address you used for the purchase. Your online guides and courses are on Knowii Learning Paths."
+        )
+        expect(files?.text.fr).toBe(
+            "Vos fichiers arrivent par e-mail juste après l'achat et restent dans votre bibliothèque Gumroad, où vous pouvez les télécharger à nouveau. Si vous ne trouvez pas l'e-mail, écrivez-moi en indiquant l'adresse e-mail utilisée pour l'achat. Vos guides et vos cours en ligne sont sur Knowii Learning Paths."
+        )
+        expect(files?.links).toEqual([
+            { label: { en: 'Open your Gumroad library', fr: 'Ouvrir votre bibliothèque Gumroad' }, href: 'https://gumroad.com/library' },
+            { label: { en: 'learn.knowii.net', fr: 'learn.knowii.net' }, href: LEARNING_PATHS }
+        ])
     })
 
     test('the bios of the profile are the bios of the media kit files', () => {

@@ -28,15 +28,16 @@ export const SUPPORT: readonly SupportEntry[] = [
         tag: { en: 'My files', fr: 'Mes fichiers' },
         title: { en: 'Where are my files?', fr: 'Où sont mes fichiers ?' },
         text: {
-            en: 'Your files come by email right after the purchase. They also stay in your Gumroad library, where you can download them again.',
-            fr: "Vos fichiers arrivent par e-mail juste après l'achat. Ils restent aussi dans votre bibliothèque Gumroad, où vous pouvez les télécharger à nouveau."
+            en: "Your files come by email right after the purchase and stay in your Gumroad library, where you can download them again. If you can't find the email, write to me with the email address you used for the purchase. Your online guides and courses are on Knowii Learning Paths.",
+            fr: "Vos fichiers arrivent par e-mail juste après l'achat et restent dans votre bibliothèque Gumroad, où vous pouvez les télécharger à nouveau. Si vous ne trouvez pas l'e-mail, écrivez-moi en indiquant l'adresse e-mail utilisée pour l'achat. Vos guides et vos cours en ligne sont sur Knowii Learning Paths."
         },
-        confirmed: false,
+        confirmed: true,
         links: [
             {
-                label: { en: 'Open the Gumroad library', fr: 'Ouvrir la bibliothèque Gumroad' },
-                href: 'https://developassion.gumroad.com/'
-            }
+                label: { en: 'Open your Gumroad library', fr: 'Ouvrir votre bibliothèque Gumroad' },
+                href: 'https://gumroad.com/library'
+            },
+            { label: { en: 'learn.knowii.net', fr: 'learn.knowii.net' }, href: LEARNING_PATHS }
         ]
     },
     {

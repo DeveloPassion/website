@@ -19,8 +19,9 @@ Conventions: a line marked "(not confirmed yet)" stays as in the draft until Sé
 
 - files.tag: Mes fichiers
 - files.title: Où sont mes fichiers ?
-- files.text: Vos fichiers arrivent par e-mail juste après l'achat. Ils restent aussi dans votre bibliothèque Gumroad, où vous pouvez les télécharger à nouveau. (not confirmed yet)
-- files.link: Ouvrir la bibliothèque Gumroad
+- files.text: Vos fichiers arrivent par e-mail juste après l'achat et restent dans votre bibliothèque Gumroad, où vous pouvez les télécharger à nouveau. Si vous ne trouvez pas l'e-mail, écrivez-moi en indiquant l'adresse e-mail utilisée pour l'achat. Vos guides et vos cours en ligne sont sur Knowii Learning Paths.
+- files.link: Ouvrir votre bibliothèque Gumroad
+- files.link-2: learn.knowii.net
 
 ## Entry 2: first steps
 
