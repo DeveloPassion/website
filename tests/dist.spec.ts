@@ -8,6 +8,8 @@ import { fileURLToPath } from 'node:url'
 import { ROUTES } from '../src/i18n/routes.ts'
 import { analyticsOrigin, inlineScripts, scriptHash } from '../src/integrations/security-headers.ts'
 import { headScript } from '../src/lib/theme.ts'
+import { UI } from '../src/i18n/ui.ts'
+import { longestMessage, MESSAGE_KEYS } from '../src/newsletter/form.ts'
 import { SITE_ORIGIN } from '../src/site.ts'
 
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url))
@@ -403,6 +405,32 @@ describe('files for agents', () => {
         for (const file of files) {
             expect(read(file), file).not.toContain('{publicNotes')
         }
+    })
+
+    test('the Support page names no customer portal while it is closed, and keeps no empty block', () => {
+        for (const page of PAGES.filter((entry) => entry.route.id === 'support')) {
+            const html = read(page.file)
+            const main = /<main\b[\s\S]*<\/main>/u.exec(html)?.[0] ?? ''
+            expect(main, page.path).not.toContain('my.knowii.net')
+            expect(main, page.path).not.toMatch(/Coming soon|Bientôt|portal-note/u)
+            expect(main, page.path).not.toMatch(/<(p|section|h2|div)\b[^>]*>\s*<\/\1>/u)
+            expect(read(`${page.path}index.md`), page.path).not.toContain('my.knowii.net')
+        }
+    })
+
+    test.each([
+        ['/index.html', 'en'],
+        ['/fr/index.html', 'fr']
+    ] as const)('%s: the newsletter messages are no text before a submit, and the cell holds the longest one in data-longest', (file, lang) => {
+        const html = read(file)
+        const decode = (value: string): string => value.replace(/&#39;/gu, "'").replace(/&quot;/gu, '"').replace(/&amp;/gu, '&')
+        const visible = decode(html.replace(/<script\b[\s\S]*?<\/script>/gu, '').replace(/<[^>]+>/gu, ' '))
+        const labels = UI[lang].footer.newsletter
+        for (const key of MESSAGE_KEYS) {
+            expect(visible.split(labels[key]).length - 1, `${lang} ${key}`).toBe(0)
+        }
+        const cells = tags(html, 'div').filter((div) => div['class'] === 'newsletter-note')
+        expect(cells.map((cell) => decode(cell['data-longest'] ?? ''))).toEqual([longestMessage(labels)])
     })
 
     test('the footer links to llms.txt on every page', () => {

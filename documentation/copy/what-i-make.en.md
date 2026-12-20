@@ -25,14 +25,14 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - nav.family-5: Sites
 - nav.family-6: Newsletter
 - nav.family-7: Community
-- nav.family-8: Plugins
+- nav.family-8: Obsidian plugins
 - nav.family-9: Open source
 - nav.count: {n} (data: the same number as the count of each family)
 
 ## Family 1: Products
 
 - family-1.title: Products
-- family-1.count.value: 7 (data)
+- family-1.count.value: 25 (data)
 - family-1.count.label: products in my store
 - family-1.intro: What I sell, for people who want a knowledge system that works, with AI built in. Knowii is my product family, and the Knowii Community is at its center.
 - item.knowii-community: The Knowii Community, with courses and tools to master information and AI.
@@ -112,9 +112,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 6: Newsletter
 
 - family-6.title: Newsletter
-- family-6.count.value: 2,000+ (data)
-- family-6.count.label: readers by email
-- family-6.count.date: · 16 Dec 2026 (data)
+- family-6.count.value: 6,000+ (data)
+- family-6.count.label: readers
+- family-6.count.date: · 20 Dec 2026 (data)
 - family-6.intro: I write about knowledge management, knowledge work, AI and personal organization. It's free.
 - item.newsletter: Read it and subscribe on my main site, or with the form at the bottom of this page.
 - item.newsletter-linkedin: The same issues, for LinkedIn readers.
@@ -135,9 +135,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.knowii-community-space: A community of practice for knowledge work and AI. It's at the center of everything I do.
 - item.subreddit: A subreddit about personal knowledge management.
 
-## Family 8: Plugins
+## Family 8: Obsidian plugins
 
-- family-8.title: Plugins
+- family-8.title: Obsidian plugins
 - family-8.count.value: 22 (data)
 - family-8.count.label: on the Obsidian community site
 - family-8.count.date: · 17 Dec 2026 (data)

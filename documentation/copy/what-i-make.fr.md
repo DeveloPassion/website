@@ -25,14 +25,14 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - nav.family-5: Sites
 - nav.family-6: Newsletter
 - nav.family-7: Communauté
-- nav.family-8: Plugins
+- nav.family-8: Plugins Obsidian
 - nav.family-9: Open source
 - nav.count: {n} (data: the same number as the count of each family)
 
 ## Family 1: Products
 
 - family-1.title: Produits
-- family-1.count.value: 7 (data)
+- family-1.count.value: 25 (data)
 - family-1.count.label: produits dans ma boutique
 - family-1.intro: Ce que je vends, pour ceux qui veulent un système de connaissances qui fonctionne, avec l'IA intégrée. Knowii est ma famille de produits, et la Knowii Community est au centre.
 - item.knowii-community: La Knowii Community, avec des formations et des outils pour maîtriser l'information et l'IA.
@@ -112,9 +112,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 6: Newsletter
 
 - family-6.title: Newsletter
-- family-6.count.value: 2 000+ (data)
-- family-6.count.label: lecteurs par e-mail
-- family-6.count.date: · 16 déc. 2026 (data)
+- family-6.count.value: 6 000+ (data)
+- family-6.count.label: lecteurs
+- family-6.count.date: · 20 déc. 2026 (data)
 - family-6.intro: J'y écris sur la gestion des connaissances, le travail intellectuel, l'IA et l'organisation personnelle. En anglais, et gratuitement.
 - item.newsletter: Lisez-la et abonnez-vous sur mon site principal, ou avec le formulaire en bas de cette page.
 - item.newsletter-linkedin: Les mêmes numéros, pour les lecteurs de LinkedIn.
@@ -135,9 +135,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.knowii-community-space: Une communauté de pratique autour du travail intellectuel et de l'IA. Elle est au centre de tout ce que je fais.
 - item.subreddit: Un subreddit sur la gestion des connaissances personnelles.
 
-## Family 8: Plugins
+## Family 8: Obsidian plugins
 
-- family-8.title: Plugins
+- family-8.title: Plugins Obsidian
 - family-8.count.value: 22 (data)
 - family-8.count.label: sur le site de la communauté Obsidian
 - family-8.count.date: · 17 déc. 2026 (data)

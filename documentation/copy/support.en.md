@@ -47,8 +47,7 @@ Conventions: a line marked "(not confirmed yet)" stays as in the draft until Sé
 
 ## Customer portal
 
-- portal.label: Coming soon:
-- portal.text: my.knowii.net, the customer portal, with your downloads and your subscriptions in one place.
+Note for developers: no text while the portal is closed. The block comes back, as a link, when my.knowii.net opens (`live` of `PORTAL` in `src/data/support.ts`).
 
 ## Invoices
 

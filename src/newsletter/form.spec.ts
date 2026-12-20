@@ -4,10 +4,11 @@
 // submit. The network is a fake: no test sends a real signup.
 
 import { afterEach, describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
 import { Window } from 'happy-dom'
 import { LANGS, type Lang } from '../i18n/lang.ts'
 import { UI } from '../i18n/ui.ts'
-import { MESSAGE_KEYS, messageAttribute, messageKeyOf, startNewsletterForm, stateOf } from './form.ts'
+import { longestMessage, MESSAGE_KEYS, messageAttribute, messageKeyOf, startNewsletterForm, stateOf } from './form.ts'
 import type { SignupResult } from './signup.ts'
 
 const windows: Window[] = []
@@ -97,14 +98,37 @@ describe('the results and their states', () => {
         expect(messageKeyOf(result)).toBe(key)
     })
 
-    test('every message exists in both languages and is shorter than the hint, so the form keeps its height', () => {
+    test('every message exists in both languages, and the longest one sizes the cell of the hint, from the style sheet', () => {
         for (const lang of LANGS) {
             const labels = UI[lang].footer.newsletter
+            const longest = longestMessage(labels)
             for (const key of MESSAGE_KEYS) {
                 expect(labels[key].length).toBeGreaterThan(0)
-                expect(labels[key].length).toBeLessThanOrEqual(labels.hint.length)
+                expect(labels[key].length).toBeLessThanOrEqual(longest.length)
             }
+            expect(MESSAGE_KEYS.map((key) => labels[key])).toContain(longest)
         }
+        // The footer puts the longest message of its language in `data-longest` of the cell.
+        const footer = readFileSync(new URL('../components/Footer.astro', import.meta.url), 'utf8')
+        expect(footer).toContain('<div class="newsletter-note" data-longest={longestMessage(ui.footer.newsletter)}>')
+        // The `::before` of the cell shows it, hidden, in the cell of the hint and the message, with the
+        // size and the margin of a message and the weight of an error message.
+        const css = readFileSync(new URL('../styles/newsletter.css', import.meta.url), 'utf8')
+        const rule = (selector: string): Record<string, string> => {
+            const declarations: Record<string, string> = {}
+            for (const [, selectors = '', body = ''] of css.matchAll(/([^{}]+)\{([^}]*)\}/gu)) {
+                if (!selectors.split(',').some((entry) => entry.trim() === selector)) continue
+                for (const [, name = '', value = ''] of body.matchAll(/([\w-]+)\s*:\s*([^;]+);/gu)) declarations[name] = value.trim()
+            }
+            return declarations
+        }
+        const before = rule('.newsletter-note::before')
+        const status = rule('.newsletter-status')
+        expect(before).toMatchObject({ content: 'attr(data-longest)', visibility: 'hidden', 'grid-area': '1 / 1' })
+        expect(before['font-size']).toBe(status['font-size'])
+        expect(before['margin-top']).toBe(status['margin-top'])
+        expect(before['font-weight']).toBe(rule(".newsletter[data-state='error'] .newsletter-status")['font-weight'])
+        expect(rule('.newsletter-note > *')['grid-area']).toBe('1 / 1')
     })
 })
 

@@ -67,7 +67,8 @@ function person(lang: Lang, origin?: string): Node {
         '@id': ids.person,
         name: PROFILE.name,
         jobTitle: PROFILE.role[lang],
-        description: PROFILE.summary[lang],
+        // My short bio: every number of it is confirmed (2026-12-20).
+        description: PROFILE.bio.short[lang],
         url: absolute(pathOf('about', lang), origin),
         image: absolute(mediaKitHref(PHOTO.file), origin),
         worksFor: { '@id': ids.organization },

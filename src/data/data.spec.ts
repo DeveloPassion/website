@@ -2,8 +2,9 @@ import { describe, expect, test } from 'bun:test'
 import { readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { SNAPSHOT } from '../sources/snapshot.ts'
-import { catalogEntries, FAMILIES, ITEMS, itemCount, sourceProblems } from './catalog.ts'
+import { catalogEntries, FAMILIES, familyCount, ITEMS, itemCount, sourceProblems } from './catalog.ts'
 import { DATA, DATA_FILES } from './check.ts'
+import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
 import { paragraphs } from '../lib/media-kit-files.ts'
 import { TEXT_FILES } from './media-kit.ts'
 import { HOME_BAND, NUMBER_MARKS, NUMBERS, numberById, numberText, roundedForms } from './numbers.ts'
@@ -34,6 +35,22 @@ describe('data files', () => {
             confirmed: true
         })
         expect(numberById('knowii-members')).toMatchObject({ value: 600, plus: true, checked: '2026-12-20', confirmed: true })
+    })
+
+    test('the French label of the Knowii number is the owner\'s: "membres dans la communauté Knowii"', () => {
+        expect(numberById('knowii-members').label).toEqual({ en: 'members in the Knowii Community', fr: 'membres dans la communauté Knowii' })
+        expect(WORK_WITH_ME_COPY.fr.sponsor.stats.members).toBe('membres dans la communauté Knowii')
+        expect(WORK_WITH_ME_COPY.en.sponsor.stats.members).toBe('Knowii Community members')
+    })
+
+    test('the newsletter number counts the readers of every channel, confirmed on 2026-12-20', () => {
+        expect(numberById('newsletter-readers')).toMatchObject({
+            value: 6000,
+            plus: true,
+            label: { en: 'people read my newsletter', fr: 'personnes lisent ma newsletter' },
+            checked: '2026-12-20',
+            confirmed: true
+        })
     })
 
     test('the support entry "files" links to the Gumroad library and to Knowii Learning Paths', () => {
@@ -111,6 +128,26 @@ describe('data files', () => {
         expect(numberText(notes, 'en')).toBe(roundedForms(SNAPSHOT.publicNotes).short.en)
         expect(NUMBER_MARKS['publicNotes']).toEqual(roundedForms(SNAPSHOT.publicNotes).short)
         expect(NUMBER_MARKS['publicNotesPlain']).toEqual(roundedForms(SNAPSHOT.publicNotes).plain)
+    })
+
+    test('the plugins family is named "Obsidian plugins", and its id is still the anchor "plugins"', () => {
+        const plugins = FAMILIES.find((family) => family.id === 'plugins')
+        expect(plugins?.name).toEqual({ en: 'Obsidian plugins', fr: 'Plugins Obsidian' })
+    })
+
+    test('the home tile of the plugins family does not repeat its title', () => {
+        const plugins = FAMILIES.find((family) => family.id === 'plugins')
+        expect(plugins?.blurb).toEqual({
+            en: 'Free and open source, on the Obsidian community site.',
+            fr: 'Gratuits et open source, sur le site de la communauté Obsidian.'
+        })
+    })
+
+    test('the Products family counts the products of the store feed, not the items it lists', () => {
+        const products = FAMILIES.find((family) => family.id === 'products')
+        expect(products?.count).toEqual({ from: 'store' })
+        expect(products === undefined ? 0 : familyCount(products)).toBe(SNAPSHOT.store.length)
+        expect(SNAPSHOT.store.length).toBeGreaterThan(itemCount('products'))
     })
 
     test('the number of books is the count of the Books family', () => {

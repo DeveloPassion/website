@@ -7,7 +7,7 @@
 
 import { AGENTS_COPY } from '../copy/agents.ts'
 import { PAGES_COPY } from '../copy/pages.ts'
-import { CATALOG_STORE, FAMILIES, FAMILY_LINKS, type FamilyId, type Item } from '../data/catalog.ts'
+import { CATALOG_STORE, FAMILIES, familyCount, FAMILY_LINKS, type FamilyId, type Item } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
 import { LOGOS, mediaKitHref, PHOTO, SOCIAL_IMAGE, TEXT_FILES } from '../data/media-kit.ts'
@@ -15,7 +15,7 @@ import { NUMBERS, numberById } from '../data/numbers.ts'
 import { PROFILE } from '../data/profile.ts'
 import { PROFILES } from '../data/profiles.ts'
 import { enabledServices, FORMATS } from '../data/services.ts'
-import { PORTAL, SUPPORT } from '../data/support.ts'
+import { openPortal, SUPPORT } from '../data/support.ts'
 import { AFFILIATE_PROGRAM, AUDIENCE, DOORS, TOPICS } from '../data/topics.ts'
 import { VALUES, valueLine } from '../data/values.ts'
 import { LANGS, otherLang, type Lang } from '../i18n/lang.ts'
@@ -239,8 +239,8 @@ const TOOLS: readonly Tool[] = [
                         families: FAMILIES.filter((family) => only === undefined || family.id === only).map((family) => {
                             const members = items.filter((item) => item.family === family.id)
                             const count =
-                                family.count.from === 'items'
-                                    ? { value: members.filter((item) => item.shown !== false).reduce((sum, item) => sum + (item.units ?? 1), 0), confirmed: true }
+                                family.count.from !== 'number'
+                                    ? { value: familyCount(family, items), confirmed: true }
                                     : (() => {
                                           const fact = numberFact(family.count.id, lang)
                                           return { value: fact.value, plus: numberById(family.count.id).plus, checked: fact.checked, confirmed: fact.confirmed }
@@ -368,7 +368,10 @@ const TOOLS: readonly Tool[] = [
                                 links: entry.id === 'person' ? [{ label: CONTACT.email, url: `mailto:${CONTACT.email}` }] : entry.links.map((link) => ({ label: link.label[lang], url: link.href })),
                                 confirmed: entry.confirmed
                             })),
-                            ...(PORTAL.live ? { portal: { name: PORTAL.name, url: PORTAL.href } } : {}),
+                            ...(() => {
+                                const portal = openPortal(sources.portal)
+                                return portal === undefined ? {} : { portal: { name: portal.name, url: portal.href } }
+                            })(),
                             page: pageLinks('support', lang, origin)
                         },
                         page: pageLinks('contact', lang, origin)

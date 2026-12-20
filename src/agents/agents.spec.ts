@@ -1,12 +1,17 @@
 import { describe, expect, test } from 'bun:test'
 import { openNeeds, openUnconfirmed } from '../../tools/blockers.ts'
 import { DATA } from '../data/check.ts'
+import { SUPPORT_COPY } from '../copy/support.ts'
 import { SOCIAL_IMAGE } from '../data/media-kit.ts'
+import { PROFILE } from '../data/profile.ts'
 import { SERVICES, type ServiceId } from '../data/services.ts'
+import { PORTAL } from '../data/support.ts'
 import { DEALS, FEATURE_FORMATS, type Line } from '../data/topics.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { ROUTES } from '../i18n/routes.ts'
+import { fill, UI } from '../i18n/ui.ts'
 import { SITE_ORIGIN } from '../site.ts'
+import { SNAPSHOT } from '../sources/snapshot.ts'
 import { agentFiles } from '../integrations/agent-files.ts'
 import { aiCatalog, apiCatalog, MCP_VERSIONS, serverCard } from './discovery.ts'
 import { llmsText } from './llms.ts'
@@ -72,6 +77,18 @@ describe('llms.txt', () => {
         }
     })
 
+    test('gives my short bio in English and in French, after my summary', () => {
+        expect(text).toContain(`\n\n${PROFILE.bio.short.en}\n\n`)
+        expect(text).toContain(`\n\n${PROFILE.bio.short.fr}\n\n`)
+        expect(text.indexOf(PROFILE.bio.short.en)).toBeGreaterThan(text.indexOf(PROFILE.summary.en))
+    })
+
+    test('names the plugins family "Obsidian plugins" in each language, with its anchor', () => {
+        expect(text).toContain(`- [Obsidian plugins](${SITE_ORIGIN}/what-i-make/#plugins): `)
+        expect(text).toContain(`- [Plugins Obsidian](${SITE_ORIGIN}/fr/ce-que-je-cree/#plugins): `)
+        expect(text).not.toMatch(/\[Plugins\]\(/u)
+    })
+
     test('names the services that are on, the contact links and the MCP endpoint', () => {
         expect(text).toContain('AI adoption for organizations')
         expect(text).toContain("Adoption de l'IA dans les organisations")
@@ -125,6 +142,78 @@ describe('Markdown form of a page', () => {
         // No `{mark}` is left in the text.
         expect(en).not.toMatch(/\{\w+\}/u)
         expect(fr).not.toMatch(/\{\w+\}/u)
+    })
+
+    test('the newsletter number shows the readers of every channel, with no "by email"', () => {
+        const nnbsp = '\u202F'
+        const expected = {
+            en: {
+                home: ['**6,000+** people read my newsletter (20 Dec 2026)', '(6,000+): Knowledge management'],
+                about: ['**Newsletter**: More than 6,000 readers (20 Dec 2026)', 'more than 6,000 people read my newsletter (20 Dec 2026)'],
+                'what-i-make': ['**6,000+** readers (20 Dec 2026)'],
+                'work-with-me': ['**6,000+** newsletter readers, by email and on LinkedIn, Medium, Substack and more (20 Dec 2026)']
+            },
+            fr: {
+                home: [`**6${nnbsp}000+** personnes lisent ma newsletter (20 déc. 2026)`, `(6${nnbsp}000+): Gestion des connaissances`],
+                about: [`**Newsletter**: Plus de 6${nnbsp}000 lecteurs (20 déc. 2026)`, `plus de 6${nnbsp}000 personnes lisent ma newsletter (20 déc. 2026)`],
+                'what-i-make': [`**6${nnbsp}000+** lecteurs (20 déc. 2026)`],
+                'work-with-me': [`**6${nnbsp}000+** lecteurs de ma newsletter, par e-mail et sur LinkedIn, Medium, Substack et ailleurs (20 déc. 2026)`]
+            }
+        } as const
+        for (const lang of LANGS) {
+            for (const [page, lines] of Object.entries(expected[lang])) {
+                const markdown = pageMarkdown(page as keyof (typeof expected)['en'], lang)
+                for (const line of lines) {
+                    expect(markdown, `${page} (${lang})`).toContain(line)
+                }
+                expect(markdown, `${page} (${lang})`).not.toMatch(/(?:readers|newsletter) by email\b|reçoivent ma newsletter|lecteurs par e-mail|2(?:,|\u202F)000\+|than 2,000|[Pp]lus de 2\u202F000/u)
+            }
+        }
+        expect(fill(UI.en.footer.newsletter.hint, { count: '6,000' })).toBe('More than 6,000 people read it. No spam.')
+        expect(fill(UI.fr.footer.newsletter.hint, { count: `6${nnbsp}000` })).toBe(`Plus de 6${nnbsp}000 personnes la lisent. Pas de spam.`)
+    })
+
+    test('the plugins family is "Obsidian plugins" on What I make, on the home page and in /mcp', () => {
+        const names = { en: 'Obsidian plugins', fr: 'Plugins Obsidian' } as const
+        for (const lang of LANGS) {
+            expect(pageMarkdown('what-i-make', lang)).toContain(`\n## ${names[lang]}\n`)
+            expect(pageMarkdown('home', lang)).toMatch(new RegExp(`- \\[${names[lang]}\\]\\([^)]+#plugins\\) \\(\\d+\\)`, 'u'))
+            const catalog = runTool('list_catalog', { lang, family: 'plugins' }, { sources: DEFAULT_SOURCES })
+            const data = catalog !== undefined && 'data' in catalog ? catalog.data : {}
+            expect((data['families'] as { id: string; name: string }[]).map((family) => [family.id, family.name])).toEqual([['plugins', names[lang]]])
+        }
+    })
+
+    test('the Products family shows the number of products of the store feed, on What I make, on the home page and in /mcp', () => {
+        const count = SNAPSHOT.store.length
+        expect(pageMarkdown('what-i-make', 'en')).toContain(`## Products\n\n**${String(count)}** products in my store\n`)
+        expect(pageMarkdown('what-i-make', 'fr')).toContain(`## Produits\n\n**${String(count)}** produits dans ma boutique\n`)
+        expect(pageMarkdown('home', 'en')).toMatch(new RegExp(`- \\[Products\\]\\([^)]+#products\\) \\(${String(count)}\\)`, 'u'))
+        expect(pageMarkdown('home', 'fr')).toMatch(new RegExp(`- \\[Produits\\]\\([^)]+#products\\) \\(${String(count)}\\)`, 'u'))
+        for (const lang of LANGS) {
+            const catalog = runTool('list_catalog', { lang, family: 'products' }, { sources: DEFAULT_SOURCES })
+            const data = catalog !== undefined && 'data' in catalog ? catalog.data : {}
+            const [products] = data['families'] as { count: { value: number } }[]
+            expect(products?.count.value).toBe(count)
+        }
+    })
+
+    test('the Support page names no customer portal while it is closed, and links to it once it opens', () => {
+        const open: AgentSources = { ...DEFAULT_SOURCES, portal: { ...PORTAL, live: true } }
+        for (const lang of LANGS) {
+            const closed = pageMarkdown('support', lang)
+            expect(closed).not.toContain('my.knowii.net')
+            expect(closed).not.toMatch(/Coming soon|Bientôt/u)
+            expect(pageMarkdown('support', lang, open)).toContain(`${link(PORTAL.text[lang], PORTAL.href)}\n`)
+            const contact = (sources: AgentSources): Record<string, unknown> => {
+                const outcome = runTool('get_contact', { lang }, { sources })
+                return (outcome !== undefined && 'data' in outcome ? outcome.data['support'] : {}) as Record<string, unknown>
+            }
+            expect(contact(DEFAULT_SOURCES)['portal']).toBeUndefined()
+            expect(contact(open)['portal']).toEqual({ name: PORTAL.name, url: PORTAL.href })
+        }
+        expect(PORTAL.live).toBe(false)
+        expect(Object.keys(SUPPORT_COPY.en)).not.toContain('portal')
     })
 
     test('the Legal page gives the company details, the register with its court included', () => {
@@ -192,6 +281,22 @@ describe('structured data', () => {
         expect(byType('Person')?.['worksFor']).toEqual({ '@id': 'https://developassion.be/#organization' })
         expect(byType('WebSite')?.['inLanguage']).toEqual(['en', 'fr'])
         expect(graph.filter((node) => node['@type'] === 'Service').length).toBe(SERVICES.filter((service) => service.enabled).length)
+    })
+
+    test('the person is described by my short bio, in the language of the page', () => {
+        for (const page of pagePaths()) {
+            const graph = structuredData(page.id, page.lang)['@graph'] as Record<string, unknown>[]
+            expect(graph.find((node) => node['@type'] === 'Person')?.['description'], page.path).toBe(PROFILE.bio.short[page.lang])
+        }
+    })
+
+    test('/mcp gives my bios with no notice: every number of them is confirmed', () => {
+        for (const lang of LANGS) {
+            const profile = runTool('get_profile', { lang }, { sources: DEFAULT_SOURCES })
+            const data = profile !== undefined && 'data' in profile ? profile.data : {}
+            expect(data['bio']).toEqual({ short: PROFILE.bio.short[lang], long: PROFILE.bio.long.map((paragraph) => paragraph[lang]) })
+            expect(data['notice']).toBeUndefined()
+        }
     })
 
     test('an inner page has a breadcrumb, in its language', () => {

@@ -37,7 +37,7 @@ const en = {
         audience: 'For companies and makers with something useful for my readers and members.',
         reachTitle: 'Who you reach',
         stats: {
-            newsletter: 'newsletter readers, by email',
+            newsletter: 'newsletter readers, by email and on LinkedIn, Medium, Substack and more',
             members: 'Knowii Community members',
             notesValue: '{publicNotes}',
             notes: 'public notes on notes.dsebastien.net',
@@ -111,8 +111,8 @@ const fr: WorkWithMeCopy = {
         audience: "Pour les entreprises et les créateurs qui ont quelque chose d'utile pour mes lecteurs et mes membres.",
         reachTitle: 'Le public que vous touchez',
         stats: {
-            newsletter: 'lecteurs de ma newsletter, par e-mail',
-            members: 'membres de la Knowii Community',
+            newsletter: 'lecteurs de ma newsletter, par e-mail et sur LinkedIn, Medium, Substack et ailleurs',
+            members: 'membres dans la communauté Knowii',
             notesValue: '{publicNotes}',
             notes: 'notes publiques sur notes.dsebastien.net',
             notesDate: 'recalculé à chaque mise à jour du site'

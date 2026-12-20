@@ -1,7 +1,7 @@
-// The entries of the customer support page, and the customer portal that
-// comes soon (no link until it opens: `live: false`). `confirmed: false`
-// marks a text that is not confirmed yet: the entry still shows, and
-// `bun run blockers` lists it.
+// The entries of the customer support page, and the customer portal. The
+// portal is switched off (`live: false`) until it opens: until then no page
+// and no file for agents names it. `confirmed: false` marks a text that is
+// not confirmed yet: the entry still shows, and `bun run blockers` lists it.
 
 import type { Text } from '../i18n/lang.ts'
 
@@ -83,8 +83,17 @@ export const SUPPORT: readonly SupportEntry[] = [
     }
 ]
 
-/** The customer portal: `live` is `false` until it opens, and the page shows no link before. */
-export const PORTAL = {
+export interface Portal {
+    readonly name: string
+    readonly href: string
+    /** `false` until the portal opens: then nothing names it. */
+    readonly live: boolean
+    /** The line of the link, once the portal is open. */
+    readonly text: Text
+}
+
+/** The customer portal. Set `live` to `true` on the day it opens. */
+export const PORTAL: Portal = {
     name: 'my.knowii.net',
     href: 'https://my.knowii.net',
     live: false,
@@ -92,4 +101,9 @@ export const PORTAL = {
         en: 'my.knowii.net, the customer portal, with your downloads and your subscriptions in one place.',
         fr: 'my.knowii.net, le portail client, avec vos téléchargements et vos abonnements au même endroit.'
     }
-} as const satisfies { name: string; href: string; live: boolean; text: Text }
+}
+
+/** The portal when it is open, `undefined` before: the page, the Markdown form and `/mcp` read it here. */
+export function openPortal(portal: Portal = PORTAL): Portal | undefined {
+    return portal.live ? portal : undefined
+}

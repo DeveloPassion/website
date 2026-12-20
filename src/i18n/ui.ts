@@ -56,7 +56,7 @@ const en = {
             label: 'Get my newsletter',
             placeholder: 'you@example.com',
             button: 'Subscribe',
-            hint: 'More than {count} people get it by email. No spam.',
+            hint: 'More than {count} people read it. No spam.',
             sending: 'Sending…',
             sent: 'Almost done: check your inbox to confirm.',
             already: 'You already get it. Thank you!',
@@ -114,7 +114,7 @@ const en = {
             sites: 'Sites',
             newsletter: 'Newsletter',
             community: 'Community',
-            plugins: 'Plugins',
+            plugins: 'Obsidian plugins',
             'open-source': 'Open source'
         },
         actions: {
@@ -181,7 +181,7 @@ const fr: UiLabels = {
             label: 'Recevoir ma newsletter (en anglais)',
             placeholder: 'vous@exemple.com',
             button: "S'abonner",
-            hint: 'Plus de {count} personnes la reçoivent par e-mail. Pas de spam.',
+            hint: 'Plus de {count} personnes la lisent. Pas de spam.',
             sending: 'Envoi en cours…',
             sent: 'Presque fini : confirmez dans votre boîte mail.',
             already: 'Vous la recevez déjà. Merci !',
@@ -238,7 +238,7 @@ const fr: UiLabels = {
             sites: 'Sites',
             newsletter: 'Newsletter',
             community: 'Communauté',
-            plugins: 'Plugins',
+            plugins: 'Plugins Obsidian',
             'open-source': 'Open source'
         },
         actions: {

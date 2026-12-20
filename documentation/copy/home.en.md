@@ -45,9 +45,9 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - stat-1.value: 20
 - stat-1.label: years in IT
 - stat-1.date: since 2006
-- stat-2.value: 2,000+ (data)
-- stat-2.label: people get my newsletter by email
-- stat-2.date: 16 Dec 2026 (data)
+- stat-2.value: 6,000+ (data)
+- stat-2.label: people read my newsletter
+- stat-2.date: 20 Dec 2026 (data)
 - stat-3.value: 1,000+ (data)
 - stat-3.label: people bought the Obsidian Starter Kit
 - stat-3.date: 18 Dec 2026 (data)
@@ -97,7 +97,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - make.text: Each item gets one line and one link to the place where it lives.
 - tile-1.title: Products
 - tile-1.text: The Knowii membership, the Obsidian Starter Kit, Knowii Voice AI and more.
-- tile-1.count: 7 (data)
+- tile-1.count: 25 (data)
 - tile-2.title: Free resources
 - tile-2.text: Guides, checklists, the PKM Library and free AI skills.
 - tile-2.count: 10 (data)
@@ -112,12 +112,12 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-5.count: 9 (data)
 - tile-6.title: Newsletter
 - tile-6.text: Knowledge management, AI and knowledge work.
-- tile-6.count: 2,000+ (data)
+- tile-6.count: 6,000+ (data)
 - tile-7.title: Community
 - tile-7.text: The Knowii Community.
 - tile-7.count: 600+ (data)
-- tile-8.title: Plugins
-- tile-8.text: My Obsidian plugins on the community site.
+- tile-8.title: Obsidian plugins
+- tile-8.text: Free and open source, on the Obsidian community site.
 - tile-8.count: 22 (data)
 - tile-9.title: Open source
 - tile-9.text: My public projects on GitHub.

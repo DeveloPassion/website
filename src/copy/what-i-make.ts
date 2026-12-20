@@ -40,7 +40,7 @@ const en = {
             intro: 'Where my work lives on the web. Most of it is free to read.'
         },
         newsletter: {
-            count: 'readers by email',
+            count: 'readers',
             intro: "I write about knowledge management, knowledge work, AI and personal organization. It's free.",
             audioVideo: 'Audio and video'
         },
@@ -113,7 +113,7 @@ const fr: WhatIMakeCopy = {
             intro: "Là où mon travail vit sur le web. L'essentiel se lit gratuitement."
         },
         newsletter: {
-            count: 'lecteurs par e-mail',
+            count: 'lecteurs',
             intro: "J'y écris sur la gestion des connaissances, le travail intellectuel, l'IA et l'organisation personnelle. En anglais, et gratuitement.",
             audioVideo: 'Audio et vidéo'
         },

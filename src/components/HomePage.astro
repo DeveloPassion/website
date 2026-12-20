@@ -5,7 +5,7 @@
 import { Image } from 'astro:assets'
 import portrait from '../assets/sebastien-dubois-portrait.jpg'
 import { HOME_COPY } from '../copy/home.ts'
-import { FAMILIES, itemCount, type Family } from '../data/catalog.ts'
+import { FAMILIES, familyCount, type Family } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
 import { HOME_BAND, numberById, numberText } from '../data/numbers.ts'
@@ -29,8 +29,8 @@ const lead = leadService()
 const others = enabledServices().filter((service) => !service.lead)
 const servicesPath = pathOf('services', lang)
 const count = (family: Family): string => {
-    if (family.count.from === 'items') {
-        return formatNumber(itemCount(family.id), lang)
+    if (family.count.from !== 'number') {
+        return formatNumber(familyCount(family), lang)
     }
     const number = numberById(family.count.id)
     return numberText(number, lang)

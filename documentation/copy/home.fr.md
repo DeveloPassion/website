@@ -45,14 +45,14 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - stat-1.value: 20
 - stat-1.label: ans dans l'informatique
 - stat-1.date: depuis 2006
-- stat-2.value: 2 000+ (data)
-- stat-2.label: personnes reçoivent ma newsletter par e-mail
-- stat-2.date: 16 déc. 2026 (data)
+- stat-2.value: 6 000+ (data)
+- stat-2.label: personnes lisent ma newsletter
+- stat-2.date: 20 déc. 2026 (data)
 - stat-3.value: 1 000+ (data)
 - stat-3.label: personnes ont acheté l'Obsidian Starter Kit
 - stat-3.date: 18 déc. 2026 (data)
 - stat-4.value: 600+ (data)
-- stat-4.label: membres de la Knowii Community
+- stat-4.label: membres dans la communauté Knowii
 - stat-4.date: 20 déc. 2026 (data)
 - stat-5.value: 22 (data)
 - stat-5.label: plugins Obsidian sur le site de la communauté
@@ -97,7 +97,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - make.text: Chaque élément a une ligne et un lien vers l'endroit où il se trouve.
 - tile-1.title: Produits
 - tile-1.text: L'abonnement Knowii, l'Obsidian Starter Kit, Knowii Voice AI et d'autres.
-- tile-1.count: 7 (data)
+- tile-1.count: 25 (data)
 - tile-2.title: Ressources gratuites
 - tile-2.text: Des guides, des checklists, la PKM Library et des skills IA gratuits.
 - tile-2.count: 10 (data)
@@ -112,12 +112,12 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-5.count: 9 (data)
 - tile-6.title: Newsletter
 - tile-6.text: Gestion des connaissances, IA et travail intellectuel.
-- tile-6.count: 2 000+ (data)
+- tile-6.count: 6 000+ (data)
 - tile-7.title: Communauté
 - tile-7.text: La Knowii Community.
 - tile-7.count: 600+ (data)
-- tile-8.title: Plugins
-- tile-8.text: Mes plugins Obsidian sur le site de la communauté.
+- tile-8.title: Plugins Obsidian
+- tile-8.text: Gratuits et open source, sur le site de la communauté Obsidian.
 - tile-8.count: 22 (data)
 - tile-9.title: Open source
 - tile-9.text: Mes projets publics sur GitHub.

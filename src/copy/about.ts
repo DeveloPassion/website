@@ -18,12 +18,12 @@ const en = {
         company: { term: 'Company', value: '{company}, since {month}' },
         books: { term: 'Books', value: '{n} published' },
         plugins: { term: 'Obsidian plugins', value: '{n} on the community site' },
-        newsletter: { term: 'Newsletter', value: 'More than {n} readers by email' }
+        newsletter: { term: 'Newsletter', value: 'More than {n} readers' }
     },
     story: {
         title: 'My story',
         p1: "I've been writing code for more than 30 years. In {years} years in IT, I wore many hats: developer, technical lead, software, solution and infrastructure architect, team leader, IT security expert and DevSecOps architect.",
-        p2: "I started DeveloPassion in {month}. The same year, the startup I worked on failed miserably. In 2020, I focused entirely on knowledge management. Since then, I've written hundreds of articles and newsletters, and more than {readers} people get my newsletter by email {readersDate}. In 2022, I released the Obsidian Starter Kit, a 1:1 copy of my own Obsidian system, bought by more than {owners} people {ownersDate}. I also coach people one to one. In 2025, I put the Knowii Community at the center of my business, and it has more than {members} members {membersDate}.",
+        p2: "I started DeveloPassion in {month}. The same year, the startup I worked on failed miserably. In 2020, I focused entirely on knowledge management. Since then, I've written hundreds of articles and newsletters, and more than {readers} people read my newsletter {readersDate}. In 2022, I released the Obsidian Starter Kit, a 1:1 copy of my own Obsidian system, bought by more than {owners} people {ownersDate}. I also coach people one to one. In 2025, I put the Knowii Community at the center of my business, and it has more than {members} members {membersDate}.",
         p3: "I've published {bookCount} books: {typescript}, {devConceptsVolumes} volumes of {devConcepts}, and {searchHandbook}. I also build tools: the Obsidian community site lists {plugins} of my plugins {pluginsDate}, and I built more, closed source, for myself and my customers.",
         p4: 'Today, I work half time on DeveloPassion, my company (a Belgian SRL), and half time as an IT solution architect for a large financial organization in Belgium.'
     },
@@ -75,12 +75,12 @@ const fr: AboutCopy = {
         company: { term: 'Entreprise', value: '{company}, depuis {month}' },
         books: { term: 'Livres', value: '{n} publiés' },
         plugins: { term: 'Plugins Obsidian', value: '{n} sur le site de la communauté' },
-        newsletter: { term: 'Newsletter', value: 'Plus de {n} lecteurs par e-mail' }
+        newsletter: { term: 'Newsletter', value: 'Plus de {n} lecteurs' }
     },
     story: {
         title: 'Mon parcours',
         p1: "J'écris du code depuis plus de 30 ans. En {years} ans d'informatique, j'ai porté beaucoup de casquettes\u202F: développeur, responsable technique, architecte logiciel, de solutions et d'infrastructure, chef d'équipe, expert en sécurité informatique, architecte DevSecOps.",
-        p2: "J'ai fondé DeveloPassion en {month}. La même année, la startup sur laquelle je travaillais a échoué lamentablement. En 2020, je me suis consacré entièrement à la gestion des connaissances. Depuis, j'ai écrit des centaines d'articles et de newsletters, et plus de {readers} personnes reçoivent ma newsletter par e-mail {readersDate}. En 2022, j'ai sorti l'Obsidian Starter Kit, la copie conforme de mon propre système Obsidian\u202F; plus de {owners} personnes l'ont acheté {ownersDate}. J'accompagne aussi des personnes en coaching individuel. En 2025, j'ai placé la Knowii Community au centre de mon activité, et elle compte plus de {members} membres {membersDate}.",
+        p2: "J'ai fondé DeveloPassion en {month}. La même année, la startup sur laquelle je travaillais a échoué lamentablement. En 2020, je me suis consacré entièrement à la gestion des connaissances. Depuis, j'ai écrit des centaines d'articles et de newsletters, et plus de {readers} personnes lisent ma newsletter {readersDate}. En 2022, j'ai sorti l'Obsidian Starter Kit, la copie conforme de mon propre système Obsidian\u202F; plus de {owners} personnes l'ont acheté {ownersDate}. J'accompagne aussi des personnes en coaching individuel. En 2025, j'ai placé la Knowii Community au centre de mon activité, et elle compte plus de {members} membres {membersDate}.",
         p3: "J'ai publié {bookCount} livres\u202F: {typescript}, {devConceptsVolumes} volumes de {devConcepts} et {searchHandbook}. Je construis aussi des outils\u202F: le site de la communauté Obsidian liste {plugins} de mes plugins {pluginsDate}, et j'en ai créé d'autres, en code fermé, pour moi et pour mes clients.",
         p4: "Aujourd'hui, je travaille à mi-temps pour DeveloPassion, mon entreprise (une SRL belge), et à mi-temps comme architecte de solutions informatiques dans une grande organisation financière belge."
     },

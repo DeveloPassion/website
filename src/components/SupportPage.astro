@@ -1,11 +1,11 @@
 ---
 // The customer support page (section 3.8 of the site map): four entries
-// (my files, first steps, Knowii members, a person), the customer portal
-// that comes soon (a link only once it opens), and the pages for an invoice
+// (my files, first steps, Knowii members, a person), the link to the customer
+// portal once it opens (nothing before), and the pages for an invoice
 // question.
 import { SUPPORT_COPY } from '../copy/support.ts'
 import { CONTACT } from '../data/contact.ts'
-import { PORTAL, SUPPORT } from '../data/support.ts'
+import { openPortal, SUPPORT } from '../data/support.ts'
 import type { Lang } from '../i18n/lang.ts'
 import { pathOf } from '../i18n/routes.ts'
 import { trackEvent } from '../lib/events.ts'
@@ -16,6 +16,7 @@ interface Props {
 
 const { lang } = Astro.props
 const copy = SUPPORT_COPY[lang]
+const portal = openPortal()
 ---
 
 <section class="page-head" aria-labelledby="page-title">
@@ -55,17 +56,13 @@ const copy = SUPPORT_COPY[lang]
             }
         </div>
 
-        <p class="note portal-note">
-            {
-                PORTAL.live ? (
-                    <a class="link" href={PORTAL.href}>{PORTAL.text[lang]}</a>
-                ) : (
-                    <>
-                        <strong>{copy.portal.label}</strong> {PORTAL.text[lang]}
-                    </>
-                )
-            }
-        </p>
+        {
+            portal !== undefined && (
+                <p class="note portal-note">
+                    <a class="link" href={portal.href}>{portal.text[lang]}</a>
+                </p>
+            )
+        }
 
         <div class="cta-row invoices">
             <p>{copy.invoices.text}</p>

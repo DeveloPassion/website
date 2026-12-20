@@ -53,9 +53,9 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - sponsor.title: Sponsor me or make a deal
 - sponsor.audience: For companies and makers with something useful for my readers and members.
 - sponsor.reach.title: Who you reach
-- sponsor.stat-1.value: 2,000+ (data)
-- sponsor.stat-1.label: newsletter readers, by email
-- sponsor.stat-1.date: 16 Dec 2026 (data)
+- sponsor.stat-1.value: 6,000+ (data)
+- sponsor.stat-1.label: newsletter readers, by email and on LinkedIn, Medium, Substack and more
+- sponsor.stat-1.date: 20 Dec 2026 (data)
 - sponsor.stat-2.value: 600+ (data)
 - sponsor.stat-2.label: Knowii Community members
 - sponsor.stat-2.date: 20 Dec 2026 (data)

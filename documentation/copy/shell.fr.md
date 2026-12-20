@@ -44,7 +44,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - footer.newsletter.label: Recevoir ma newsletter (en anglais)
 - footer.newsletter.placeholder: vous@exemple.com
 - footer.newsletter.button: S'abonner
-- footer.newsletter.hint: Plus de 2 000 personnes la reçoivent par e-mail. Pas de spam.
+- footer.newsletter.hint: Plus de 6 000 personnes la lisent. Pas de spam.
 - footer.newsletter.sending: Envoi en cours… (not in the mockup)
 - footer.newsletter.sent: Presque fini : confirmez dans votre boîte mail. (not in the mockup)
 - footer.newsletter.already: Vous la recevez déjà. Merci ! (not in the mockup)
@@ -115,7 +115,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.family-5: Sites
 - palette.family-6: Newsletter
 - palette.family-7: Communauté
-- palette.family-8: Plugins
+- palette.family-8: Plugins Obsidian
 - palette.family-9: Open source
 - palette.action-write: M'écrire
 - palette.action-write.hint: sebastien@developassion.be

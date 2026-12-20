@@ -20,7 +20,7 @@ import { SUPPORT_COPY } from '../copy/support.ts'
 import { TERMS_COPY } from '../copy/terms.ts'
 import { WHAT_I_MAKE_COPY } from '../copy/what-i-make.ts'
 import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
-import { FAMILIES, FAMILY_LINKS, OPEN_SOURCE_LINKS, type Family, type Item } from '../data/catalog.ts'
+import { FAMILIES, familyCount, FAMILY_LINKS, OPEN_SOURCE_LINKS, type Family, type Item } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL, TERMS, TERMS_NAME } from '../data/legal.ts'
 import { fileName, filesInOrder, LOGOS, mediaKitHref, PHOTO, TEXT_FILES } from '../data/media-kit.ts'
@@ -29,7 +29,7 @@ import { ACCESSIBILITY_STATEMENT, PRIVACY_POLICY } from '../data/policies.ts'
 import { PROFILE } from '../data/profile.ts'
 import { profileById } from '../data/profiles.ts'
 import { enabledService, enabledServices, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
-import { PORTAL, SUPPORT } from '../data/support.ts'
+import { openPortal, SUPPORT } from '../data/support.ts'
 import { AFFILIATE_PROGRAM, AUDIENCE, DOORS, TOPICS } from '../data/topics.ts'
 import { homeValues, valueHome, valueLine, VALUES } from '../data/values.ts'
 import { formatDate, formatMonth, formatNumber, LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
@@ -81,8 +81,8 @@ function home(lang: Lang, sources: AgentSources): string {
         return marked(`${strong(fact.text)} ${text(number.label[lang])} (${text(when)})`, fact.confirmed, lang)
     })
     const count = (family: Family): string => {
-        if (family.count.from === 'items') {
-            return formatNumber(familyItems(family, sources).reduce((sum, item) => sum + (item.units ?? 1), 0), lang)
+        if (family.count.from !== 'number') {
+            return formatNumber(familyCount(family, agentItems(sources)), lang)
         }
         const fact = numberFact(family.count.id, lang)
         return marked(fact.text, fact.confirmed, lang)
@@ -308,8 +308,8 @@ function whatIMake(lang: Lang, sources: AgentSources): string {
         const texts = copy.families[family.id]
         const shown = familyItems(family, sources)
         let count: string
-        if (family.count.from === 'items') {
-            count = `${strong(formatNumber(shown.reduce((sum, item) => sum + (item.units ?? 1), 0), lang))} ${text(texts.count)}`
+        if (family.count.from !== 'number') {
+            count = `${strong(formatNumber(familyCount(family, items), lang))} ${text(texts.count)}`
         } else {
             const fact = numberFact(family.count.id, lang)
             count = marked(`${strong(fact.text)} ${text(texts.count)} (${fact.date})`, fact.confirmed, lang)
@@ -428,8 +428,9 @@ function contact(lang: Lang, sources: AgentSources): string {
     ])
 }
 
-function support(lang: Lang): string {
+function support(lang: Lang, sources: AgentSources): string {
     const copy = SUPPORT_COPY[lang]
+    const portal = openPortal(sources.portal)
     return blocks([
         `# ${text(copy.head.title)}`,
         text(copy.head.lead),
@@ -443,7 +444,7 @@ function support(lang: Lang): string {
                 .filter((part) => part !== '')
                 .join('\n\n')
         ),
-        PORTAL.live ? link(PORTAL.text[lang], PORTAL.href) : `${strong(copy.portal.label)} ${text(PORTAL.text[lang])}`,
+        portal !== undefined && link(portal.text[lang], portal.href),
         `${text(copy.invoices.text)}\n\n${list([link(copy.invoices.terms, pathOf('terms', lang)), link(copy.invoices.legal, pathOf('legal', lang))])}`
     ])
 }
@@ -569,7 +570,7 @@ function body(id: PageId, lang: Lang, sources: AgentSources): string {
         case 'contact':
             return contact(lang, sources)
         case 'support':
-            return support(lang)
+            return support(lang, sources)
         case 'legal':
             return legal(lang)
         case 'privacy':

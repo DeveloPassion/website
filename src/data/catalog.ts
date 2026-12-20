@@ -47,8 +47,12 @@ export interface Family {
     readonly name: Text
     /** The line of the tile of the home page. */
     readonly blurb: Text
-    /** Where the number of the family comes from: its items, or a hand number with its date. */
-    readonly count: { readonly from: 'items' } | { readonly from: 'number'; readonly id: NumberId }
+    /**
+     * Where the number of the family comes from: its shown items, the
+     * entries of the store feed (all my products, more than the family
+     * lists), or a hand number with its date. Read it with `familyCount()`.
+     */
+    readonly count: { readonly from: 'items' } | { readonly from: 'store' } | { readonly from: 'number'; readonly id: NumberId }
 }
 
 export const FAMILIES: readonly Family[] = [
@@ -59,7 +63,7 @@ export const FAMILIES: readonly Family[] = [
             en: 'The Knowii membership, the Obsidian Starter Kit, Knowii Voice AI and more.',
             fr: "L'abonnement Knowii, l'Obsidian Starter Kit, Knowii Voice AI et d'autres."
         },
-        count: { from: 'items' }
+        count: { from: 'store' }
     },
     {
         id: 'free-resources',
@@ -114,10 +118,10 @@ export const FAMILIES: readonly Family[] = [
     },
     {
         id: 'plugins',
-        name: { en: 'Plugins', fr: 'Plugins' },
+        name: { en: 'Obsidian plugins', fr: 'Plugins Obsidian' },
         blurb: {
-            en: 'My Obsidian plugins on the community site.',
-            fr: 'Mes plugins Obsidian sur le site de la communauté.'
+            en: 'Free and open source, on the Obsidian community site.',
+            fr: 'Gratuits et open source, sur le site de la communauté Obsidian.'
         },
         count: { from: 'number', id: 'obsidian-plugins' }
     },
@@ -1081,8 +1085,25 @@ export function itemsOf(family: FamilyId): readonly Item[] {
 }
 
 /** The number of things in a family, from its shown items (an item counts its `units`). */
-export function itemCount(family: FamilyId): number {
-    return itemsOf(family).reduce((sum, item) => sum + (item.units ?? 1), 0)
+export function itemCount(family: FamilyId, items: readonly Item[] = ITEMS): number {
+    return items.filter((item) => item.family === family && item.shown !== false).reduce((sum, item) => sum + (item.units ?? 1), 0)
+}
+
+/**
+ * The count of a family that does not come from a hand number: the entries of
+ * the store feed (`from: 'store'`), or the shown items of `items`
+ * (`from: 'items'`). The pages, the Markdown forms and `/mcp` all read it
+ * here. A family with `from: 'number'` has no such count: read its number.
+ */
+export function familyCount(family: Family, items: readonly Item[] = ITEMS): number {
+    switch (family.count.from) {
+        case 'store':
+            return SNAPSHOT.store.length
+        case 'items':
+            return itemCount(family.id, items)
+        case 'number':
+            throw new Error(`The family "${family.id}" shows the number "${family.count.id}"`)
+    }
 }
 
 /** The store: where all my products are sold. */

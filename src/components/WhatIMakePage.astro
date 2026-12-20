@@ -6,8 +6,8 @@ import { WHAT_I_MAKE_COPY } from '../copy/what-i-make.ts'
 import {
     FAMILIES,
     FAMILY_LINKS,
+    familyCount,
     itemById,
-    itemCount,
     itemsOf,
     OPEN_SOURCE_LINKS,
     type Family,
@@ -31,8 +31,8 @@ const ui = UI[lang]
 
 /** The number of a family, and the hand number behind it when there is one. */
 const countOf = (family: Family): { value: string; number?: HandNumber } => {
-    if (family.count.from === 'items') {
-        return { value: formatNumber(itemCount(family.id), lang) }
+    if (family.count.from !== 'number') {
+        return { value: formatNumber(familyCount(family), lang) }
     }
     const number = numberById(family.count.id)
     return { value: numberText(number, lang), number }
