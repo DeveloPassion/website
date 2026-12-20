@@ -2,7 +2,6 @@
 // organisation read this file.
 
 import type { Text } from '../i18n/lang.ts'
-import { need, type Need } from '../lib/need.ts'
 
 export interface Legal {
     readonly name: string
@@ -16,8 +15,8 @@ export interface Legal {
     }
     readonly companyNumber: string
     readonly vatNumber: string
-    /** The register of legal persons (RPM): the court of the seat. A marker until checked against the official register. */
-    readonly register: { readonly name: string; readonly court: string | Need }
+    /** The register of legal persons (RPM) and the court of the seat, by its official French name in both languages. */
+    readonly register: { readonly name: string; readonly court: string }
 }
 
 export const LEGAL: Legal = {
@@ -35,7 +34,7 @@ export const LEGAL: Legal = {
     },
     companyNumber: '0717.561.755',
     vatNumber: 'BE 0717 561 755',
-    register: { name: 'RPM', court: need('legal', 'court of the seat') }
+    register: { name: 'RPM', court: 'Hainaut, division Charleroi' }
 }
 
 /** A version of the terms: a PDF file in French, at a fixed URL (linked from invoices). */

@@ -36,7 +36,6 @@ import { anchorHref, pathOf, sectionHref, type PageId } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
 import { pieces } from '../lib/marks.ts'
 import { listItems, paragraphs } from '../lib/media-kit-files.ts'
-import { isNeed } from '../lib/need.ts'
 import { SITE_NAME } from '../site.ts'
 import { blocks, frontMatter, link, list, text, url } from './markdown-text.ts'
 import { markdownPath } from './paths.ts'
@@ -451,7 +450,6 @@ function support(lang: Lang): string {
 function legal(lang: Lang): string {
     const copy = LEGAL_COPY[lang]
     const office = `${LEGAL.office.street}, ${LEGAL.office.postcode} ${LEGAL.office.city}, ${LEGAL.office.country[lang]}`
-    const court = LEGAL.register.court
     const links = [
         { page: 'privacy', ...copy.more.privacy },
         { page: 'terms', ...copy.more.terms },
@@ -467,8 +465,7 @@ function legal(lang: Lang): string {
             `${strong(copy.identity.office)}: ${text(office)}`,
             `${strong(copy.identity.companyNumber)}: ${text(LEGAL.companyNumber)}`,
             `${strong(copy.identity.vat)}: ${text(LEGAL.vatNumber)}`,
-            // The court of the register is still a `[NEED]` marker: the line waits for it.
-            ...(isNeed(court) ? [] : [`${strong(copy.identity.register)}: ${text(`${LEGAL.register.name} ${court}`)}`]),
+            `${strong(copy.identity.register)}: ${text(`${LEGAL.register.name} ${LEGAL.register.court}`)}`,
             `${strong(copy.identity.email)}: ${link(CONTACT.email, mail)}`
         ]),
         `## ${text(copy.more.title)}`,

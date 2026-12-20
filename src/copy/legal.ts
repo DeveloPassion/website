@@ -1,6 +1,5 @@
 // The copy of the Legal page, in each language (`documentation/copy/legal.*.md`).
-// The company details come from `src/data/legal.ts` and `src/data/contact.ts`;
-// the court of the register is still a marker there.
+// The company details come from `src/data/legal.ts` and `src/data/contact.ts`.
 
 import type { Lang } from '../i18n/lang.ts'
 

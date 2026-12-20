@@ -126,10 +126,12 @@ describe('Markdown form of a page', () => {
         expect(fr).not.toMatch(/\{\w+\}/u)
     })
 
-    test('the Legal page gives the company details, and leaves out the open [NEED] fact', () => {
+    test('the Legal page gives the company details, the register with its court included', () => {
         const markdown = pageMarkdown('legal', 'en')
         expect(markdown).toContain('BE 0717 561 755')
         expect(markdown).toContain('Route de Mons 126, 7130 Binche, Belgium')
+        expect(markdown).toContain('**Register of legal persons**: RPM Hainaut, division Charleroi')
+        expect(pageMarkdown('legal', 'fr')).toContain('**Registre des personnes morales**: RPM Hainaut, division Charleroi')
         expect(markdown).not.toContain('NEED')
     })
 })

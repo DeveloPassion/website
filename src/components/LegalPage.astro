@@ -6,8 +6,6 @@ import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
 import type { Lang } from '../i18n/lang.ts'
 import { pathOf } from '../i18n/routes.ts'
-import { isNeed } from '../lib/need.ts'
-import NeedMark from './NeedMark.astro'
 
 interface Props {
     lang: Lang
@@ -16,7 +14,8 @@ interface Props {
 const { lang } = Astro.props
 const copy = LEGAL_COPY[lang]
 const office = `${LEGAL.office.street}, ${LEGAL.office.postcode} ${LEGAL.office.city}, ${LEGAL.office.country[lang]}`
-const court = LEGAL.register.court
+// The court has its official French name: on the English page it says so.
+const french = lang === 'fr' ? undefined : 'fr'
 const links = [
     { page: 'privacy', ...copy.more.privacy },
     { page: 'terms', ...copy.more.terms },
@@ -45,7 +44,7 @@ const links = [
                     <div class="dl-row"><dt>{copy.identity.vat}</dt><dd>{LEGAL.vatNumber}</dd></div>
                     <div class="dl-row">
                         <dt>{copy.identity.register}</dt>
-                        <dd>{LEGAL.register.name} {isNeed(court) ? <NeedMark need={court} /> : court}</dd>
+                        <dd>{LEGAL.register.name} <span lang={french}>{LEGAL.register.court}</span></dd>
                     </div>
                     <div class="dl-row">
                         <dt>{copy.identity.email}</dt>

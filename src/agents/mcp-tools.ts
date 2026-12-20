@@ -20,7 +20,6 @@ import { AFFILIATE_PROGRAM, AUDIENCE, DEALS, DOORS, FEATURE_FORMATS, TOPICS } fr
 import { VALUES, valueLine } from '../data/values.ts'
 import { LANGS, otherLang, type Lang } from '../i18n/lang.ts'
 import { anchorHref, pathOf, ROUTES, sectionHref } from '../i18n/routes.ts'
-import { isNeed } from '../lib/need.ts'
 import { absolute, markdownPath } from './paths.ts'
 import { agentItems, numberFact, type AgentSources } from './sources.ts'
 
@@ -140,7 +139,6 @@ const TOOLS: readonly Tool[] = [
         annotations: annotations('Who Sébastien Dubois is'),
         run(args, { origin }) {
             const lang = langOf(args)
-            const court = LEGAL.register.court
             return {
                 data: withNotice(
                     {
@@ -167,8 +165,7 @@ const TOOLS: readonly Tool[] = [
                             },
                             companyNumber: LEGAL.companyNumber,
                             vatNumber: LEGAL.vatNumber,
-                            // The court of the register is still a `[NEED]` marker: it stays out.
-                            ...(isNeed(court) ? {} : { register: `${LEGAL.register.name} ${court}` }),
+                            register: `${LEGAL.register.name} ${LEGAL.register.court}`,
                             email: CONTACT.email,
                             url: absolute('/', origin)
                         },

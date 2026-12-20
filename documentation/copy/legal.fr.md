@@ -3,7 +3,7 @@
 Page : `/fr/mentions-legales/`. Maquette : `documentation/design/mockups/src/legal.html`. Mêmes libellés que `legal.en.md`.
 
 > Notes for the developer
-> 1. The values of the company details come from the `legal` and `contact` data files. Keep each `[NEED: ...]` marker until the owner gives the fact.
+> 1. The values of the company details come from the `legal` and `contact` data files. No `[NEED: ...]` marker is left. The court of the register keeps its official French name in both languages.
 > 2. The mockup line "To check against the official business register before the launch." is a review note, not page copy. It stays off the live page. The check itself is an open point of the build.
 > 3. The text uses plain spaces. The build applies French typography (narrow no-break space before `: ; ? !`).
 
@@ -31,7 +31,7 @@ Page : `/fr/mentions-legales/`. Maquette : `documentation/design/mockups/src/leg
 - identity.vat.term: Numéro de TVA
 - identity.vat.value: BE 0717 561 755
 - identity.rpm.term: Registre des personnes morales
-- identity.rpm.value: RPM [NEED: court of the seat]
+- identity.rpm.value: RPM Hainaut, division Charleroi
 - identity.email.term: E-mail
 - identity.email.value: sebastien@developassion.be
 

@@ -16,10 +16,8 @@ describe('blockers', () => {
         const needs = openNeeds()
         const keys = needs.map((entry) => `${entry.page}: ${entry.need}`)
         expect(new Set(keys).size).toBe(keys.length)
-        // The court of the register stays open until the owner checks it.
-        expect(keys).toContain('legal: court of the seat')
         for (const entry of needs) {
-            expect(['legal', 'privacy', 'accessibility']).toContain(entry.page)
+            expect(['privacy', 'accessibility']).toContain(entry.page)
         }
     })
 
