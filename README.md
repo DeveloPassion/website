@@ -172,7 +172,7 @@ The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes
 | `src/sources/` | The sources of the build: their addresses, the parsers, the fetch, the merge with the catalog, and the snapshot (`snapshot.json`). |
 | `public/` | Files served as they are: the terms PDF files, `.well-known/`, the icons. |
 | `src/agents/` | The files for agents: robots, sitemap, `llms.txt`, the Markdown form of each page, the structured data, the discovery documents and the tools of `/mcp`. |
-| `worker/` | The Worker: Markdown negotiation, `Link` headers, the moved paths, `/mcp`, the media types of the discovery files. |
+| `worker/` | The Worker: the redirect of `www.developassion.be` (301 to the same path and query on `https://developassion.be`, before any other rule; no other host redirects), Markdown negotiation, `Link` headers, the moved paths, `/mcp`, the media types of the discovery files. |
 | `wrangler.jsonc` | The Worker settings for a local run. |
 
 ## Command palette
