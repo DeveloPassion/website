@@ -1,0 +1,109 @@
+---
+// Privacy policy (section 3.10 of the site map): who is responsible, what the
+// site collects, why, who processes it, how long it stays, the rights of the
+// visitor, and the date of the last update (`src/data/policies.ts`).
+import { PRIVACY_COPY } from '../copy/privacy.ts'
+import { CONTACT } from '../data/contact.ts'
+import { PRIVACY_POLICY } from '../data/policies.ts'
+import { formatDate, type Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import Fill from './Fill.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = PRIVACY_COPY[lang]
+const mail = `mailto:${CONTACT.email}`
+// The Cloudflare policy is in English: on the French page it says so.
+const english = lang === 'en' ? undefined : 'en'
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="prose">
+            <h2 class="first">{copy.responsible.title}</h2>
+            <p>
+                <Fill text={copy.responsible.p1}>
+                    <a slot="legal" class="link" href={pathOf('legal', lang)}>{copy.responsible.legal}</a>
+                </Fill>
+            </p>
+            <p>
+                <Fill text={copy.responsible.p2}>
+                    <a slot="email" class="link" href={mail}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+
+            <h2>{copy.collected.title}</h2>
+            <h3>{copy.collected.newsletter.title}</h3>
+            <p>{copy.collected.newsletter.p1}</p>
+            <p>{copy.collected.newsletter.p2}</p>
+            <h3>{copy.collected.analytics.title}</h3>
+            <p>{copy.collected.analytics.p1}</p>
+            <h3>{copy.collected.logs.title}</h3>
+            <p>{copy.collected.logs.p1}</p>
+            <p>{copy.collected.logs.p2}</p>
+            <h3>{copy.collected.not.title}</h3>
+            <ul>
+                {copy.collected.not.items.map((item) => <li>{item}</li>)}
+            </ul>
+
+            <h2>{copy.purposes.title}</h2>
+            <ul>
+                {copy.purposes.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p>{copy.purposes.basis.p1}</p>
+            <p>{copy.purposes.basis.p2}</p>
+
+            <h2>{copy.processors.title}</h2>
+            <ul>
+                {copy.processors.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p>{copy.processors.p1}</p>
+            <p>{copy.processors.p2}</p>
+
+            <h2>{copy.retention.title}</h2>
+            <ul>
+                {
+                    copy.retention.items.map((item) => (
+                        <li>
+                            <Fill text={item}>
+                                <a slot="cloudflare" class="link" href={PRIVACY_POLICY.cloudflarePolicy} hreflang={english}>{copy.retention.cloudflare}</a>
+                            </Fill>
+                        </li>
+                    ))
+                }
+            </ul>
+            <p>{copy.retention.p1}</p>
+
+            <h2>{copy.rights.title}</h2>
+            <p>{copy.rights.p1}</p>
+            <ul>
+                {copy.rights.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p>
+                <Fill text={copy.rights.p2}>
+                    <a slot="email" class="link" href={mail}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+            <p>
+                <Fill text={copy.rights.p3}>
+                    <a slot="authority" class="link" href={PRIVACY_POLICY.authority[lang]}>{copy.rights.authority}</a>
+                </Fill>
+            </p>
+
+            <h2>{copy.changes.title}</h2>
+            <p><Fill text={copy.changes.p1} values={{ updated: formatDate(PRIVACY_POLICY.updated, lang, 'long') }} /></p>
+            <p>{copy.changes.p2}</p>
+        </div>
+    </div>
+</div>

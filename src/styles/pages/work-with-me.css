@@ -1,0 +1,6 @@
+/* Work with me: the inline styles of the mockup, as classes. Tokens only. */
+@layer components {
+    .reach-text {
+        margin-top: 1rem;
+    }
+}

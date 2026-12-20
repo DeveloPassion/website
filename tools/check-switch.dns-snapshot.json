@@ -1,0 +1,33 @@
+{
+  "domain": "developassion.be",
+  "savedAt": "2026-12-20",
+  "dkimSelectors": [
+    "cka",
+    "eo",
+    "resend"
+  ],
+  "records": {
+    "MX": [
+      "1 mx1.mail.ovh.net",
+      "100 mx3.mail.ovh.net",
+      "5 mx2.mail.ovh.net"
+    ],
+    "SPF": [
+      "v=spf1 include:mx.ovh.com ~all"
+    ],
+    "DMARC": [
+      "v=DMARC1; p=none;"
+    ],
+    "DKIM": {
+      "cka": [
+        "k=rsa; t=s; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDHBFny1B4AXrjz+K7DmrnhM4QrnllIbtrV+td9qwtZ7s/mCuGGihJzACDnGXXSqnCsTkFk1r39QqSzl+PkTg2LJpwGr5isQMq6FsECwcUbHsTI9oRPP0GyfhYsN72bHwCyvlexMgrBu52BG7N9PhsVOlAHM0u2F0Dhxjkb6uKxgwIDAQAB"
+      ],
+      "eo": [
+        "v=DKIM1; k=rsa; h=sha256; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDI10GiNZn14RtAMc6a5wLVR4zC+iAgWtX46icXX3nShW706iJpBS0kUl4ExXXUd1GR0sEIVyUU2tknhk/nt2/mq7yj/VnR3nGWO2xuWByNV3IEzB/3KxmvEsZ0rN6YXr2TZ+BFi+esoPfbeHRQn49zLwnDAjPwvWibh5HoYQ/90wIDAQAB"
+      ],
+      "resend": [
+        "p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQC5Da5wFI8waQ9H77svPEAgi0A0WjDU8UYlxWYYvtsuGJ9CwxCrpQtlJkBNZF2AhabXGIEDQy0pUI2Sp39YXXigAtWjfzasxdYKL/Sq4WjRgbMm5SehCFwT2vRU4TA+GhTmGjh9d2YHwNd7Kh8oTBA30FaAih/6iUTtjhXIE7GMeQIDAQAB"
+      ]
+    }
+  }
+}

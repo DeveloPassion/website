@@ -1,0 +1,168 @@
+/* Page styles: Contact, Support, Legal, Privacy, Accessibility, Terms, Not found. */
+
+/* A short page: the content stays close to the page head. */
+.section-tight {
+    padding-top: 1.5rem;
+}
+.narrow {
+    max-width: 44rem;
+}
+/* A card title that is an h2 (the page has no h2 above the cards). */
+.card .card-title {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+.card .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.5rem;
+    margin-top: 1rem;
+}
+.card .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--link);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    overflow-wrap: anywhere;
+}
+.card .links a:hover {
+    color: var(--link-hover);
+}
+
+/* A marker for a fact that the owner must give. */
+.need {
+    padding: 0 0.375rem;
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--r-pill);
+    color: var(--muted);
+    font-size: 0.875em;
+    font-weight: 500;
+}
+
+/* Contact: the two ways to reach me, beside the list of subjects. */
+.contact-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+@media (min-width: 60rem) {
+    .contact-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: start;
+    }
+}
+.reach {
+    padding: 2rem;
+    border-color: var(--border-strong);
+}
+.reach .mail-big {
+    display: inline-block;
+    margin-top: 0.5rem;
+    font-size: clamp(1.25rem, 0.9rem + 1.6vw, 1.75rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+.reach hr {
+    margin: 1.5rem 0;
+    border: 0;
+    border-top: 1px solid var(--border);
+}
+.reach .actions {
+    margin-top: 1rem;
+}
+
+/* A list of links, one for each row. */
+.row-links li {
+    border-top: 1px solid var(--border);
+}
+.row-links li:first-child {
+    border-top: 0;
+}
+.row-links a {
+    display: grid;
+    gap: 0 1rem;
+    min-height: 2.75rem;
+    padding-block: 0.75rem;
+}
+@media (min-width: 40rem) {
+    .row-links a {
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+    }
+}
+.row-links a strong {
+    font-weight: 600;
+    transition: color var(--quick) var(--ease);
+}
+.row-links a span {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.row-links a:hover strong {
+    color: var(--link);
+}
+
+/* Legal: the identity block. */
+.identity {
+    padding-block: 0.5rem;
+}
+.identity .dl-row:first-child {
+    border-top: 0;
+}
+
+/* Terms: one card for each PDF file. */
+.doc {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 1.5rem;
+}
+.doc p {
+    margin-top: 0.25rem;
+}
+.doc .tag {
+    margin-inline-start: 0.5rem;
+    vertical-align: middle;
+}
+
+/* Not found. */
+.lost {
+    padding-block: 4.5rem 3rem;
+}
+.lost .code {
+    font-size: clamp(4rem, 2rem + 10vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    background: linear-gradient(90deg, var(--accent-text), var(--violet));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.lost h1 {
+    margin-top: 1rem;
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+}
+
+/* Legal: the identity block beside the links to the other legal pages. */
+.legal-grid {
+    display: grid;
+    gap: 3rem;
+}
+@media (min-width: 60rem) {
+    .legal-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+        gap: 4rem;
+        align-items: start;
+    }
+    .legal-grid .row-links a {
+        grid-template-columns: 1fr;
+    }
+}

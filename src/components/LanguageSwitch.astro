@@ -1,0 +1,34 @@
+---
+// The language switcher: a link to the same page in the other language. No
+// script, no guess from the browser, no stored choice. Each code ("EN") has
+// the full name of its language ("English") as its accessible name.
+import { LANG_NAMES, LANGS, type Lang } from '../i18n/lang.ts'
+import { UI } from '../i18n/ui.ts'
+
+interface Props {
+    lang: Lang
+    /** The path of each language version of the page. */
+    alternates: Readonly<Record<Lang, string>>
+    class?: string
+}
+
+const { lang, alternates, class: className } = Astro.props
+---
+
+<span class:list={['lang', className]} role="group" aria-label={UI[lang].controls.language}>
+    {
+        LANGS.map((code) =>
+            code === lang ? (
+                <span aria-current="true" lang={code}>
+                    <span aria-hidden="true">{code.toUpperCase()}</span>
+                    <span class="sr-only">{LANG_NAMES[code]}</span>
+                </span>
+            ) : (
+                <a href={alternates[code]} lang={code} hreflang={code}>
+                    <span aria-hidden="true">{code.toUpperCase()}</span>
+                    <span class="sr-only">{LANG_NAMES[code]}</span>
+                </a>
+            )
+        )
+    }
+</span>

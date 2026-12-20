@@ -1,0 +1,37 @@
+---
+// The not found page of a language (section 3.13 of the site map): a short
+// message, links to the main pages of that language, and the search of the
+// command palette.
+import { NOT_FOUND_COPY } from '../copy/not-found.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import Icon from './Icon.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = NOT_FOUND_COPY[lang]
+---
+
+<section class="lost" aria-labelledby="lost-title">
+    <div class="wrap">
+        <p class="code" aria-hidden="true">{copy.code}</p>
+        <h1 class="display" id="lost-title">{copy.heading}</h1>
+        <p class="lead">{copy.lead}</p>
+        <div class="actions">
+            <a class="button" href={pathOf('home', lang)}>{copy.actions.home}</a>
+            <a class="button-quiet" href={pathOf('work-with-me', lang)}>{copy.actions.work}</a>
+            <a class="button-quiet" href={pathOf('what-i-make', lang)}>{copy.actions.make}</a>
+            <a class="button-quiet" href={pathOf('contact', lang)}>{copy.actions.contact}</a>
+        </div>
+        <div class="cta-row lost-search">
+            <p>{copy.search.text}</p>
+            <button class="button-quiet" type="button" data-palette-open>
+                <Icon name="search" />
+                {copy.search.button}
+            </button>
+        </div>
+    </div>
+</section>

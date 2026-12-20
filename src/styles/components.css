@@ -1,0 +1,1301 @@
+/*
+ * The components of the site, ported from the approved mockups
+ * (documentation/design/mockups/site.css). Tokens of tokens.css only.
+ */
+@layer components {
+.wrap {
+    width: 100%;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+@media (min-width: 40rem) {
+    .wrap {
+        padding-inline: 1.5rem;
+    }
+}
+.display {
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.08;
+    text-wrap: balance;
+}
+.muted {
+    color: var(--muted);
+}
+.small {
+    font-size: 0.875rem;
+}
+.lead {
+    font-size: 1.1875rem;
+    color: var(--muted);
+    max-width: 38rem;
+    text-wrap: pretty;
+}
+.link {
+    color: var(--link);
+    font-weight: 500;
+    text-decoration-line: var(--link-line);
+    text-decoration-color: var(--link-deco);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    background-image: var(--link-fill);
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% var(--link-fill-size);
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition:
+        color var(--sweep) var(--ease),
+        box-shadow var(--sweep) var(--ease);
+}
+.link:hover {
+    color: var(--link-hover);
+    box-shadow: var(--link-shadow-hover);
+}
+.eyebrow {
+    display: block;
+    margin-bottom: 1rem;
+    font-family: var(--font-eyebrow);
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+}
+.eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: var(--eyebrow-marker);
+    height: 0.25rem;
+    margin-inline-end: calc(var(--eyebrow-marker) / 2);
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    vertical-align: middle;
+}
+.button,
+.button-quiet {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    border-radius: var(--r-control);
+    font-weight: 600;
+    transition: background-color var(--quick) var(--ease);
+}
+.button {
+    padding: 0.5rem 1.25rem;
+    border: 0;
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.button:hover {
+    background: var(--accent-hover);
+}
+.button-quiet {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-strong);
+    background: transparent;
+    color: var(--text);
+}
+.button-quiet:hover {
+    background: var(--surface-up);
+}
+.button-icon {
+    width: 2.75rem;
+    padding: 0;
+}
+.button svg,
+.button-quiet svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    flex: none;
+}
+/* The controls of the header are 36 px for a fine pointer only; 44 px for touch. */
+@media (min-width: 40rem) and (pointer: fine) {
+    .site-header .button-quiet {
+        min-height: 2.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        padding: 0.375rem 0.75rem;
+    }
+    .site-header .button-icon {
+        width: 2.25rem;
+        padding: 0;
+    }
+    .header-row .lang > a,
+    .header-row .lang > span {
+        min-width: 2.25rem;
+        min-height: 2.25rem;
+    }
+    .header-row .design-select {
+        min-height: 2.25rem;
+    }
+}
+.card {
+    border: 1px solid var(--border);
+    border-radius: var(--r-card);
+    background: var(--card-fill);
+    box-shadow: var(--shadow-card);
+    padding: var(--card-pad);
+}
+a.card,
+.card-link {
+    display: block;
+    transition:
+        border-color var(--quick) var(--ease),
+        box-shadow var(--quick) var(--ease),
+        background-color var(--quick) var(--ease);
+}
+a.card:hover,
+.card-link:hover {
+    border-color: var(--card-edge-hover);
+    box-shadow: var(--shadow-card-hover);
+}
+.chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    border-radius: var(--r-pill);
+    background: var(--well);
+    font-size: 0.875rem;
+}
+.tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.125rem 0.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-pill);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+.arrow::after {
+    content: '\2192';
+    margin-inline-start: 0.375rem;
+    display: inline-block;
+    transition: transform var(--quick) var(--ease);
+}
+a:hover .arrow::after,
+a.arrow:hover::after {
+    transform: translateX(3px);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow-header);
+}
+.site-header::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: -1px;
+    height: var(--strip-height);
+    background: var(--strip-fill);
+    background-size: 200% 100%;
+    animation: strip-drift var(--ambient) linear infinite alternate;
+    pointer-events: none;
+}
+@keyframes strip-drift {
+    from {
+        background-position: 0% 0;
+    }
+    to {
+        background-position: 100% 0;
+    }
+}
+/*
+ * One line of 4rem. When the content does not fit (the text spacing of a
+ * reader, WCAG 1.4.12), the controls take a second line, at the right edge;
+ * the padding keeps the first line where it is in one line.
+ */
+.header-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    min-height: 4rem;
+    padding-block: 0.625rem;
+    max-width: 75rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+@media (min-width: 40rem) {
+    .header-row {
+        padding-inline: 1.5rem;
+    }
+}
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.75rem;
+    font-size: 1.125rem;
+    flex: none;
+}
+.brand svg {
+    width: 1.75rem;
+    height: 1.75rem;
+    fill: var(--brand);
+}
+.nav {
+    display: none;
+    margin-inline-start: 1rem;
+}
+.nav ul {
+    display: flex;
+    gap: 0.25rem;
+}
+.nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.625rem;
+    white-space: nowrap;
+    border-radius: var(--r-control);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color var(--quick) var(--ease);
+}
+.nav a:hover {
+    color: var(--nav-hover);
+}
+.nav a[aria-current='page'] {
+    color: var(--text);
+    box-shadow: inset 0 -2px 0 var(--accent);
+    border-radius: 0;
+}
+.controls {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+}
+.controls .desktop {
+    display: none;
+}
+.support-link {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--muted);
+    padding-inline: 0.5rem;
+    min-height: 2.75rem;
+    align-items: center;
+}
+.support-link:hover {
+    color: var(--nav-hover);
+}
+.lang {
+    display: inline-flex;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-control);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+/* Touch targets of 44 px; 36 px in the header for a fine pointer only (below). */
+.lang > a,
+.lang > span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    color: var(--muted);
+}
+/* The corners follow the frame, without clipping the focus ring. */
+.lang > :first-child {
+    border-start-start-radius: calc(var(--r-control) - 1px);
+    border-end-start-radius: calc(var(--r-control) - 1px);
+}
+.lang > :last-child {
+    border-start-end-radius: calc(var(--r-control) - 1px);
+    border-end-end-radius: calc(var(--r-control) - 1px);
+}
+.lang [aria-current] {
+    background: var(--surface-up);
+    color: var(--text);
+}
+.lang a:hover {
+    color: var(--nav-hover);
+}
+.design-select {
+    min-height: 2.75rem;
+    padding: 0 0.5rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--r-control);
+    background: var(--surface);
+    font-size: 0.875rem;
+}
+.kbd {
+    padding: 0 0.375rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 0.25rem;
+    font-size: 0.6875rem;
+    color: var(--muted);
+}
+/* The navigation folds into the menu below 76rem: the French labels are longer. */
+@media (min-width: 76rem) {
+    .nav {
+        display: block;
+    }
+    .controls .desktop {
+        display: inline-flex;
+    }
+    .controls .phone {
+        display: none;
+    }
+}
+.site-header .kbd {
+    display: none;
+}
+@media (min-width: 86rem) {
+    .site-header .kbd.desktop {
+        display: inline-flex;
+    }
+}
+/* The mode button shows the sun in the dark mode (to go light) and the moon in the light mode. */
+[data-theme='dark'] [data-mode-switch] .moon,
+[data-theme='light'] [data-mode-switch] .sun {
+    display: none;
+}
+.menu-panel {
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+    padding: 0.5rem 1rem 1.5rem;
+    /* A long menu scrolls inside the viewport, under the header row. */
+    max-height: calc(100vh - var(--header-block-size, 4rem));
+    max-height: calc(100dvh - var(--header-block-size, 4rem));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+/*
+ * With the script (`data-js` on the root, set by the head script), the menu
+ * opens with its button. Without it, the links show under the header row, the
+ * header does not stick, and the menu button stays hidden.
+ */
+:root[data-js] .menu-panel:not([data-open]) {
+    display: none;
+}
+:root:not([data-js]) [data-menu-button],
+:root:not([data-js]) [data-needs-js] {
+    display: none;
+}
+:root:not([data-js]) .site-header {
+    position: relative;
+}
+:root:not([data-js]) .menu-panel {
+    max-height: none;
+}
+.menu-panel a.menu-item {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+}
+.menu-panel a.menu-item[aria-current='page'] {
+    color: var(--link);
+}
+.menu-panel .menu-tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+.menu-panel .lang > a,
+.menu-panel .lang > span,
+.menu-panel .design-select {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+}
+@media (min-width: 76rem) {
+    .menu-panel {
+        display: none;
+    }
+}
+
+/* ---------- Sections ---------- */
+main {
+    display: block;
+}
+.section {
+    padding-block: 3rem;
+}
+@media (min-width: 48rem) {
+    .section {
+        padding-block: 4.5rem;
+    }
+}
+.section-head {
+    max-width: 44rem;
+    margin-bottom: 2rem;
+}
+.section-head h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+}
+.section-head p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+}
+.grid {
+    display: grid;
+    gap: 1.5rem;
+}
+@media (min-width: 48rem) {
+    .cols-2 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    .cols-3 {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    .cols-4 {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+@media (min-width: 40rem) and (max-width: 47.99rem) {
+    .cols-3,
+    .cols-4 {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+.card h3 {
+    font-size: 1.25rem;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
+.card p {
+    margin-top: 0.5rem;
+    color: var(--muted);
+    font-size: 1rem;
+}
+.card .more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--link);
+    font-weight: 600;
+    font-size: 0.9375rem;
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    position: relative;
+    padding-block: 3rem 3rem;
+    overflow: hidden;
+}
+@media (min-width: 60rem) {
+    .hero {
+        padding-block: 5rem 4.5rem;
+    }
+}
+.hero-grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+}
+@media (min-width: 60rem) {
+    .hero-grid {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+        gap: 3.5rem;
+    }
+}
+.hero h1 {
+    font-size: clamp(2.125rem, 1.3rem + 3vw, 3.25rem);
+    text-wrap: pretty;
+}
+.hero h1 em {
+    font-style: normal;
+    background: linear-gradient(90deg, var(--link-deco), var(--link-deco-end));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+[data-theme='light'] .hero h1 em {
+    background-image: linear-gradient(90deg, var(--accent-text), var(--violet));
+}
+.hero .lead {
+    margin-top: 1.5rem;
+}
+.hero-meta {
+    margin-top: 2rem;
+    font-size: 0.875rem;
+    color: var(--muted);
+}
+.hero-art {
+    position: relative;
+    justify-self: center;
+    width: 100%;
+    max-width: 26rem;
+}
+.hero-art::before {
+    content: '';
+    position: absolute;
+    inset: -18%;
+    background:
+        radial-gradient(closest-side at 45% 45%, var(--hero-glow-a), transparent),
+        radial-gradient(closest-side at 80% 85%, var(--hero-glow-b), transparent);
+    pointer-events: none;
+}
+.portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    border-radius: calc(var(--r-card) * 1.5);
+    overflow: hidden;
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-raised);
+}
+.portrait img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 38% 50%;
+}
+.portrait-badge {
+    position: absolute;
+    left: -1rem;
+    bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    padding: 0.5rem 0.875rem 0.5rem 0.5rem;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    box-shadow: var(--shadow-card);
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1.3;
+}
+.portrait-badge img {
+    width: 2.5rem;
+    height: 2.5rem;
+}
+.portrait-badge small {
+    display: block;
+    font-weight: 400;
+    color: var(--muted);
+}
+@media (max-width: 59.99rem) {
+    .hero-art {
+        max-width: 18rem;
+        order: -1;
+        justify-self: start;
+    }
+    .portrait {
+        aspect-ratio: 1;
+    }
+    .portrait-badge {
+        left: auto;
+        right: -1.5rem;
+        bottom: 1rem;
+    }
+}
+
+/* ---------- Band (the one full-width block) ---------- */
+.band {
+    background: var(--band-fill);
+    border-block: 1px solid var(--border);
+    padding-block: 3rem;
+}
+.slogan {
+    margin-bottom: 2rem;
+    font-size: clamp(0.8125rem, 0.6rem + 0.9vw, 1.0625rem);
+    font-weight: 600;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--slogan);
+}
+.stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 1.5rem;
+}
+@media (min-width: 48rem) {
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+@media (min-width: 68rem) {
+    .stats {
+        grid-template-columns: repeat(6, 1fr);
+    }
+}
+.stat dt {
+    font-size: 2.5rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+}
+.stat dd {
+    margin-top: 0.5rem;
+    font-size: 0.9375rem;
+    line-height: 1.4;
+}
+.stat .date {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+
+/* ---------- Doors ---------- */
+.door {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+.door .num {
+    font-size: 0.8125rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--eyebrow);
+}
+.door h3 {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+}
+.door .more {
+    margin-top: auto;
+    padding-top: 1.25rem;
+}
+
+/* ---------- Services ---------- */
+.lead-service {
+    display: grid;
+    gap: 2rem;
+    padding: 2rem;
+    border-color: var(--border-strong);
+}
+@media (min-width: 60rem) {
+    .lead-service {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 2.5rem;
+        gap: 3rem;
+    }
+}
+.lead-service h3 {
+    font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+.ticks li {
+    position: relative;
+    padding-inline-start: 1.75rem;
+    margin-top: 0.625rem;
+}
+.ticks li::before {
+    content: '';
+    position: absolute;
+    left: 0.125rem;
+    top: 0.5em;
+    width: 0.75rem;
+    height: 0.8125rem;
+    background: var(--brand);
+    clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+}
+.formats {
+    border-radius: var(--r-card);
+    background: var(--well);
+    padding: 1.5rem;
+}
+.formats h4 {
+    margin: 0 0 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+}
+.formats li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.625rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9375rem;
+}
+.formats li:first-of-type {
+    border-top: 0;
+}
+.formats li span:last-child {
+    color: var(--muted);
+    text-align: right;
+}
+
+/* ---------- Catalog tiles ---------- */
+.tile {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+.tile h3 {
+    font-size: 1.125rem;
+}
+.tile p {
+    margin-top: 0.25rem;
+    font-size: 0.9375rem;
+}
+.tile .count {
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    color: var(--text);
+    flex: none;
+}
+
+/* ---------- About short, contact ---------- */
+.about-short h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.5rem);
+}
+.about-short .lead {
+    margin-top: 1rem;
+    max-width: 44rem;
+}
+.about-short .more-link {
+    margin-top: 1.5rem;
+}
+.values {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+@media (min-width: 48rem) {
+    .values {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+.values li {
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--accent);
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+.values strong {
+    display: block;
+    color: var(--text);
+}
+.contact-block {
+    display: grid;
+    gap: 1.5rem;
+    padding: 2rem;
+    align-items: center;
+    border-color: var(--border-strong);
+}
+@media (min-width: 60rem) {
+    .contact-block {
+        grid-template-columns: 1fr auto;
+        padding: 2.5rem;
+    }
+}
+.contact-block h2 {
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.25rem);
+}
+.contact-block .actions {
+    margin-top: 0;
+}
+.mail {
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Page head and prose (inner pages) ---------- */
+.page-head {
+    padding-block: 3rem 1rem;
+}
+@media (min-width: 48rem) {
+    .page-head {
+        padding-block: 4.5rem 1.5rem;
+    }
+}
+.page-head h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem);
+}
+.page-head .lead {
+    margin-top: 1.25rem;
+}
+.jump {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+.jump a {
+    min-height: 2.75rem;
+}
+.split {
+    display: grid;
+    gap: 2rem;
+}
+@media (min-width: 60rem) {
+    .split {
+        grid-template-columns: 18rem 1fr;
+        gap: 4rem;
+    }
+    .split > header {
+        position: sticky;
+        /* 2rem under the header, on one line or on two (`--header-block-size`). */
+        top: calc(var(--header-block-size, 4rem) + 2rem);
+        align-self: start;
+    }
+}
+.split > header h2 {
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.25rem);
+}
+.split > header p {
+    margin-top: 0.75rem;
+    color: var(--muted);
+}
+.split + .split,
+.rule {
+    margin-top: 4.5rem;
+    padding-top: 4.5rem;
+    border-top: 1px solid var(--border);
+}
+.stack > * + * {
+    margin-top: 1.5rem;
+}
+.sub {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+    margin-bottom: 0.75rem;
+}
+.topic-list li {
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.topic-list li:first-child {
+    border-top: 0;
+    padding-top: 0;
+}
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--r-card);
+    background: var(--well);
+}
+.cta-row p {
+    flex: 1 1 14rem;
+    font-weight: 600;
+}
+.note {
+    padding: 1rem 1.25rem;
+    border-inline-start: 2px solid var(--violet);
+    background: var(--well);
+    border-radius: 0 var(--r-control) var(--r-control) 0;
+    font-size: 0.9375rem;
+    color: var(--muted);
+}
+.prose {
+    max-width: 44rem;
+}
+.prose > * + * {
+    margin-top: 1.25rem;
+}
+.prose h2 {
+    margin-top: 3rem;
+    font-size: 1.75rem;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.2;
+}
+.prose h3 {
+    margin-top: 2rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+.prose ul {
+    list-style: none;
+}
+.prose ul li {
+    position: relative;
+    padding-inline-start: 1.5rem;
+    margin-top: 0.5rem;
+}
+.prose ul li::before {
+    content: '';
+    position: absolute;
+    left: 0.125rem;
+    top: 0.6em;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 50%;
+    background: var(--accent);
+}
+.item-list li {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 48rem) {
+    .item-list li {
+        grid-template-columns: minmax(0, 17rem) 1fr auto;
+        align-items: baseline;
+    }
+}
+.item-list li > a:first-child,
+.item-list li > strong:first-child {
+    font-weight: 600;
+}
+.item-list li > span {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.dl-row {
+    display: grid;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 40rem) {
+    .dl-row {
+        grid-template-columns: 14rem 1fr;
+    }
+}
+.dl-row dt {
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.dl-row dd {
+    font-weight: 600;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    margin-top: 4.5rem;
+    border-top: 1px solid var(--border);
+    background: var(--well);
+    color: var(--muted);
+    font-size: 0.9375rem;
+}
+.site-footer .wrap {
+    max-width: 75rem;
+    padding-block: 3rem;
+}
+.footer-top {
+    display: grid;
+    gap: 3rem;
+}
+/* A grid item is never narrower than its content: the newsletter field made the footer 343px wide at 320px (WCAG 1.4.10, reflow). */
+.footer-top > * {
+    min-width: 0;
+}
+@media (min-width: 64rem) {
+    .footer-top {
+        grid-template-columns: 1fr 1.6fr;
+        gap: 4rem;
+    }
+}
+.footer-logo {
+    width: 20.5rem;
+    max-width: 100%;
+}
+.footer-brand p {
+    margin-top: 1rem;
+    max-width: 24rem;
+}
+.footer-link {
+    color: var(--muted);
+    transition: color var(--quick) var(--ease);
+}
+.footer-link:hover {
+    color: var(--text);
+}
+.profiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin: 1rem 0 0 -0.75rem;
+}
+.profiles a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+}
+.profiles svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.newsletter {
+    margin-top: 1.5rem;
+    max-width: 26rem;
+}
+.newsletter label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: var(--text);
+}
+.newsletter .row {
+    display: flex;
+    gap: 0.5rem;
+}
+.field {
+    flex: 1;
+    min-width: 0;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--field-border);
+    border-radius: var(--r-control);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+}
+.field::placeholder {
+    color: var(--muted);
+}
+.newsletter .hint {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+}
+.footer-groups {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2.5rem 2rem;
+}
+@media (min-width: 48rem) {
+    .footer-groups {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+.footer-groups h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-eyebrow);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+}
+.footer-groups li + li {
+    margin-top: 0.5rem;
+}
+@media (pointer: coarse) {
+    .footer-groups a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+    .footer-groups li + li {
+        margin-top: 0;
+    }
+}
+.footer-bottom {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+@media (min-width: 48rem) {
+    .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+/* ---------- Command palette ---------- */
+.palette {
+    width: min(40rem, calc(100vw - 2rem));
+    max-height: min(32rem, calc(100vh - 6rem));
+    margin: 5rem auto auto;
+    padding: 0;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--r-card);
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: var(--shadow-raised);
+    overflow: hidden;
+}
+.palette::backdrop {
+    background: var(--overlay);
+}
+.palette[open] {
+    display: flex;
+    flex-direction: column;
+}
+.palette input {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 1.0625rem;
+    outline: none;
+}
+.palette-list {
+    overflow-y: auto;
+    padding: 0.5rem;
+}
+.palette-group {
+    padding: 0.75rem 0.75rem 0.25rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--eyebrow);
+}
+.palette-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 2.75rem;
+    align-items: center;
+    padding: 0.375rem 0.75rem;
+    border-radius: var(--r-control);
+}
+.palette-item small {
+    color: var(--muted);
+}
+.palette-item[aria-selected='true'],
+.palette-item:hover {
+    background: var(--surface-up);
+    box-shadow: inset 2px 0 0 var(--accent);
+}
+.palette-foot {
+    display: flex;
+    gap: 1rem;
+    padding: 0.625rem 1.25rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.75rem;
+    color: var(--muted);
+}
+@media (prefers-reduced-motion: reduce) {
+    /* `*` alone misses the pseudo-elements: the strip of the header is one. */
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* ---------- Fixes after the first rendered check of the mockups ---------- */
+.card.stat dt {
+    font-size: 2rem;
+}
+a.card.tile,
+a.card.door {
+    display: flex;
+}
+.formats {
+    align-self: start;
+}
+.portrait-badge small {
+    font-size: 0.75rem;
+}
+/*
+ * Phone: the eight profile icons stay on one line. Each target is 44px wide
+ * when the line has room (from 375px), and shares the line below that.
+ */
+@media (max-width: 26rem) {
+    .profiles {
+        flex-wrap: nowrap;
+        gap: 0;
+        margin-left: -0.625rem;
+    }
+    .profiles li {
+        flex: 0 1 2.75rem;
+        min-width: 0;
+    }
+    .profiles a {
+        width: 100%;
+    }
+}
+
+/* ---------- Home: the inline styles of the mockup, as classes ---------- */
+.lead-service .tag + h3 {
+    margin-top: 0.75rem;
+}
+.services-more {
+    margin-top: 1.5rem;
+}
+.section-flush {
+    padding-top: 0;
+}
+.contact-block p {
+    margin-top: 0.75rem;
+}
+
+/* ---------- Placeholder pages ---------- */
+.placeholder-note {
+    margin-top: 2rem;
+}
+
+/*
+ * Touch targets (AGENTS.md rule 8): a link that stands alone, outside a
+ * sentence, and is smaller than 44px gets a hit area of at least 44px around
+ * its centre, for a touch pointer only. The area is an empty `::before`: the
+ * look does not change. Links inside a sentence keep their size (an exception
+ * of WCAG 2.5.8). Each of these links has at least 16px of free space around
+ * it, so two hit areas never overlap.
+ */
+@media (pointer: coarse) {
+    .more-link a,
+    a.more,
+    .item-list li > a.link,
+    .link-row a.link,
+    .files a,
+    .dl-row dd > a.link,
+    .mail-big,
+    .footer-bottom a {
+        position: relative;
+    }
+    .more-link a::before,
+    a.more::before,
+    .item-list li > a.link::before,
+    .link-row a.link::before,
+    .files a::before,
+    .dl-row dd > a.link::before,
+    .mail-big::before,
+    .footer-bottom a::before {
+        content: '';
+        position: absolute;
+        inset-block: min(0px, calc(50% - 1.375rem));
+        inset-inline: min(0px, calc(50% - 1.375rem));
+    }
+    .footer-groups a {
+        min-width: 2.75rem;
+    }
+}
+}

@@ -1,0 +1,86 @@
+/*
+ * The network behind the hero of the home page (`src/components/NetworkBackground.astro`):
+ * a canvas over the whole section, behind its content, with no size of its
+ * own, so that nothing moves when it draws. The section is a stacking context
+ * and the canvas sits at its bottom: under the text, the actions and the
+ * portrait, over nothing but the fill of the page. The script draws in the
+ * color of the canvas (the token `--network`).
+ */
+[data-network-scope] {
+    isolation: isolate;
+}
+.network {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    color: var(--network);
+}
+/*
+ * The button that pauses the network: small, in the bottom corner of the hero
+ * at the end of the line of its content, over a fill of its own (the layer
+ * stays faint around it, `data-network-quiet`). Its edge is the muted text
+ * color: the field border falls under 3:1 over the glow and the layer in the
+ * light mode of Aurora. 44 px for a touch pointer,
+ * 36 px for a fine one, as the controls of the header. The script shows it
+ * (`hidden` until then) and marks the paused state (`data-paused`).
+ */
+.network-pause {
+    position: absolute;
+    bottom: 0.75rem;
+    inset-inline-end: max(1rem, (100% - 75rem) / 2 + 1rem);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 1px solid var(--muted);
+    border-radius: var(--r-control);
+    background: var(--surface);
+    color: var(--muted);
+    transition:
+        background-color var(--quick) var(--ease),
+        color var(--quick) var(--ease);
+}
+.network-pause:hover {
+    background: var(--surface-up);
+    color: var(--text);
+}
+.network-pause svg {
+    width: 1.125rem;
+    height: 1.125rem;
+}
+.network-pause[data-paused] .pause,
+.network-pause:not([data-paused]) .play {
+    display: none;
+}
+@media (min-width: 40rem) {
+    .network-pause {
+        inset-inline-end: max(1.5rem, (100% - 75rem) / 2 + 1.5rem);
+    }
+}
+/*
+ * In one column (below 60rem) the last line of the hero reaches the bottom
+ * corner: the hero grows by the height of the button where it shows. The head
+ * script sets `data-js` before the first paint, so nothing moves.
+ */
+@media (max-width: 59.99rem) and (prefers-reduced-motion: no-preference) {
+    :root[data-js] .hero {
+        padding-block-end: 4.25rem;
+    }
+}
+@media (min-width: 40rem) and (pointer: fine) {
+    .network-pause {
+        width: 2.25rem;
+        height: 2.25rem;
+    }
+}
+@media print {
+    .network,
+    .network-pause {
+        display: none;
+    }
+}

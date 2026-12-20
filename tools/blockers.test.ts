@@ -1,0 +1,66 @@
+import { describe, expect, test } from 'bun:test'
+import { findNeeds, isNeed, need, needLabel } from '../src/lib/need.ts'
+import { findUnconfirmed, openNeeds, openUnconfirmed, pagesOfComponent, type Component } from './blockers.ts'
+
+describe('blockers', () => {
+    test('a marker is found deep in a dictionary, with its path', () => {
+        const marker = need('legal', 'court of the seat')
+        expect(findNeeds({ en: { rows: [{ value: marker }] }, fr: { text: 'x' } }, 'sample')).toEqual([
+            { need: 'court of the seat', page: 'legal', path: 'sample.en.rows[0].value' }
+        ])
+        expect(isNeed('court of the seat')).toBe(false)
+        expect(needLabel(marker)).toBe('[NEED: court of the seat]')
+    })
+
+    test('no marker is open: the legal pages hold all their facts', () => {
+        expect(openNeeds()).toEqual([])
+    })
+
+    test('a component shows on its page, the header and the footer on every page', () => {
+        expect(pagesOfComponent('WhatIMakePage.astro')).toEqual(['what-i-make'])
+        expect(pagesOfComponent('WorkWithMePage.astro')).toEqual(['work-with-me'])
+        expect(pagesOfComponent('Footer.astro')).toContain('legal')
+        expect(pagesOfComponent('NumberStat.astro')).toEqual([])
+    })
+
+    test('an item not confirmed is found with the pages that name it, its id or a list that holds it', () => {
+        const data = {
+            'numbers.NUMBERS': [
+                { id: 'members', label: { en: 'members' }, confirmed: false },
+                { id: 'years', label: { en: 'years' }, confirmed: true }
+            ],
+            'numbers.BAND': ['members'],
+            'catalog.FAMILIES': [{ id: 'community', count: { id: 'members' } }],
+            'topics.DEALS': [{ text: { en: 'A deal' }, confirmed: false }]
+        }
+        const files = {
+            numbers: { NUMBERS: data['numbers.NUMBERS'], BAND: data['numbers.BAND'], numberById: () => undefined },
+            catalog: { FAMILIES: data['catalog.FAMILIES'], itemsOf: () => [] },
+            topics: { DEALS: data['topics.DEALS'] }
+        }
+        const component = (name: string, pages: Component['pages'], source: string): Component => ({ name, pages, source })
+        const components = [
+            component('HomePage.astro', ['home'], "import { BAND } from '../data/numbers.ts'"),
+            component('AboutPage.astro', ['about'], "import { numberById } from '../data/numbers.ts'\nnumberById('members')"),
+            component('ServicesPage.astro', ['services'], "import { numberById } from '../data/numbers.ts'\nnumberById('years')"),
+            component('WhatIMakePage.astro', ['what-i-make'], "import { itemsOf } from '../data/catalog.ts'"),
+            component('WorkWithMePage.astro', ['work-with-me'], "import { DEALS } from '../data/topics.ts'")
+        ]
+        expect(findUnconfirmed(data, files, components)).toEqual([
+            { path: 'numbers.NUMBERS[0]', label: 'members: "members"', pages: ['home', 'about', 'what-i-make'] },
+            { path: 'topics.DEALS[0]', label: '"A deal"', pages: ['work-with-me'] }
+        ])
+    })
+
+    test('the items of the site that are not confirmed name their pages', () => {
+        const found = openUnconfirmed()
+        for (const entry of found) {
+            expect(entry.pages.length, entry.path).toBeGreaterThan(0)
+        }
+    })
+
+    test('the formats and the deals of Work with me are confirmed: the collector lists none of them', () => {
+        const lines = openUnconfirmed().filter((entry) => /^topics\.(?:DEALS|FEATURE_FORMATS)\[/u.test(entry.path))
+        expect(lines).toEqual([])
+    })
+})

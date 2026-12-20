@@ -1,0 +1,149 @@
+---
+// The footer: the logo with the slogan for each mode, one line, the
+// newsletter form (its script is `src/newsletter/form.ts`: without
+// JavaScript, the form opens the newsletter page of dsebastien.net, and its
+// field has no name, so the address stays out of the address bar), the
+// profiles, four groups of links and the bottom line.
+import { LLMS_PATH } from '../agents/paths.ts'
+import { CATALOG_STORE } from '../data/catalog.ts'
+import { CONTACT } from '../data/contact.ts'
+import { LEGAL } from '../data/legal.ts'
+import { numberById } from '../data/numbers.ts'
+import { PROFILE } from '../data/profile.ts'
+import { PROFILES, profileById } from '../data/profiles.ts'
+import { LEARNING_PATHS } from '../data/support.ts'
+import { formatNumber, type Lang } from '../i18n/lang.ts'
+import { trackEvent, type EventPage } from '../lib/events.ts'
+import { pathOf, type PageId } from '../i18n/routes.ts'
+import { fill, UI } from '../i18n/ui.ts'
+import { longestMessage, MESSAGE_KEYS, messageAttribute } from '../newsletter/form.ts'
+import { NEWSLETTER_PAGE } from '../newsletter/signup.ts'
+import Icon from './Icon.astro'
+
+interface Props {
+    lang: Lang
+    /** The page of the footer, for the analytics event of the address. */
+    page: EventPage
+}
+
+const { lang, page: pageId } = Astro.props
+const ui = UI[lang]
+const page = (id: PageId, label: string): { label: string; href: string } => ({ label, href: pathOf(id, lang) })
+const groups = [
+    {
+        title: ui.footer.groups.site,
+        links: [
+            page('work-with-me', ui.nav['work-with-me']),
+            page('services', ui.nav.services),
+            page('what-i-make', ui.nav['what-i-make']),
+            page('about', ui.nav.about),
+            page('media-kit', ui.pages['media-kit']),
+            page('contact', ui.nav.contact),
+            { label: ui.footer.links.agents, href: LLMS_PATH }
+        ]
+    },
+    {
+        title: ui.footer.groups.customers,
+        links: [
+            page('support', ui.pages.support),
+            page('terms', ui.pages.terms),
+            { label: ui.footer.links.learningPaths, href: LEARNING_PATHS },
+            { label: ui.footer.links.store, href: CATALOG_STORE }
+        ]
+    },
+    {
+        title: ui.footer.groups.company,
+        links: [
+            page('legal', ui.pages.legal),
+            page('privacy', ui.pages.privacy),
+            page('accessibility', ui.pages.accessibility)
+        ]
+    },
+    {
+        title: ui.footer.groups.elsewhere,
+        links: [
+            { label: 'dsebastien.net', href: PROFILE.links.site },
+            { label: ui.footer.links.now, href: PROFILE.links.now },
+            { label: ui.footer.links.sponsor, href: profileById('github-sponsors').href }
+        ]
+    }
+]
+const readers = numberById('newsletter-readers')
+const hint = fill(ui.footer.newsletter.hint, { count: formatNumber(readers.value, lang) })
+const logoAlt = `${LEGAL.name}. ${PROFILE.slogan}`
+// The year of the build: each build writes it.
+const year = new Date().getUTCFullYear()
+---
+
+<footer class="site-footer">
+    <div class="wrap">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <img class="footer-logo only-dark" src="/images/developassion-logo-slogan-on-dark.svg" width="328" height="68" alt={logoAlt} lang="en" />
+                <img class="footer-logo only-light" src="/images/developassion-logo-slogan-on-light.svg" width="328" height="68" alt={logoAlt} lang="en" />
+                <p>{ui.footer.line}</p>
+                <form
+                    class="newsletter"
+                    action={NEWSLETTER_PAGE}
+                    method="get"
+                    data-newsletter
+                    {...Object.fromEntries(MESSAGE_KEYS.map((key) => [messageAttribute(key), ui.footer.newsletter[key]]))}
+                >
+                    <label for="newsletter-email">{ui.footer.newsletter.label}</label>
+                    <div class="row">
+                        <input
+                            class="field"
+                            id="newsletter-email"
+                            type="email"
+                            autocomplete="email"
+                            required
+                            placeholder={ui.footer.newsletter.placeholder}
+                            aria-describedby="newsletter-hint newsletter-status"
+                        />
+                        <button class="button" type="submit">{ui.footer.newsletter.button}</button>
+                    </div>
+                    <div class="newsletter-note" data-longest={longestMessage(ui.footer.newsletter)}>
+                        <p class="hint" id="newsletter-hint">{hint}</p>
+                        <p class="newsletter-status" id="newsletter-status" role="status" data-newsletter-status></p>
+                    </div>
+                </form>
+                <ul class="profiles" aria-label={ui.footer.profiles}>
+                    {
+                        PROFILES.filter((profile) => profile.footer && profile.icon !== undefined).map((profile) => (
+                            <li>
+                                <a class="footer-link" href={profile.href} aria-label={profile.name} title={profile.name} rel="me">
+                                    {profile.icon !== undefined && <Icon name={profile.icon} />}
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </div>
+            <nav class="footer-groups" aria-label={ui.footer.label}>
+                {
+                    groups.map((group) => (
+                        <div>
+                            <h2>{group.title}</h2>
+                            <ul>
+                                {group.links.map((link) => (
+                                    <li>
+                                        <a class="footer-link" href={link.href}>
+                                            {link.label}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </div>
+                    ))
+                }
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>© {year} {LEGAL.name} {LEGAL.form} · {LEGAL.vatNumber} · {LEGAL.office.city}, {LEGAL.office.country[lang]}</p>
+            <p><a class="footer-link" href={`mailto:${CONTACT.email}`} {...trackEvent('contact_email', pageId)}>{CONTACT.email}</a></p>
+        </div>
+    </div>
+</footer>
+<script>
+    import '../scripts/newsletter.ts'
+</script>

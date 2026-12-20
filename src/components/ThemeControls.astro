@@ -1,0 +1,37 @@
+---
+// The theme select and the mode button. The script of the header
+// (`src/scripts/controls.ts`) runs them; the labels come from the dictionary.
+// Without a script they do nothing, so they do not show (`data-needs-js`).
+import type { Lang } from '../i18n/lang.ts'
+import { UI } from '../i18n/ui.ts'
+import { DESIGNS } from '../lib/theme.ts'
+import Icon from './Icon.astro'
+
+interface Props {
+    lang: Lang
+    class?: string
+}
+
+const { lang, class: className } = Astro.props
+const labels = UI[lang].controls
+---
+
+<label class={className} data-needs-js>
+    <span class="sr-only">{labels.theme}</span>
+    <select class="design-select" data-design-switch>
+        {DESIGNS.map((design) => <option value={design.name}>{design.label}</option>)}
+    </select>
+</label>
+<button
+    class:list={['button-quiet', 'button-icon', className]}
+    type="button"
+    data-mode-switch
+    data-needs-js
+    data-to-light={labels.toLight}
+    data-to-dark={labels.toDark}
+    aria-label={labels.toLight}
+    title={labels.toLight}
+>
+    <Icon name="sun" />
+    <Icon name="moon" />
+</button>

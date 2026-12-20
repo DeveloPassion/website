@@ -1,0 +1,87 @@
+---
+// The header: the flower and the site name, the five entries of the
+// navigation, the support link, the language switcher, the theme controls,
+// the search button (the command palette comes in a later step) and the
+// phone menu below 76rem. Without a script, the links of the menu show under
+// the header row (`src/styles/components.css`).
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf, type PageId } from '../i18n/routes.ts'
+import { UI } from '../i18n/ui.ts'
+import { SITE_NAME } from '../site.ts'
+import Flower from './Flower.astro'
+import Icon from './Icon.astro'
+import LanguageSwitch from './LanguageSwitch.astro'
+import ThemeControls from './ThemeControls.astro'
+
+interface Props {
+    lang: Lang
+    current: PageId | undefined
+    alternates: Readonly<Record<Lang, string>>
+}
+
+const { lang, current, alternates } = Astro.props
+const ui = UI[lang]
+const NAV = ['work-with-me', 'services', 'what-i-make', 'about', 'contact'] as const
+const entries = NAV.map((id) => ({ id, label: ui.nav[id], href: pathOf(id, lang) }))
+const support = { label: ui.pages.support, href: pathOf('support', lang) }
+const here = (id: PageId): 'page' | undefined => (id === current ? 'page' : undefined)
+---
+
+<header class="site-header">
+    <div class="header-row">
+        <a class="brand" href={pathOf('home', lang)} aria-current={here('home')}>
+            <Flower />
+            <span class="display">{SITE_NAME}</span>
+        </a>
+        <nav class="nav" aria-label={ui.nav.label}>
+            <ul>
+                {
+                    entries.map((entry) => (
+                        <li>
+                            <a href={entry.href} aria-current={here(entry.id)}>
+                                {entry.label}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+        <div class="controls">
+            <a class="support-link desktop" href={support.href} aria-current={here('support')}>{support.label}</a>
+            <LanguageSwitch lang={lang} alternates={alternates} class="desktop" />
+            <ThemeControls lang={lang} class="desktop" />
+            {/* The name comes from the text: the label, then the shortcut that shows (WCAG 2.5.3, label in name). */}
+            <button class="button-quiet" type="button" data-palette-open title={ui.controls.search}>
+                <span class="sr-only">{`${ui.controls.search} `}</span>
+                <Icon name="search" />
+                <span class="kbd desktop" data-shortcut-apple={ui.controls.searchShortcutApple}>{ui.controls.searchShortcut}</span>
+            </button>
+            <button
+                class="button-quiet button-icon phone"
+                type="button"
+                data-menu-button
+                aria-expanded="false"
+                aria-controls="menu-panel"
+                aria-label={ui.controls.menu}
+            >
+                <Icon name="menu" />
+            </button>
+        </div>
+    </div>
+    <div class="menu-panel" id="menu-panel" data-menu-panel>
+        <nav aria-label={ui.controls.menu}>
+            {
+                entries.map((entry) => (
+                    <a class="menu-item" href={entry.href} aria-current={here(entry.id)}>
+                        {entry.label}
+                    </a>
+                ))
+            }
+            <a class="menu-item" href={support.href} aria-current={here('support')}>{support.label}</a>
+        </nav>
+        <div class="menu-tools">
+            <LanguageSwitch lang={lang} alternates={alternates} />
+            <ThemeControls lang={lang} />
+        </div>
+    </div>
+</header>

@@ -1,0 +1,69 @@
+---
+// Accessibility statement (section 3.11 of the site map): the target and its
+// scope, the known gaps, how to report a problem, and the dates of the
+// statement and of the last check (`src/data/policies.ts`).
+import { ACCESSIBILITY_COPY } from '../copy/accessibility.ts'
+import { CONTACT } from '../data/contact.ts'
+import { ACCESSIBILITY_STATEMENT } from '../data/policies.ts'
+import { formatDate, type Lang } from '../i18n/lang.ts'
+import Fill from './Fill.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = ACCESSIBILITY_COPY[lang]
+const mail = `mailto:${CONTACT.email}`
+const dates = {
+    statementDate: formatDate(ACCESSIBILITY_STATEMENT.written, lang, 'long'),
+    checkDate: formatDate(ACCESSIBILITY_STATEMENT.checked, lang, 'long')
+}
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="prose">
+            <h2 class="first">{copy.target.title}</h2>
+            <p>{copy.target.p1}</p>
+            <p>{copy.target.p2}</p>
+            <ul>
+                {copy.target.items.map((item) => <li>{item}</li>)}
+            </ul>
+
+            <h2>{copy.scope.title}</h2>
+            <p>{copy.scope.p1}</p>
+            <p>{copy.scope.p2}</p>
+            <p>{copy.scope.p3}</p>
+            <p>
+                <Fill text={copy.scope.p4}>
+                    <a slot="email" class="link" href={mail}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+
+            <h2>{copy.gaps.title}</h2>
+            <p>{copy.gaps.p1}</p>
+            <p>{copy.gaps.p2}</p>
+            <p>{copy.gaps.p3}</p>
+            <p>{copy.gaps.p4}</p>
+
+            <h2>{copy.report.title}</h2>
+            <p>
+                <Fill text={copy.report.p1}>
+                    <a slot="email" class="link" href={mail}>{CONTACT.email}</a>
+                </Fill>
+            </p>
+
+            <h2>{copy.statement.title}</h2>
+            <p><Fill text={copy.statement.p1} values={dates} /></p>
+        </div>
+    </div>
+</div>

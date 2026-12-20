@@ -1,0 +1,32 @@
+// Local run of the built site as a Cloudflare Worker with static assets and a
+// Worker script (`worker/worker.ts`). `bun run build`, then `bun run preview`.
+// This file has no account and no route on purpose. Its only deploy settings
+// turn off the public `workers.dev` address and the preview URLs, so that the
+// site has no second public copy: the custom domain is attached at the switch.
+{
+    "$schema": "./node_modules/wrangler/config-schema.json",
+    "name": "developassion-website",
+    "compatibility_date": "2026-11-26",
+    "workers_dev": false,
+    "preview_urls": false,
+    // The Worker: Markdown negotiation, `Link` headers, the moved paths, `/mcp`
+    // and the media types of the discovery files. It gives the rest back
+    // through the `ASSETS` binding.
+    "main": "./worker/worker.ts",
+    "assets": {
+        "directory": "./dist",
+        "binding": "ASSETS",
+        // `/about` answers with a redirect to `/about/`.
+        "html_handling": "auto-trailing-slash",
+        // An unknown path gets the nearest `404.html` (`/fr/404.html` under `/fr/`) with the status 404.
+        "not_found_handling": "404-page",
+        // The Worker sees the pages and the files for agents first. The files
+        // that the pages load go straight to the assets.
+        "run_worker_first": ["/*", "!/_astro/*", "!/images/*", "!/media-kit/*", "!/favicon.svg", "!/*.pdf"]
+    },
+    // The rate limit of `/mcp`: 60 requests in 60 seconds for each client
+    // address. `namespace_id` is a number chosen for the account, not a
+    // secret. It must differ from the ones of the other Workers of the
+    // account: two Workers with the same number share one count.
+    "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "620511387", "simple": { "limit": 60, "period": 60 } }]
+}

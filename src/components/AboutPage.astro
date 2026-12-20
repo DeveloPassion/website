@@ -1,0 +1,156 @@
+---
+// About (section 3.5 of the site map): the opening, the facts beside the
+// portrait, my story, what I'm good at, how I work with AI, the nine values,
+// one human paragraph, and the links to the full story and the now page.
+import { Image } from 'astro:assets'
+import portrait from '../assets/sebastien-dubois-portrait.jpg'
+import { ABOUT_COPY } from '../copy/about.ts'
+import { itemById } from '../data/catalog.ts'
+import { CONTACT } from '../data/contact.ts'
+import { LEGAL } from '../data/legal.ts'
+import { numberById, type NumberId } from '../data/numbers.ts'
+import { PROFILE } from '../data/profile.ts'
+import { valueLine, VALUES } from '../data/values.ts'
+import { formatDate, formatMonth, formatNumber, type Lang } from '../i18n/lang.ts'
+import { fill } from '../i18n/ui.ts'
+import Fill from './Fill.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = ABOUT_COPY[lang]
+/** A hand number in words: "more than 6,000" takes no plus sign. */
+const value = (id: NumberId): string => formatNumber(numberById(id).value, lang)
+const date = (id: NumberId): string => formatDate(numberById(id).checked, lang)
+const years = numberById('years-in-it').value
+const month = formatMonth(PROFILE.companyStart, lang)
+const english = lang === 'en' ? undefined : 'en'
+const book = (id: string): string => itemById(id).name
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead wide">{fill(copy.head.lead, { years })}</p>
+    </div>
+</section>
+
+<div class="section">
+    <div class="wrap about-layout">
+        <aside class="about-aside" aria-label={copy.facts.label}>
+            <div class="portrait">
+                <Image
+                    src={portrait}
+                    alt={PROFILE.portrait.alt[lang]}
+                    widths={[480, 720, 960]}
+                    sizes="(min-width: 60rem) 18rem, 14rem"
+                />
+            </div>
+            <dl class="facts">
+                <div class="dl-row">
+                    <dt>{copy.facts.company.term}</dt>
+                    <dd>{fill(copy.facts.company.value, { company: LEGAL.name, month })}</dd>
+                </div>
+                <div class="dl-row">
+                    <dt>{copy.facts.books.term}</dt>
+                    <dd>{fill(copy.facts.books.value, { n: value('books') })}</dd>
+                </div>
+                <div class="dl-row">
+                    <dt>{copy.facts.plugins.term}</dt>
+                    <dd>
+                        {fill(copy.facts.plugins.value, { n: value('obsidian-plugins') })}{' '}
+                        <span class="asof">{date('obsidian-plugins')}</span>
+                    </dd>
+                </div>
+                <div class="dl-row">
+                    <dt>{copy.facts.newsletter.term}</dt>
+                    <dd>
+                        {fill(copy.facts.newsletter.value, { n: value('newsletter-readers') })}{' '}
+                        <span class="asof">{date('newsletter-readers')}</span>
+                    </dd>
+                </div>
+            </dl>
+        </aside>
+
+        <div class="prose">
+            <h2 class="first">{copy.story.title}</h2>
+            <p>{fill(copy.story.p1, { years })}</p>
+            <p>
+                <Fill
+                    text={copy.story.p2}
+                    values={{
+                        month,
+                        readers: value('newsletter-readers'),
+                        owners: value('osk-owners'),
+                        members: value('knowii-members')
+                    }}
+                >
+                    <span slot="readersDate" class="asof">({date('newsletter-readers')})</span>
+                    <span slot="ownersDate" class="asof">({date('osk-owners')})</span>
+                    <span slot="membersDate" class="asof">({date('knowii-members')})</span>
+                </Fill>
+            </p>
+            <p>
+                <Fill text={copy.story.p3} values={{ plugins: value('obsidian-plugins') }}>
+                    <em slot="typescript" lang={english}>{book('learn-typescript')}</em>
+                    <em slot="devConcepts" lang={english}>{book('dev-concepts')}</em>
+                    <em slot="searchHandbook" lang={english}>{book('obsidian-search-handbook')}</em>
+                    <span slot="pluginsDate" class="asof">({date('obsidian-plugins')})</span>
+                </Fill>
+            </p>
+            <p>{copy.story.p4}</p>
+
+            <h2>{copy.strengths.title}</h2>
+            <ul>
+                {copy.strengths.items.map((item) => <li>{item}</li>)}
+            </ul>
+            <p>{copy.strengths.p1}</p>
+
+            <h2>{copy.ai.title}</h2>
+            <p>{copy.ai.p1}</p>
+            <p>{copy.ai.p2}</p>
+        </div>
+    </div>
+</div>
+
+<section class="band" aria-labelledby="values-title">
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">{copy.values.eyebrow}</span>
+            <h2 class="display" id="values-title">{copy.values.title}</h2>
+        </div>
+        <ul class="values nine">
+            {
+                VALUES.map((entry) => (
+                    <li>
+                        <strong>{entry.title[lang]}</strong>
+                        {valueLine(entry, lang)}
+                    </li>
+                ))
+            }
+        </ul>
+    </div>
+</section>
+
+<section class="section">
+    <div class="wrap">
+        <div class="prose">
+            <h2 class="first">{copy.outside.title}</h2>
+            <p>{copy.outside.p1}</p>
+            <p>
+                <Fill text={copy.outside.p2}>
+                    <a slot="about" class="link" href={PROFILE.links.about} hreflang={english}>{copy.outside.about}</a>
+                    <a slot="now" class="link" href={PROFILE.links.now} hreflang={english}>{copy.outside.now}</a>
+                </Fill>
+            </p>
+        </div>
+        <div class="cta-row spaced">
+            <p>{copy.cta.text}</p>
+            <a class="button mail" href={`mailto:${CONTACT.email}`}>{copy.cta.write}</a>
+            <a class="button-quiet" href={CONTACT.booking.href}>{copy.cta.book}</a>
+        </div>
+    </div>
+</section>

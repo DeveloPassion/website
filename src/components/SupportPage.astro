@@ -1,0 +1,73 @@
+---
+// The customer support page (section 3.8 of the site map): four entries
+// (my files, first steps, Knowii members, a person), the link to the customer
+// portal once it opens (nothing before), and the pages for an invoice
+// question.
+import { SUPPORT_COPY } from '../copy/support.ts'
+import { CONTACT } from '../data/contact.ts'
+import { openPortal, SUPPORT } from '../data/support.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+import { trackEvent } from '../lib/events.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = SUPPORT_COPY[lang]
+const portal = openPortal()
+---
+
+<section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display" id="page-title">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="grid cols-2">
+            {
+                SUPPORT.map((entry) => (
+                    <section class="card" aria-labelledby={`${entry.id}-title`}>
+                        <span class="tag">{entry.tag[lang]}</span>
+                        <h2 class="card-title" id={`${entry.id}-title`}>
+                            {entry.title[lang]}
+                        </h2>
+                        <p>{entry.text[lang]}</p>
+                        <p class="links">
+                            {entry.id === 'person' ? (
+                                <a href={`mailto:${CONTACT.email}`} {...trackEvent('contact_email', 'support')}>
+                                    {CONTACT.email}
+                                </a>
+                            ) : (
+                                entry.links.map((link) => (
+                                    <a class="arrow" href={link.href}>
+                                        {link.label[lang]}
+                                    </a>
+                                ))
+                            )}
+                        </p>
+                    </section>
+                ))
+            }
+        </div>
+
+        {
+            portal !== undefined && (
+                <p class="note portal-note">
+                    <a class="link" href={portal.href}>{portal.text[lang]}</a>
+                </p>
+            )
+        }
+
+        <div class="cta-row invoices">
+            <p>{copy.invoices.text}</p>
+            <a class="button-quiet" href={pathOf('terms', lang)}>{copy.invoices.terms}</a>
+            <a class="button-quiet" href={pathOf('legal', lang)}>{copy.invoices.legal}</a>
+        </div>
+    </div>
+</div>

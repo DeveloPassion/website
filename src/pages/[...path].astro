@@ -1,0 +1,63 @@
+---
+// Every page of the route table, in both languages (`src/i18n/routes.ts`).
+// The home page has its blocks; the other pages are placeholders until their
+// own step.
+import type { GetStaticPaths } from 'astro'
+import AboutPage from '../components/AboutPage.astro'
+import AccessibilityPage from '../components/AccessibilityPage.astro'
+import ContactPage from '../components/ContactPage.astro'
+import HomePage from '../components/HomePage.astro'
+import LegalPage from '../components/LegalPage.astro'
+import MediaKitPage from '../components/MediaKitPage.astro'
+import Placeholder from '../components/Placeholder.astro'
+import PrivacyPage from '../components/PrivacyPage.astro'
+import ServicesPage from '../components/ServicesPage.astro'
+import SupportPage from '../components/SupportPage.astro'
+import TermsPage from '../components/TermsPage.astro'
+import WhatIMakePage from '../components/WhatIMakePage.astro'
+import WorkWithMePage from '../components/WorkWithMePage.astro'
+import { PAGES_COPY } from '../copy/pages.ts'
+import { LANGS, type Lang } from '../i18n/lang.ts'
+import { ROUTES, type PageId } from '../i18n/routes.ts'
+import Base from '../layouts/Base.astro'
+
+export const getStaticPaths = (() =>
+    ROUTES.flatMap((route) =>
+        LANGS.map((lang) => {
+            const path = route[lang].replace(/^\/|\/$/gu, '')
+            return {
+                params: { path: path === '' ? undefined : path },
+                props: { page: route.id, lang, alternates: { en: route.en, fr: route.fr } }
+            }
+        })
+    )) satisfies GetStaticPaths
+
+interface Props {
+    page: PageId
+    lang: Lang
+    alternates: Readonly<Record<Lang, string>>
+}
+
+const { page, lang, alternates } = Astro.props
+const meta = PAGES_COPY[lang][page]
+/** The component of each page that has its blocks; the other pages are placeholders. */
+const PAGE_COMPONENTS: Partial<Record<PageId, typeof HomePage>> = {
+    home: HomePage,
+    'work-with-me': WorkWithMePage,
+    services: ServicesPage,
+    contact: ContactPage,
+    support: SupportPage,
+    'what-i-make': WhatIMakePage,
+    about: AboutPage,
+    'media-kit': MediaKitPage,
+    legal: LegalPage,
+    privacy: PrivacyPage,
+    accessibility: AccessibilityPage,
+    terms: TermsPage
+}
+const Page = PAGE_COMPONENTS[page]
+---
+
+<Base lang={lang} title={meta.title} description={meta.description} page={page} alternates={alternates}>
+    {Page === undefined ? <Placeholder lang={lang} page={page} /> : <Page lang={lang} />}
+</Base>

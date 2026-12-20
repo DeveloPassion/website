@@ -1,0 +1,5 @@
+[
+    { "id": "someone-else", "name": "Someone Else", "author": "Another Author", "description": "Not mine", "repo": "another/obsidian-else" },
+    { "id": "knowii-community", "name": "Knowii Community", "author": "Sébastien Dubois", "description": "Community", "repo": "knowii-oss/obsidian-knowii-community" },
+    { "id": "brand-new", "name": "Brand New", "author": "Sébastien Dubois", "description": "New", "repo": "dsebastien/obsidian-brand-new" }
+]

@@ -1,0 +1,12 @@
+{
+    "name": "developassion-website-deploy",
+    "private": true,
+    "description": "Wrangler alone, for the deploy job of the weekly rebuild. Its version must equal the one of the root package.json.",
+    "license": "MIT",
+    "dependencies": {
+        "wrangler": "4.166.0"
+    },
+    "overrides": {
+        "ws": "8.23.4"
+    }
+}

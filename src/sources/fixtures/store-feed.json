@@ -1,0 +1,33 @@
+{
+    "$schema": "https://store.dsebastien.net/products-light.schema.json",
+    "generatedAt": "2026-12-17T22:45:37.592Z",
+    "count": 3,
+    "products": [
+        {
+            "id": "starter-kit",
+            "name": "Starter Kit",
+            "shortDescription": "A kit",
+            "mainCategory": "kits-and-templates",
+            "priceTier": "standard",
+            "href": "https://store.dsebastien.net/product/starter-kit",
+            "pricing": { "currency": "EUR", "price": 99, "priceDisplay": "€99" }
+        },
+        {
+            "id": "volume-one",
+            "name": "Volume One",
+            "shortDescription": "A book",
+            "mainCategory": "dev-and-it",
+            "priceTier": "budget",
+            "href": "https://store.dsebastien.net/product/volume-one",
+            "pricing": { "currency": "EUR", "price": 9, "priceDisplay": "€9" }
+        },
+        {
+            "id": "free-guide",
+            "name": "Free Guide",
+            "shortDescription": "A guide",
+            "mainCategory": "free",
+            "priceTier": "free",
+            "href": "https://www.dsebastien.net/free-guide/"
+        }
+    ]
+}

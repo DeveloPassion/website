@@ -1,0 +1,93 @@
+/* Base rules of the approved mockups (documentation/design/mockups/site.css). */
+@layer base {
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+html {
+    background: var(--page-fill);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 100%;
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+    /* The header row and 1rem; the script of the header sets the height of a row on two lines. */
+    scroll-padding-top: calc(var(--header-block-size, 4rem) + 1rem);
+    scrollbar-gutter: stable;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.625;
+    font-size: 1.0625rem;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+    margin: 0;
+}
+ul,
+ol {
+    padding: 0;
+    list-style: none;
+}
+img,
+svg {
+    display: block;
+    max-width: 100%;
+}
+a {
+    color: inherit;
+    text-decoration: none;
+}
+button,
+select,
+summary {
+    cursor: pointer;
+    font: inherit;
+    color: inherit;
+}
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+[hidden] {
+    display: none !important;
+}
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+[data-theme='dark'] .only-light,
+[data-theme='light'] .only-dark {
+    display: none;
+}
+.skip-link {
+    position: absolute;
+    top: -100%;
+    left: 1rem;
+    z-index: 50;
+    padding: 0.5rem 1rem;
+    border-radius: var(--r-control);
+    background: var(--accent);
+    color: var(--on-accent);
+}
+.skip-link:focus {
+    top: 1rem;
+}
+}

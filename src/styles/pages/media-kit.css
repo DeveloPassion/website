@@ -1,0 +1,109 @@
+/*
+ * Media kit: the bio cards and their copy buttons, the portrait, the logo tiles.
+ * Ported from the approved mockups (`documentation/design/mockups/pages-a.css`
+ * and `pages-b.css`), with their inline styles turned into classes. Tokens only.
+ */
+@layer components {
+    /* ---------- Media kit ---------- */
+    .bio-card .bio-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-bottom: 1rem;
+    }
+    .bio-card .bio-text p {
+        margin-top: 0;
+        color: var(--text);
+        font-size: 1.0625rem;
+    }
+    .bio-card .bio-text p + p {
+        margin-top: 0.75rem;
+    }
+    /* The copy button keeps its width: both labels share one cell, one shows. */
+    .copy-button {
+        display: inline-grid;
+    }
+    .copy-button > span {
+        grid-area: 1 / 1;
+    }
+    .copy-button [data-label='copied'],
+    .copy-button[data-copied] [data-label='copy'] {
+        visibility: hidden;
+    }
+    .copy-button[data-copied] [data-label='copied'] {
+        visibility: visible;
+    }
+    .portrait-row {
+        display: grid;
+        gap: 1.5rem;
+        align-items: center;
+    }
+    @media (min-width: 48rem) {
+        .portrait-row {
+            grid-template-columns: 22rem 1fr;
+            gap: 2rem;
+        }
+    }
+    .portrait-row .portrait {
+        aspect-ratio: 3 / 2;
+    }
+    .portrait-row .portrait img {
+        object-position: center;
+    }
+    .portrait-row .actions {
+        margin-top: 1rem;
+    }
+    .logo-grid {
+        display: grid;
+        gap: 1.5rem;
+        grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    }
+    .logo-tile {
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: var(--shadow-card);
+    }
+    /* The preview carries its own data-theme: night for on-dark files, paper for on-light files. */
+    .logo-preview {
+        display: grid;
+        place-items: center;
+        height: 11rem;
+        padding: 1.5rem;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+    }
+    .logo-preview img {
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 8rem;
+    }
+    .logo-meta {
+        padding: 1rem 1.25rem;
+        font-size: 0.9375rem;
+    }
+    .logo-meta strong {
+        display: block;
+    }
+    .logo-meta span {
+        color: var(--muted);
+    }
+    .logo-meta .files {
+        display: flex;
+        gap: 1.5rem;
+        margin-top: 0.25rem;
+    }
+    .logo-meta .files a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+    }
+    .contact-list .dl-row:first-child {
+        border-top: 0;
+        padding-top: 0;
+    }
+}

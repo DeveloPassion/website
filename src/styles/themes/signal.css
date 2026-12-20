@@ -1,0 +1,122 @@
+/*
+ * The theme `signal`, the second theme: the Knowii magenta up front, a
+ * deeper slate, links in the brand pink, a magenta strip under the header,
+ * small mono section labels. Values only: the token contract is
+ * `../tokens.css`. A page shows it with `data-design='signal'` on its root
+ * (`src/lib/theme.ts`). Each block gives every variable of the matching block
+ * of `aurora.css` (the dark block also the shared ones), with the values of
+ * the approved mockups.
+ */
+
+:root[data-design='signal'] {
+    color-scheme: dark;
+    --theme-background: #1d2129;
+    --theme-surface: #262b35;
+    --theme-surface-elevated: #2f3542;
+    --theme-well: #171a21;
+    --theme-overlay: rgb(8 10 20 / 0.7);
+    --theme-primary: #f5f6f8;
+    --theme-muted: #b4b9c4;
+    --theme-secondary: #e5007d;
+    --theme-secondary-hover: #c7006c;
+    --theme-secondary-text: #ff3d9a;
+    --theme-on-secondary: #ffffff;
+    --theme-link: #ff6fb5;
+    --theme-link-decoration: #ff3d9a;
+    --theme-link-decoration-end: #ff3d9a;
+    --theme-link-hover: #ffa3d1;
+    --theme-nav-hover: #ff6fb5;
+    --theme-focus: #ff8cc6;
+    --theme-eyebrow: #ff6fb5;
+    --theme-glow: #2e2236;
+    --theme-brand: #3ecbcc;
+    --theme-slogan: #3ecbcc;
+    --theme-violet: #ff3d9a;
+    --theme-card-edge-hover: #e5007d;
+    --theme-network: #ff3d9a;
+    --theme-border: rgb(255 255 255 / 0.09);
+    --theme-border-strong: rgb(255 255 255 / 0.24);
+    --theme-field-border: rgb(255 255 255 / 0.4);
+    --theme-shadow-raised: 0 24px 60px -20px rgb(0 0 0 / 0.85);
+    --theme-shadow-card:
+        inset 0 1px 0 rgb(255 255 255 / 0.05), 0 2px 4px rgb(0 0 0 / 0.3),
+        0 10px 24px -10px rgb(0 0 0 / 0.6);
+    --theme-shadow-card-hover:
+        inset 0 1px 0 rgb(255 255 255 / 0.06), 0 14px 34px -10px rgb(229 0 125 / 0.55);
+    --theme-shadow-header: 0 10px 30px -16px rgb(0 0 0 / 0.8);
+    --theme-hero-glow-a: rgb(229 0 125 / 0.18);
+    --theme-hero-glow-b: rgb(229 0 125 / 0.12);
+
+    --theme-font-sans:
+        'Noto Sans Variable', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --theme-font-eyebrow: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    --theme-display-weight: 800;
+    --theme-display-tracking: -0.035em;
+    --theme-radius-control: 0.375rem;
+    --theme-radius-card: 0.625rem;
+    --theme-radius-pill: 0.375rem;
+    --theme-ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+    --theme-duration-quick: 120ms;
+    --theme-duration-sweep: 160ms;
+    --theme-duration-ambient: 0s;
+    --theme-link-line: underline;
+    --theme-link-fill: none;
+    --theme-link-fill-size: 0;
+    --theme-link-shadow-hover: 0 0 #0000;
+    --theme-page-fill: var(--theme-background);
+    --theme-band-fill:
+        radial-gradient(50rem 18rem at 100% 0%, var(--theme-glow), transparent 70%),
+        var(--theme-well);
+    --theme-card-fill: linear-gradient(
+        180deg,
+        var(--theme-surface-elevated),
+        var(--theme-surface) 3rem
+    );
+    --theme-card-pad: 1.5rem;
+    --theme-strip-height: 3px;
+    --theme-strip-fill: linear-gradient(
+        90deg,
+        var(--theme-secondary),
+        var(--theme-link),
+        var(--theme-secondary)
+    );
+    --theme-eyebrow-marker: 1.25rem;
+}
+
+:root[data-design='signal'][data-theme='light'] {
+    color-scheme: light;
+    --theme-background: #fbf6f9;
+    --theme-surface: #ffffff;
+    --theme-surface-elevated: #f7edf3;
+    --theme-well: #f1e5ed;
+    --theme-overlay: rgb(23 22 43 / 0.45);
+    --theme-primary: #1b1220;
+    --theme-muted: #5d5163;
+    --theme-secondary: #d10070;
+    --theme-secondary-hover: #ad005a;
+    --theme-secondary-text: #b8005f;
+    --theme-on-secondary: #ffffff;
+    --theme-link: #b8005f;
+    --theme-link-decoration: #d10070;
+    --theme-link-decoration-end: #d10070;
+    --theme-link-hover: #8a0047;
+    --theme-nav-hover: #b8005f;
+    --theme-focus: #b8005f;
+    --theme-eyebrow: #b8005f;
+    --theme-glow: #fbe0ee;
+    --theme-brand: #00787d;
+    --theme-slogan: #006b70;
+    --theme-violet: #d10070;
+    --theme-card-edge-hover: #d10070;
+    --theme-network: #d10070;
+    --theme-border: rgb(27 18 32 / 0.09);
+    --theme-border-strong: rgb(27 18 32 / 0.24);
+    --theme-field-border: rgb(27 18 32 / 0.52);
+    --theme-shadow-raised: 0 24px 60px -20px rgb(76 29 149 / 0.35);
+    --theme-shadow-card: 0 1px 2px rgb(27 18 32 / 0.06), 0 8px 20px -10px rgb(27 18 32 / 0.18);
+    --theme-shadow-card-hover:
+        0 1px 2px rgb(27 18 32 / 0.06), 0 14px 30px -10px rgb(209 0 112 / 0.35);
+    --theme-shadow-header: 0 8px 24px -16px rgb(76 29 149 / 0.35);
+    --theme-hero-glow-a: rgb(209 0 112 / 0.1);
+    --theme-hero-glow-b: rgb(209 0 112 / 0.08);
+}

@@ -1,0 +1,152 @@
+name: Weekly rebuild
+
+# Once a week, and on a manual start: builds the site with the live sources
+# (the store feed, the Obsidian community plugin list, GitHub, the notes
+# website), runs the checks and the tests of the built site, then deploys the
+# Worker with its assets in one `wrangler deploy`, only when the repository
+# variable WEEKLY_DEPLOY is `true`. When a source does not answer, or a check
+# fails, the job fails and nothing is deployed: the last good version stays
+# live. GitHub runs the schedule from the default branch only.
+#
+# Two jobs. `rebuild` installs the packages of the project, builds and checks,
+# and never sees the Cloudflare secrets. `deploy` gets the built site as an
+# artifact, installs only Wrangler from its own manifest and lockfile
+# (`tools/deploy/`, with no install script), and runs in the GitHub
+# environment `production`, from the default branch only. Only its last step
+# reads the secrets.
+on:
+    schedule:
+        # Mondays at 05:17 UTC.
+        - cron: '17 5 * * 1'
+    workflow_dispatch:
+
+permissions:
+    contents: read
+
+# One rebuild at a time; a new one waits for the running one.
+concurrency:
+    group: weekly-rebuild
+    cancel-in-progress: false
+
+env:
+    ASTRO_TELEMETRY_DISABLED: 1
+    # The analytics of the production build (README, section Analytics). Unset: no analytics.
+    ANALYTICS_ORIGIN: ${{ vars.ANALYTICS_ORIGIN }}
+    ANALYTICS_DOMAIN: ${{ vars.ANALYTICS_DOMAIN }}
+    ANALYTICS_SCRIPT_PATH: ${{ vars.ANALYTICS_SCRIPT_PATH }}
+    ANALYTICS_EVENT_PATH: ${{ vars.ANALYTICS_EVENT_PATH }}
+
+jobs:
+    rebuild:
+        runs-on: ubuntu-latest
+        timeout-minutes: 20
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version-file: package.json
+
+            # Astro and Wrangler have a `node` shebang.
+            - name: Setup Node
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Install
+              run: bun install --frozen-lockfile
+
+            # Fetches the sources once (`tools/sources.ts`), then builds. A source
+            # that does not answer or has a wrong shape stops the job here.
+            - name: Build with the live sources
+              run: bun run build
+              env:
+                  # The token of this job, for the one GitHub API request: the
+                  # anonymous rate limit is shared by the runners.
+                  GITHUB_TOKEN: ${{ github.token }}
+
+            # The checks and the tests run on the snapshot that the build just wrote.
+            - name: Type check
+              run: bun run tsc
+
+            - name: Astro check
+              run: bun run check
+
+            - name: Tests
+              run: bun run test
+
+            - name: Tests of the built site
+              run: bun run test:dist
+
+            # The built site and the snapshot it was built with: the Worker
+            # bundles the data files, which read that snapshot. `.well-known/`
+            # is hidden, hence `include-hidden-files`.
+            - name: Keep the built site for the deploy
+              if: ${{ vars.WEEKLY_DEPLOY == 'true' }}
+              uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: site
+                  path: |
+                      dist
+                      src/sources/snapshot.json
+                  include-hidden-files: true
+                  if-no-files-found: error
+                  retention-days: 3
+
+    deploy:
+        needs: rebuild
+        # From the default branch only. A scheduled run always is (and its event
+        # may carry no repository); a manual start may name another branch.
+        if: ${{ vars.WEEKLY_DEPLOY == 'true' && (github.event_name == 'schedule' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch)) }}
+        runs-on: ubuntu-latest
+        timeout-minutes: 10
+        # Created and protected by the owner (README, section Weekly rebuild).
+        environment: production
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+              with:
+                  persist-credentials: false
+
+            - name: Setup Bun
+              uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
+              with:
+                  bun-version-file: package.json
+
+            # Wrangler has a `node` shebang.
+            - name: Setup Node
+              uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+              with:
+                  node-version-file: .nvmrc
+
+            - name: Get the built site
+              uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+              with:
+                  name: site
+                  path: .
+
+            # Wrangler alone, from the lockfile of `tools/deploy/`: no package of
+            # the project, no install script, and no secret in this step. The
+            # platform binaries come as optional packages and need no script.
+            - name: Install Wrangler
+              working-directory: tools/deploy
+              run: bun install --frozen-lockfile --ignore-scripts
+
+            # The only step with the secrets.
+            - name: Deploy
+              env:
+                  CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+                  CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+              run: |
+                  if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+                      echo "::error::WEEKLY_DEPLOY is true, but the secret CLOUDFLARE_API_TOKEN or CLOUDFLARE_ACCOUNT_ID is missing. Nothing was deployed."
+                      exit 1
+                  fi
+                  # `--config` names the settings of the repository (main, assets, bindings) and
+                  # turns off the framework detection of Wrangler; `--keep-vars` keeps the
+                  # variables set in the dashboard.
+                  ./tools/deploy/node_modules/.bin/wrangler deploy --config wrangler.jsonc --keep-vars

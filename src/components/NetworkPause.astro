@@ -1,0 +1,33 @@
+---
+// The button that pauses the network behind the hero (WCAG 2.2.2), in a
+// corner of its section, after the actions of the hero in the tab order. Its
+// label names what a click does, as the mode button of the header; the labels
+// come from the dictionary through data attributes. The script of the network
+// (`src/background/network-layer.ts`) shows it: without the script nothing
+// moves, and when the reader asks for less motion the network is still, so
+// the button stays `hidden`. It sits in the quiet part of the network, so
+// that its edge keeps its contrast over the layer.
+import type { PauseLabels } from '../background/pause.ts'
+import Icon from './Icon.astro'
+
+interface Props {
+    labels: PauseLabels
+}
+
+const { labels } = Astro.props
+---
+
+<button
+    class="network-pause"
+    type="button"
+    hidden
+    data-network-pause
+    data-network-quiet
+    data-pause-label={labels.pause}
+    data-play-label={labels.play}
+    aria-label={labels.pause}
+    title={labels.pause}
+>
+    <Icon name="pause" />
+    <Icon name="play" />
+</button>

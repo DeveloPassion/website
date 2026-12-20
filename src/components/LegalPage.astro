@@ -1,0 +1,73 @@
+---
+// Legal (section 3.9 of the site map): who the company is, the email address,
+// and the links to the three other legal pages.
+import { LEGAL_COPY } from '../copy/legal.ts'
+import { CONTACT } from '../data/contact.ts'
+import { LEGAL } from '../data/legal.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = LEGAL_COPY[lang]
+const office = `${LEGAL.office.street}, ${LEGAL.office.postcode} ${LEGAL.office.city}, ${LEGAL.office.country[lang]}`
+// The court has its official French name: on the English page it says so.
+const french = lang === 'fr' ? undefined : 'fr'
+const links = [
+    { page: 'privacy', ...copy.more.privacy },
+    { page: 'terms', ...copy.more.terms },
+    { page: 'accessibility', ...copy.more.accessibility }
+] as const
+---
+
+<section class="page-head">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <div class="legal-grid">
+            <section aria-labelledby="identity-title">
+                <h2 class="sub" id="identity-title">{copy.identity.title}</h2>
+                <dl class="card identity">
+                    <div class="dl-row"><dt>{copy.identity.name}</dt><dd>{LEGAL.name} {LEGAL.form}</dd></div>
+                    <div class="dl-row"><dt>{copy.identity.form}</dt><dd>{LEGAL.formLong[lang]}</dd></div>
+                    <div class="dl-row"><dt>{copy.identity.office}</dt><dd>{office}</dd></div>
+                    <div class="dl-row"><dt>{copy.identity.companyNumber}</dt><dd>{LEGAL.companyNumber}</dd></div>
+                    <div class="dl-row"><dt>{copy.identity.vat}</dt><dd>{LEGAL.vatNumber}</dd></div>
+                    <div class="dl-row">
+                        <dt>{copy.identity.register}</dt>
+                        <dd>{LEGAL.register.name} <span lang={french}>{LEGAL.register.court}</span></dd>
+                    </div>
+                    <div class="dl-row">
+                        <dt>{copy.identity.email}</dt>
+                        <dd><a class="link" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></dd>
+                    </div>
+                </dl>
+            </section>
+
+            <section aria-labelledby="more-title">
+                <h2 class="sub" id="more-title">{copy.more.title}</h2>
+                <ul class="row-links">
+                    {
+                        links.map((link) => (
+                            <li>
+                                <a href={pathOf(link.page, lang)}>
+                                    <strong class="arrow">{link.title}</strong>
+                                    <span>{link.text}</span>
+                                </a>
+                            </li>
+                        ))
+                    }
+                </ul>
+            </section>
+        </div>
+    </div>
+</div>

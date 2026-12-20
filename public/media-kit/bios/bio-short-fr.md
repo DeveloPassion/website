@@ -1,0 +1,1 @@
+Sébastien Dubois est expert en IA et en gestion des connaissances, et architecte logiciel. Belge, il travaille dans l'informatique depuis 20 ans. En 2019, il a fondé DeveloPassion. Il a créé l'Obsidian Starter Kit, acheté par plus de 1 000 personnes, et la Knowii Community. Il a publié quatre livres, et sa newsletter compte plus de 6 000 lecteurs.
