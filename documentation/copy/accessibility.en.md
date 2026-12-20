@@ -3,8 +3,9 @@
 Page: `/accessibility/`. Mockup: `documentation/design/mockups/src/accessibility.html`. Same labels as `accessibility.fr.md`.
 
 > Notes for the developer
-> 1. Keep each `[NEED: ...]` marker until the owner gives the fact. Each marker is its own paragraph, as in the mockup.
-> 2. The page states a target. It must not state that the site conforms until a check says so.
+> 1. No `[NEED: ...]` marker is left. The new strings are paragraphs in the section of the marker that they replace.
+> 2. `{statementDate}` and `{checkDate}` come from the data of the site (today, both are 18 December 2026).
+> 3. The page states a target. It must not state that the site conforms.
 
 ## meta
 
@@ -32,12 +33,16 @@ Page: `/accessibility/`. Mockup: `documentation/design/mockups/src/accessibility
 - scope.title: What it covers
 - scope.p1: All the pages of developassion.be, in English and in French.
 - scope.p2: It does not cover the other sites that this site links to.
-- scope.need: [NEED: whether the two PDF files of the terms are accessible]
+- scope.p3: The two PDF files of the terms and conditions (older documents, in French) do not meet the target. They hold real text, but they have no structure tags and do not declare their language. A screen reader can read the words, but it can get the order or the voice wrong.
+- scope.p4: Do you need the terms in another format? Write to [sebastien@developassion.be](mailto:sebastien@developassion.be).
 
 ## gaps
 
 - gaps.title: Known gaps
-- gaps.need: [NEED: result of the checks before the launch]
+- gaps.p1: Before the launch, every page of the site and the two "not found" pages were checked in English and in French, in light and in dark mode, on a wide screen and on a phone screen.
+- gaps.p2: The checks used an automatic checker (axe-core 4.14.1, with the rules of WCAG 2.0, 2.1 and 2.2 at levels A and AA), Lighthouse, and scripts that test the keyboard, the size of the touch targets, a screen 320 px wide and reduced motion.
+- gaps.p3: These checks found four failures, and I fixed them. After the fixes, the automatic checker finds no violation on any page.
+- gaps.p4: No test with a screen reader was done yet. And an automatic check does not prove that a site fully conforms.
 
 ## report
 
@@ -47,4 +52,4 @@ Page: `/accessibility/`. Mockup: `documentation/design/mockups/src/accessibility
 ## statement
 
 - statement.title: About this statement
-- statement.need: [NEED: date of the statement and of the last check]
+- statement.p1: I wrote this statement on {statementDate}. The last check of the site was on {checkDate}.

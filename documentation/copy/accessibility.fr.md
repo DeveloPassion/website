@@ -3,9 +3,10 @@
 Page : `/fr/accessibilite/`. Maquette : `documentation/design/mockups/src/accessibility.html`. Mêmes libellés que `accessibility.en.md`.
 
 > Notes for the developer
-> 1. Keep each `[NEED: ...]` marker until the owner gives the fact. Each marker is its own paragraph, as in the mockup. The markers stay in English.
-> 2. The page states a target. It must not state that the site conforms until a check says so.
-> 3. The text uses plain spaces. The build applies French typography (narrow no-break space before `: ; ? !`).
+> 1. No `[NEED: ...]` marker is left. The new strings are paragraphs in the section of the marker that they replace.
+> 2. `{statementDate}` and `{checkDate}` come from the data of the site (today, both are 18 December 2026).
+> 3. The page states a target. It must not state that the site conforms.
+> 4. The text uses plain spaces. The build applies French typography (narrow no-break space before `: ; ? !`).
 
 ## meta
 
@@ -33,12 +34,16 @@ Page : `/fr/accessibilite/`. Maquette : `documentation/design/mockups/src/access
 - scope.title: Ce qu'elle couvre
 - scope.p1: Toutes les pages de developassion.be, en anglais et en français.
 - scope.p2: Elle ne couvre pas les autres sites vers lesquels ce site renvoie.
-- scope.need: [NEED: whether the two PDF files of the terms are accessible]
+- scope.p3: Les deux fichiers PDF des conditions générales (des documents plus anciens, en français) n'atteignent pas l'objectif. Ils contiennent du vrai texte, mais ils n'ont pas de balises de structure et ne déclarent pas leur langue. Un lecteur d'écran peut lire les mots, mais il peut se tromper d'ordre ou de voix.
+- scope.p4: Vous avez besoin des conditions générales dans un autre format ? Écrivez à [sebastien@developassion.be](mailto:sebastien@developassion.be).
 
 ## gaps
 
 - gaps.title: Problèmes connus
-- gaps.need: [NEED: result of the checks before the launch]
+- gaps.p1: Avant le lancement, toutes les pages du site et les deux pages « introuvable » ont été vérifiées en anglais et en français, en mode clair et en mode sombre, sur un grand écran et sur un écran de téléphone.
+- gaps.p2: Les vérifications ont utilisé un outil automatique (axe-core 4.14.1, avec les règles des WCAG 2.0, 2.1 et 2.2 aux niveaux A et AA), Lighthouse, et des scripts qui testent le clavier, la taille des zones tactiles, un écran de 320 px de large et la réduction des animations.
+- gaps.p3: Ces vérifications ont trouvé quatre erreurs, et je les ai corrigées. Depuis, l'outil automatique ne trouve plus aucune erreur, sur aucune page.
+- gaps.p4: Aucun test avec un lecteur d'écran n'a encore été fait. Et une vérification automatique ne prouve pas qu'un site est entièrement conforme.
 
 ## report
 
@@ -48,4 +53,4 @@ Page : `/fr/accessibilite/`. Maquette : `documentation/design/mockups/src/access
 ## statement
 
 - statement.title: À propos de cette déclaration
-- statement.need: [NEED: date of the statement and of the last check]
+- statement.p1: J'ai rédigé cette déclaration le {statementDate}. La dernière vérification du site date du {checkDate}.
