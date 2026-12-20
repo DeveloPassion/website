@@ -112,9 +112,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 6: Newsletter
 
 - family-6.title: Newsletter
-- family-6.count.value: 2 000+ (data)
-- family-6.count.label: lecteurs par e-mail
-- family-6.count.date: · 16 déc. 2026 (data)
+- family-6.count.value: 6 000+ (data)
+- family-6.count.label: lecteurs
+- family-6.count.date: · 20 déc. 2026 (data)
 - family-6.intro: J'y écris sur la gestion des connaissances, le travail intellectuel, l'IA et l'organisation personnelle. En anglais, et gratuitement.
 - item.newsletter: Lisez-la et abonnez-vous sur mon site principal, ou avec le formulaire en bas de cette page.
 - item.newsletter-linkedin: Les mêmes numéros, pour les lecteurs de LinkedIn.

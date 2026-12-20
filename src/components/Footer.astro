@@ -16,7 +16,7 @@ import { formatNumber, type Lang } from '../i18n/lang.ts'
 import { trackEvent, type EventPage } from '../lib/events.ts'
 import { pathOf, type PageId } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
-import { MESSAGE_KEYS, messageAttribute } from '../newsletter/form.ts'
+import { longestMessage, MESSAGE_KEYS, messageAttribute } from '../newsletter/form.ts'
 import { NEWSLETTER_PAGE } from '../newsletter/signup.ts'
 import Icon from './Icon.astro'
 
@@ -105,6 +105,7 @@ const year = new Date().getUTCFullYear()
                     <div class="newsletter-note">
                         <p class="hint" id="newsletter-hint">{hint}</p>
                         <p class="newsletter-status" id="newsletter-status" role="status" data-newsletter-status></p>
+                        <p class="newsletter-sizer" aria-hidden="true">{longestMessage(ui.footer.newsletter)}</p>
                     </div>
                 </form>
                 <ul class="profiles" aria-label={ui.footer.profiles}>

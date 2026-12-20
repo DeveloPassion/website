@@ -7,7 +7,7 @@ import { afterEach, describe, expect, test } from 'bun:test'
 import { Window } from 'happy-dom'
 import { LANGS, type Lang } from '../i18n/lang.ts'
 import { UI } from '../i18n/ui.ts'
-import { MESSAGE_KEYS, messageAttribute, messageKeyOf, startNewsletterForm, stateOf } from './form.ts'
+import { longestMessage, MESSAGE_KEYS, messageAttribute, messageKeyOf, startNewsletterForm, stateOf } from './form.ts'
 import type { SignupResult } from './signup.ts'
 
 const windows: Window[] = []
@@ -97,13 +97,15 @@ describe('the results and their states', () => {
         expect(messageKeyOf(result)).toBe(key)
     })
 
-    test('every message exists in both languages and is shorter than the hint, so the form keeps its height', () => {
+    test('every message exists in both languages, and the footer keeps the longest one to hold the height of the form', () => {
         for (const lang of LANGS) {
             const labels = UI[lang].footer.newsletter
+            const longest = longestMessage(labels)
             for (const key of MESSAGE_KEYS) {
                 expect(labels[key].length).toBeGreaterThan(0)
-                expect(labels[key].length).toBeLessThanOrEqual(labels.hint.length)
+                expect(labels[key].length).toBeLessThanOrEqual(longest.length)
             }
+            expect(MESSAGE_KEYS.map((key) => labels[key])).toContain(longest)
         }
     })
 })

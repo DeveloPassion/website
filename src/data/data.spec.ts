@@ -36,6 +36,16 @@ describe('data files', () => {
         expect(numberById('knowii-members')).toMatchObject({ value: 600, plus: true, checked: '2026-12-20', confirmed: true })
     })
 
+    test('the newsletter number counts the readers of every channel, confirmed on 2026-12-20', () => {
+        expect(numberById('newsletter-readers')).toMatchObject({
+            value: 6000,
+            plus: true,
+            label: { en: 'people read my newsletter', fr: 'personnes lisent ma newsletter' },
+            checked: '2026-12-20',
+            confirmed: true
+        })
+    })
+
     test('the support entry "files" links to the Gumroad library and to Knowii Learning Paths', () => {
         const files = SUPPORT.find((entry) => entry.id === 'files')
         expect(files?.confirmed).toBe(true)

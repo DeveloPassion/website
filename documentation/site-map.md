@@ -210,7 +210,7 @@ There is one page. There is no page for each product, site or plugin. Each famil
 | 3 | Courses | Obsidian Starter Course, Knowledge Management for Beginners, Knowii workshops, Knowii Learning Paths. | Store feed, `catalog` | From the feed. |
 | 4 | Books | TypeScript book, two Dev Concepts volumes, The Obsidian Search Handbook. | `catalog` | Count from `catalog`. |
 | 5 | Sites | Notes, concepts and tools websites, store, and the other live sites. | `catalog` | Notes and concepts counts computed from the sites when a source exists. |
-| 6 | Newsletter | The newsletter and its cross-posts. | `catalog` | Hand number with date (reach by email). |
+| 6 | Newsletter | The newsletter and its cross-posts. | `catalog` | Hand number with date (readers on every channel: email, LinkedIn, Medium, Substack and more). |
 | 7 | Community | Knowii Community, Knowii Platform when public, and the subreddit as an item on hold. | `catalog` | Hand number with date, if any. |
 | 8 | Plugins | Obsidian plugins listed on the community site, with the link to my community profile. | Obsidian community plugin list | Computed at build time. |
 | 9 | Open source | Selected public projects, GitHub Sponsors link, links to my GitHub profile, repositories page and the DeveloPassion and knowii-oss organisations. No generated list. | `catalog`, GitHub | Computed from GitHub. |

@@ -45,9 +45,9 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - stat-1.value: 20
 - stat-1.label: years in IT
 - stat-1.date: since 2006
-- stat-2.value: 2,000+ (data)
-- stat-2.label: people get my newsletter by email
-- stat-2.date: 16 Dec 2026 (data)
+- stat-2.value: 6,000+ (data)
+- stat-2.label: people read my newsletter
+- stat-2.date: 20 Dec 2026 (data)
 - stat-3.value: 1,000+ (data)
 - stat-3.label: people bought the Obsidian Starter Kit
 - stat-3.date: 18 Dec 2026 (data)
@@ -112,7 +112,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-5.count: 9 (data)
 - tile-6.title: Newsletter
 - tile-6.text: Knowledge management, AI and knowledge work.
-- tile-6.count: 2,000+ (data)
+- tile-6.count: 6,000+ (data)
 - tile-7.title: Community
 - tile-7.text: The Knowii Community.
 - tile-7.count: 600+ (data)

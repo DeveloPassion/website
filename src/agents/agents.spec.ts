@@ -6,6 +6,7 @@ import { SERVICES, type ServiceId } from '../data/services.ts'
 import { DEALS, FEATURE_FORMATS, type Line } from '../data/topics.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { ROUTES } from '../i18n/routes.ts'
+import { fill, UI } from '../i18n/ui.ts'
 import { SITE_ORIGIN } from '../site.ts'
 import { agentFiles } from '../integrations/agent-files.ts'
 import { aiCatalog, apiCatalog, MCP_VERSIONS, serverCard } from './discovery.ts'
@@ -125,6 +126,35 @@ describe('Markdown form of a page', () => {
         // No `{mark}` is left in the text.
         expect(en).not.toMatch(/\{\w+\}/u)
         expect(fr).not.toMatch(/\{\w+\}/u)
+    })
+
+    test('the newsletter number shows the readers of every channel, with no "by email"', () => {
+        const nnbsp = '\u202F'
+        const expected = {
+            en: {
+                home: ['**6,000+** people read my newsletter (20 Dec 2026)', '(6,000+): Knowledge management'],
+                about: ['**Newsletter**: More than 6,000 readers (20 Dec 2026)', 'more than 6,000 people read my newsletter (20 Dec 2026)'],
+                'what-i-make': ['**6,000+** readers (20 Dec 2026)'],
+                'work-with-me': ['**6,000+** newsletter readers, by email and on LinkedIn, Medium, Substack and more (20 Dec 2026)']
+            },
+            fr: {
+                home: [`**6${nnbsp}000+** personnes lisent ma newsletter (20 déc. 2026)`, `(6${nnbsp}000+): Gestion des connaissances`],
+                about: [`**Newsletter**: Plus de 6${nnbsp}000 lecteurs (20 déc. 2026)`, `plus de 6${nnbsp}000 personnes lisent ma newsletter (20 déc. 2026)`],
+                'what-i-make': [`**6${nnbsp}000+** lecteurs (20 déc. 2026)`],
+                'work-with-me': [`**6${nnbsp}000+** lecteurs de ma newsletter, par e-mail et sur LinkedIn, Medium, Substack et ailleurs (20 déc. 2026)`]
+            }
+        } as const
+        for (const lang of LANGS) {
+            for (const [page, lines] of Object.entries(expected[lang])) {
+                const markdown = pageMarkdown(page as keyof (typeof expected)['en'], lang)
+                for (const line of lines) {
+                    expect(markdown, `${page} (${lang})`).toContain(line)
+                }
+                expect(markdown, `${page} (${lang})`).not.toMatch(/(?:readers|newsletter) by email\b|reçoivent ma newsletter|lecteurs par e-mail|2(?:,|\u202F)000\+|than 2,000|[Pp]lus de 2\u202F000/u)
+            }
+        }
+        expect(fill(UI.en.footer.newsletter.hint, { count: '6,000' })).toBe('More than 6,000 people read it. No spam.')
+        expect(fill(UI.fr.footer.newsletter.hint, { count: `6${nnbsp}000` })).toBe(`Plus de 6${nnbsp}000 personnes la lisent. Pas de spam.`)
     })
 
     test('the Legal page gives the company details, the register with its court included', () => {

@@ -44,7 +44,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - footer.newsletter.label: Get my newsletter
 - footer.newsletter.placeholder: you@example.com
 - footer.newsletter.button: Subscribe
-- footer.newsletter.hint: More than 2,000 people get it by email. No spam.
+- footer.newsletter.hint: More than 6,000 people read it. No spam.
 - footer.newsletter.sending: Sending… (not in the mockup)
 - footer.newsletter.sent: Almost done: check your inbox to confirm. (not in the mockup)
 - footer.newsletter.already: You already get it. Thank you! (not in the mockup)

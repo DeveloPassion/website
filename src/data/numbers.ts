@@ -29,7 +29,7 @@ export type NumberSource = 'obsidian-community' | 'github' | 'notes-website' | '
 export interface HandNumber {
     readonly id: NumberId
     readonly value: number
-    /** `true` when the number is a floor: "2,000+". */
+    /** `true` when the number is a floor: "6,000+". */
     readonly plus: boolean
     readonly label: Text
     readonly checked: string
@@ -89,13 +89,14 @@ export const NUMBERS: readonly HandNumber[] = [
     },
     {
         id: 'newsletter-readers',
-        value: 2000,
+        // The readers of every channel: email, LinkedIn, Medium, Substack and more.
+        value: 6000,
         plus: true,
         label: {
-            en: 'people get my newsletter by email',
-            fr: 'personnes reçoivent ma newsletter par e-mail'
+            en: 'people read my newsletter',
+            fr: 'personnes lisent ma newsletter'
         },
-        checked: '2026-12-16',
+        checked: '2026-12-20',
         confirmed: true
     },
     {

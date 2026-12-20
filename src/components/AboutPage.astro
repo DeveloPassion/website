@@ -21,7 +21,7 @@ interface Props {
 
 const { lang } = Astro.props
 const copy = ABOUT_COPY[lang]
-/** A hand number in words: "more than 2,000" takes no plus sign. */
+/** A hand number in words: "more than 6,000" takes no plus sign. */
 const value = (id: NumberId): string => formatNumber(numberById(id).value, lang)
 const date = (id: NumberId): string => formatDate(numberById(id).checked, lang)
 const years = numberById('years-in-it').value
