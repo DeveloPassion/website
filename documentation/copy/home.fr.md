@@ -52,7 +52,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - stat-3.label: personnes ont acheté l'Obsidian Starter Kit
 - stat-3.date: 18 déc. 2026 (data)
 - stat-4.value: 600+ (data)
-- stat-4.label: membres de la Knowii Community
+- stat-4.label: membres dans la communauté Knowii
 - stat-4.date: 20 déc. 2026 (data)
 - stat-5.value: 22 (data)
 - stat-5.label: plugins Obsidian sur le site de la communauté

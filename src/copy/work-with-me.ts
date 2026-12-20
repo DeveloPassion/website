@@ -112,7 +112,7 @@ const fr: WorkWithMeCopy = {
         reachTitle: 'Le public que vous touchez',
         stats: {
             newsletter: 'lecteurs de ma newsletter, par e-mail et sur LinkedIn, Medium, Substack et ailleurs',
-            members: 'membres de la Knowii Community',
+            members: 'membres dans la communauté Knowii',
             notesValue: '{publicNotes}',
             notes: 'notes publiques sur notes.dsebastien.net',
             notesDate: 'recalculé à chaque mise à jour du site'

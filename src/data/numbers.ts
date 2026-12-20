@@ -116,7 +116,7 @@ export const NUMBERS: readonly HandNumber[] = [
         plus: true,
         label: {
             en: 'members in the Knowii Community',
-            fr: 'membres de la Knowii Community'
+            fr: 'membres dans la communauté Knowii'
         },
         checked: '2026-12-20',
         confirmed: true

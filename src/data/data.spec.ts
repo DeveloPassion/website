@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { SNAPSHOT } from '../sources/snapshot.ts'
 import { catalogEntries, FAMILIES, ITEMS, itemCount, sourceProblems } from './catalog.ts'
 import { DATA, DATA_FILES } from './check.ts'
+import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
 import { paragraphs } from '../lib/media-kit-files.ts'
 import { TEXT_FILES } from './media-kit.ts'
 import { HOME_BAND, NUMBER_MARKS, NUMBERS, numberById, numberText, roundedForms } from './numbers.ts'
@@ -34,6 +35,12 @@ describe('data files', () => {
             confirmed: true
         })
         expect(numberById('knowii-members')).toMatchObject({ value: 600, plus: true, checked: '2026-12-20', confirmed: true })
+    })
+
+    test('the French label of the Knowii number is the owner\'s: "membres dans la communauté Knowii"', () => {
+        expect(numberById('knowii-members').label).toEqual({ en: 'members in the Knowii Community', fr: 'membres dans la communauté Knowii' })
+        expect(WORK_WITH_ME_COPY.fr.sponsor.stats.members).toBe('membres dans la communauté Knowii')
+        expect(WORK_WITH_ME_COPY.en.sponsor.stats.members).toBe('Knowii Community members')
     })
 
     test('the newsletter number counts the readers of every channel, confirmed on 2026-12-20', () => {
