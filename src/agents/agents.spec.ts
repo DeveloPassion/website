@@ -148,10 +148,10 @@ describe('Markdown form of a page', () => {
         )
         expect(en).toContain('- Take back your consent at any time\n')
         expect(en).toContain('contact the Belgian [Data Protection Authority](https://www.dataprotectionauthority.be/).')
-        expect(en).toContain('Last update: 20 Dec 2026.')
+        expect(en).toContain('Last update: 20 December 2026.')
         expect(fr).toContain("adressez-vous à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/), en Belgique.")
         expect(fr).toContain('[politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/)')
-        expect(fr).toContain('Dernière mise à jour\u202F: 20 déc. 2026.')
+        expect(fr).toContain('Dernière mise à jour\u202F: 20 décembre 2026.')
         for (const markdown of [en, fr]) {
             expect(markdown).not.toMatch(/\{\w+\}/u)
             expect(markdown).not.toContain('NEED')
@@ -166,8 +166,8 @@ describe('Markdown form of a page', () => {
         expect(en).toContain('Do you need the terms in another format? Write to [sebastien@developassion.be](mailto:sebastien@developassion.be).')
         expect(en).toContain('## Known gaps\n\nBefore the launch, every page of the site')
         expect(en).toContain('No test with a screen reader was done yet.')
-        expect(en).toContain('I wrote this statement on 18 Dec 2026. The last check of the site was on 18 Dec 2026.')
-        expect(fr).toContain("J'ai rédigé cette déclaration le 18 déc. 2026. La dernière vérification du site date du 18 déc. 2026.")
+        expect(en).toContain('I wrote this statement on 18 December 2026. The last check of the site was on 18 December 2026.')
+        expect(fr).toContain("J'ai rédigé cette déclaration le 18 décembre 2026. La dernière vérification du site date du 18 décembre 2026.")
         expect(fr).toContain('les deux pages «\u00A0introuvable\u00A0»')
         for (const markdown of [en, fr]) {
             expect(markdown).not.toMatch(/\{\w+\}/u)

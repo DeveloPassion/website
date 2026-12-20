@@ -16,8 +16,8 @@ const { lang } = Astro.props
 const copy = ACCESSIBILITY_COPY[lang]
 const mail = `mailto:${CONTACT.email}`
 const dates = {
-    statementDate: formatDate(ACCESSIBILITY_STATEMENT.written, lang),
-    checkDate: formatDate(ACCESSIBILITY_STATEMENT.checked, lang)
+    statementDate: formatDate(ACCESSIBILITY_STATEMENT.written, lang, 'long'),
+    checkDate: formatDate(ACCESSIBILITY_STATEMENT.checked, lang, 'long')
 }
 ---
 

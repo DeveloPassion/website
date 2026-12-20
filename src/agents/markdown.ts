@@ -506,7 +506,7 @@ function privacy(lang: Lang): string {
             fillMd(copy.rights.p3, { authority: link(copy.rights.authority, PRIVACY_POLICY.authority[lang]) })
         ]),
         section(2, copy.changes.title, [
-            fillMd(copy.changes.p1, { updated: text(formatDate(PRIVACY_POLICY.updated, lang)) }),
+            fillMd(copy.changes.p1, { updated: text(formatDate(PRIVACY_POLICY.updated, lang, 'long')) }),
             text(copy.changes.p2)
         ])
     ])
@@ -524,8 +524,8 @@ function accessibility(lang: Lang): string {
         section(2, copy.report.title, [fillMd(copy.report.p1, { email })]),
         section(2, copy.statement.title, [
             fillMd(copy.statement.p1, {
-                statementDate: text(formatDate(ACCESSIBILITY_STATEMENT.written, lang)),
-                checkDate: text(formatDate(ACCESSIBILITY_STATEMENT.checked, lang))
+                statementDate: text(formatDate(ACCESSIBILITY_STATEMENT.written, lang, 'long')),
+                checkDate: text(formatDate(ACCESSIBILITY_STATEMENT.checked, lang, 'long'))
             })
         ])
     ])
