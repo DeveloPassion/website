@@ -27,7 +27,7 @@ Run before each push: `bun run tsc`, `bun run check`, `bun run test`, `bun run b
 
 ## Rules
 
-1. **Never push to `master`.** A push to `master` still deploys the old site until the switch to Cloudflare. Work on a branch.
+1. **Never push to `main` directly.** `main` is the default branch and the live site: the weekly rebuild deploys from it. Work on a ticket branch, and merge it after its checks.
 2. **Tokens only.** Components read the tokens of `src/styles/tokens.css` (CSS names such as `var(--surface)`). No raw colour, no `--theme-*` variable outside `src/styles/themes/`. `src/styles/design.spec.ts` checks it, and checks the contrast (WCAG 2.2 AA) of both themes in both modes.
 3. **Data files are the single source.** Names, links and numbers come from `src/data/`. No page repeats them by hand. A number that only the owner knows has the date of its last check, and the page shows that date.
 4. **Both languages are required.** Each text of a data file is `{ en, fr }`. The build stops when a language is missing, except for catalog lines, which show the English line marked as English and print a warning. The copy of each page has the same keys in both languages: the compiler and the tests check it.
