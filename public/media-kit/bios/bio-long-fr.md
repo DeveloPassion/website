@@ -1,4 +1,4 @@
-Sébastien Dubois est expert en IA et en gestion des connaissances, et architecte logiciel. Il vit en Belgique et travaille dans l'informatique depuis 20 ans, comme développeur, responsable technique, architecte, chef d'équipe et expert en sécurité informatique. Il écrit du code depuis plus de 30 ans.
+Sébastien Dubois est expert en IA, expert en gestion des connaissances et architecte logiciel. Il vit en Belgique et travaille dans l'informatique depuis 20 ans, comme développeur, responsable technique, architecte, chef d'équipe et expert en sécurité informatique. Il écrit du code depuis plus de 30 ans.
 
 En janvier 2019, il a fondé DeveloPassion. Depuis 2020, il aide les gens à sortir de la surcharge d'information avec des systèmes de gestion des connaissances qui fonctionnent, et aujourd'hui, l'essentiel de son travail porte sur l'IA.
 
