@@ -33,6 +33,7 @@
     --theme-slogan: #3ecbcc;
     --theme-violet: #ff3d9a;
     --theme-card-edge-hover: #e5007d;
+    --theme-network: #ff3d9a;
     --theme-border: rgb(255 255 255 / 0.09);
     --theme-border-strong: rgb(255 255 255 / 0.24);
     --theme-field-border: rgb(255 255 255 / 0.4);
@@ -107,6 +108,7 @@
     --theme-slogan: #006b70;
     --theme-violet: #d10070;
     --theme-card-edge-hover: #d10070;
+    --theme-network: #d10070;
     --theme-border: rgb(27 18 32 / 0.09);
     --theme-border-strong: rgb(27 18 32 / 0.24);
     --theme-field-border: rgb(27 18 32 / 0.52);
