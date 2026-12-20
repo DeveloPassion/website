@@ -16,7 +16,11 @@ const en = {
         lead: 'DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.',
         primary: 'Work with me',
         secondary: 'See what I make',
-        since: 'since {month}'
+        since: 'since {month}',
+        animation: {
+            pause: 'Pause the animation',
+            play: 'Play the animation'
+        }
     },
     doors: {
         eyebrow: 'Work with me',
@@ -69,7 +73,11 @@ const fr: HomeCopy = {
         lead: "DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.",
         primary: 'Travailler avec moi',
         secondary: 'Voir ce que je crée',
-        since: 'depuis {month}'
+        since: 'depuis {month}',
+        animation: {
+            pause: "Mettre l'animation en pause",
+            play: "Relancer l'animation"
+        }
     },
     doors: {
         eyebrow: 'Travailler avec moi',

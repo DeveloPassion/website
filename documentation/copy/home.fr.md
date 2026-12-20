@@ -20,6 +20,8 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - hero.portrait.alt: Portrait de Sébastien Dubois
 - hero.badge.name: Sébastien Dubois
 - hero.badge.role: Fondateur de DeveloPassion
+- hero.animation.pause: Mettre l'animation en pause (not in the mockup)
+- hero.animation.play: Relancer l'animation (not in the mockup)
 
 ## Doors
 

@@ -19,7 +19,7 @@ function recordingContext(): Context & { log: string[] } {
         beginPath: () => undefined,
         moveTo: () => undefined,
         lineTo: () => undefined,
-        arc: () => undefined,
+        arc: (x: number, y: number) => log.push(`arc ${x.toFixed(3)} ${y.toFixed(3)}`),
         rect: () => undefined,
         fill: () => log.push(`fill ${context.globalCompositeOperation}`),
         stroke: () => log.push('stroke')
@@ -33,16 +33,18 @@ interface FakePage {
     reduce: (value: boolean) => void
     hide: (value: boolean) => void
     scroll: (onScreen: boolean) => void
+    pause: (value: boolean) => void
     frame: (now: number) => void
     requested: () => number
     /** The number of reads of the color and the mode of the theme. */
     themeReads: () => number
 }
 
-function fakePage(reducedMotion: boolean): FakePage {
+function fakePage(reducedMotion: boolean, pausedAtStart = false): FakePage {
     let reduced = reducedMotion
     let hidden = false
-    const listeners: Record<string, (() => void)[]> = { motion: [], visibility: [] }
+    let paused = pausedAtStart
+    const listeners: Record<string, (() => void)[]> = { motion: [], visibility: [], pause: [] }
     let screen: (onScreen: boolean) => void = () => undefined
     let pending: ((now: number) => void) | undefined
     let requested = 0
@@ -58,6 +60,8 @@ function fakePage(reducedMotion: boolean): FakePage {
         },
         onResize: () => undefined,
         onModeChange: () => undefined,
+        paused: () => paused,
+        onPauseChange: (listener) => listeners['pause']?.push(listener),
         requestFrame: (callback) => {
             pending = callback
             requested++
@@ -93,6 +97,10 @@ function fakePage(reducedMotion: boolean): FakePage {
         },
         scroll: (onScreen) => {
             screen(onScreen)
+        },
+        pause: (value) => {
+            paused = value
+            for (const listener of listeners['pause'] ?? []) listener()
         },
         frame: (now) => {
             const callback = pending
@@ -143,6 +151,56 @@ describe('the layer', () => {
         expect(layer.running()).toBe(true)
     })
 
+    test('pauses on the current frame, asks for no frame while paused, and plays on from there', () => {
+        const page = fakePage(false)
+        const layer = startLayer(page.environment)
+        runFor(page, 0, 2_000)
+        page.context.log.length = 0
+        page.frame(2_080)
+        const lastFrame = [...page.context.log]
+        const frames = layer.frames()
+        const requested = page.requested()
+        page.pause(true)
+        expect(layer.running()).toBe(false)
+        runFor(page, 2_120, 2_000)
+        expect(page.requested()).toBe(requested)
+        expect(layer.frames()).toBe(frames)
+        page.pause(false)
+        expect(layer.running()).toBe(true)
+        // The first frame after the pause is the frame of the pause: no jump.
+        page.context.log.length = 0
+        page.frame(9_000)
+        expect(arcs(page.context.log)).toEqual(arcs(lastFrame))
+        page.frame(9_040)
+        expect(arcs(page.context.log.slice(lastFrame.length))).not.toEqual(arcs(lastFrame))
+    })
+
+    test('stays paused when the page shows again or the layer comes back on screen', () => {
+        const page = fakePage(false)
+        const layer = startLayer(page.environment)
+        page.pause(true)
+        page.hide(true)
+        page.hide(false)
+        page.scroll(false)
+        page.scroll(true)
+        expect(layer.running()).toBe(false)
+    })
+
+    test('starts paused with one still frame of the whole network, then plays without a fade', () => {
+        const page = fakePage(false, true)
+        const layer = startLayer(page.environment)
+        expect(layer.running()).toBe(false)
+        expect(page.requested()).toBe(0)
+        expect(marks(page.context.log)).toBeGreaterThan(0)
+        const still = [...page.context.log]
+        page.pause(false)
+        expect(layer.running()).toBe(true)
+        page.context.log.length = 0
+        page.frame(1_000)
+        // The network at rest, at full strength: the same nodes as the still frame.
+        expect(arcs(page.context.log)).toEqual(arcs(still))
+    })
+
     test('skips a frame that comes before the frame rate cap', () => {
         const page = fakePage(false)
         const layer = startLayer(page.environment)
@@ -158,6 +216,11 @@ describe('the layer', () => {
 /** The calls that draw a node or a link, not the quiet steps. */
 function marks(log: readonly string[]): number {
     return log.filter((call) => call === 'stroke' || call === 'fill source-over').length
+}
+
+/** The nodes that a frame draws, without the moving signal. */
+function arcs(log: readonly string[]): string[] {
+    return log.filter((call) => call.startsWith('arc '))
 }
 
 /** Runs the frames of the fake page for this time, 40 ms apart. */
