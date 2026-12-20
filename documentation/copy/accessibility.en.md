@@ -4,7 +4,7 @@ Page: `/accessibility/`. Mockup: `documentation/design/mockups/src/accessibility
 
 > Notes for the developer
 > 1. No `[NEED: ...]` marker is left. The new strings are paragraphs in the section of the marker that they replace.
-> 2. `{statementDate}` and `{checkDate}` come from the data of the site (today, both are 18 December 2026).
+> 2. `{statementDate}` and `{checkDate}` come from the data of the site (today, both are 18 December 2026). They show with the full month: "18 December 2026" in English, "18 décembre 2026" in French ("1er décembre 2026" on the first day of a month).
 > 3. The page states a target. It must not state that the site conforms.
 
 ## meta

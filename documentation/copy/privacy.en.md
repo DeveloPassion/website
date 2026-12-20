@@ -4,7 +4,7 @@ Page: `/privacy/`. Mockup: `documentation/design/mockups/src/privacy.html`. Same
 
 > Notes for the developer
 > 1. No `[NEED: ...]` marker is left. The new strings are paragraphs or list items in the section of the marker that they replace.
-> 2. `{updated}` is the date of the last update of the policy. It comes from the data of the site and changes only when the text of the policy changes, not at a rebuild.
+> 2. `{updated}` is the date of the last update of the policy. It comes from the data of the site and changes only when the text of the policy changes, not at a rebuild. It shows with the full month: "20 December 2026" in English, "20 décembre 2026" in French ("1er décembre 2026" on the first day of a month).
 > 3. A `*.link` line holds the text of the link in the line above it.
 > 4. The mockup line "Draft structure. The text waits for the review of the real data flows. Each [NEED: ...] marker is a fact to fill in before the launch." is a review note, not page copy. It stays off the live page.
 

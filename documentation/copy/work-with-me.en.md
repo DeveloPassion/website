@@ -34,12 +34,12 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - feature.topic-7: Knowledge sharing, documentation and systems thinking at work
 - feature.topic-8: Zen productivity: clarity and focus with simple systems, without burnout
 - feature.formats.title: Formats
-- feature.format-1: Podcast (not confirmed yet)
-- feature.format-2: Interview (not confirmed yet)
-- feature.format-3: Guest article (not confirmed yet)
-- feature.format-4: Talk (not confirmed yet)
-- feature.format-5: Workshop (not confirmed yet)
-- feature.format-6: In English or in French (not confirmed yet)
+- feature.format-1: Podcast
+- feature.format-2: Interview
+- feature.format-3: Guest article
+- feature.format-4: Talk
+- feature.format-5: Workshop
+- feature.format-6: In English or in French
 - feature.media-kit.title: Media kit
 - feature.media-kit.text: My short and long bios, my portrait and the logos, in English and in French. Take what you need without waiting for my reply.
 - feature.media-kit.link: Open the media kit
@@ -64,9 +64,9 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - sponsor.stat-3.date: computed at each build
 - sponsor.reach.text: My readers care about knowledge management, Obsidian, AI and knowledge work.
 - sponsor.deals.title: Deals I accept
-- sponsor.deal-1: A discount or a perk for the paid Knowii members, in exchange for something (not confirmed yet)
-- sponsor.deal-2: A sponsored slot in my newsletter (not confirmed yet)
-- sponsor.deal-3: Support for my open source work, through GitHub Sponsors (not confirmed yet)
+- sponsor.deal-1: A discount or a perk for the paid Knowii members, in exchange for something
+- sponsor.deal-2: A sponsored slot in my newsletter
+- sponsor.deal-3: Support for my open source work, through GitHub Sponsors
 - sponsor.note: No price list here. Tell me what you have in mind, and I'll tell you what fits.
 - sponsor.cta.text: Have a deal in mind?
 - sponsor.cta.email: Write to me

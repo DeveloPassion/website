@@ -34,14 +34,22 @@ export function formatNumber(value: number, lang: Lang, plus = false): string {
     return new Intl.NumberFormat(LOCALE[lang]).format(value) + (plus ? '+' : '')
 }
 
-/** A date (`YYYY-MM-DD`) in the short format of a language: "16 Dec 2026", "16 déc. 2026". */
-export function formatDate(date: string, lang: Lang): string {
-    return new Intl.DateTimeFormat(LOCALE[lang], {
+/**
+ * A date (`YYYY-MM-DD`) in the format of a language. The short month is the
+ * default, for the dates beside the numbers: "16 Dec 2026", "16 déc. 2026".
+ * The long month is for the dates of a text, such as the policies:
+ * "16 December 2026", "16 décembre 2026", and "1er décembre 2026" on the first
+ * day of a month in French.
+ */
+export function formatDate(date: string, lang: Lang, month: 'short' | 'long' = 'short'): string {
+    const parts = new Intl.DateTimeFormat(LOCALE[lang], {
         day: 'numeric',
-        month: 'short',
+        month,
         year: 'numeric',
         timeZone: 'UTC'
-    }).format(new Date(`${date}T00:00:00Z`))
+    }).formatToParts(new Date(`${date}T00:00:00Z`))
+    const firstDay = month === 'long' && lang === 'fr'
+    return parts.map((part) => (firstDay && part.type === 'day' && part.value === '1' ? '1er' : part.value)).join('')
 }
 
 /** A month (`YYYY-MM`) in words: "January 2019", "janvier 2019". */

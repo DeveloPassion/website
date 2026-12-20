@@ -102,7 +102,7 @@ const english = lang === 'en' ? undefined : 'en'
             </p>
 
             <h2>{copy.changes.title}</h2>
-            <p><Fill text={copy.changes.p1} values={{ updated: formatDate(PRIVACY_POLICY.updated, lang) }} /></p>
+            <p><Fill text={copy.changes.p1} values={{ updated: formatDate(PRIVACY_POLICY.updated, lang, 'long') }} /></p>
             <p>{copy.changes.p2}</p>
         </div>
     </div>

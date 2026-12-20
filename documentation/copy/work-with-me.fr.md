@@ -34,12 +34,12 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - feature.topic-7: Le partage des connaissances, la documentation et la pensée systémique au travail
 - feature.topic-8: La productivité zen, pour gagner en clarté et en concentration avec des systèmes simples, sans s'épuiser
 - feature.formats.title: Formats
-- feature.format-1: Podcast (not confirmed yet)
-- feature.format-2: Interview (not confirmed yet)
-- feature.format-3: Article invité (not confirmed yet)
-- feature.format-4: Conférence (not confirmed yet)
-- feature.format-5: Atelier (not confirmed yet)
-- feature.format-6: En anglais ou en français (not confirmed yet)
+- feature.format-1: Podcast
+- feature.format-2: Interview
+- feature.format-3: Article invité
+- feature.format-4: Conférence
+- feature.format-5: Atelier
+- feature.format-6: En anglais ou en français
 - feature.media-kit.title: Kit presse
 - feature.media-kit.text: Ma bio courte et ma bio longue, mon portrait et les logos, en anglais et en français. Servez-vous sans attendre ma réponse.
 - feature.media-kit.link: Ouvrir le kit presse
@@ -64,9 +64,9 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - sponsor.stat-3.date: recalculé à chaque mise à jour du site
 - sponsor.reach.text: Mes lecteurs s'intéressent à la gestion des connaissances, à Obsidian, à l'IA et au travail intellectuel.
 - sponsor.deals.title: Les partenariats que j'accepte
-- sponsor.deal-1: Une réduction ou un avantage pour les membres payants de Knowii, en échange d'une contrepartie (not confirmed yet)
-- sponsor.deal-2: Un emplacement sponsorisé dans ma newsletter (not confirmed yet)
-- sponsor.deal-3: Un soutien à mon travail open source, via GitHub Sponsors (not confirmed yet)
+- sponsor.deal-1: Une réduction ou un avantage pour les membres payants de Knowii, en échange d'une contrepartie
+- sponsor.deal-2: Un emplacement sponsorisé dans ma newsletter
+- sponsor.deal-3: Un soutien à mon travail open source, via GitHub Sponsors
 - sponsor.note: Pas de grille tarifaire ici. Dites-moi ce que vous avez en tête, et je vous dirai ce qui convient.
 - sponsor.cta.text: Une idée de partenariat ?
 - sponsor.cta.email: Écrivez-moi

@@ -3,6 +3,7 @@ import { openNeeds, openUnconfirmed } from '../../tools/blockers.ts'
 import { DATA } from '../data/check.ts'
 import { SOCIAL_IMAGE } from '../data/media-kit.ts'
 import { SERVICES, type ServiceId } from '../data/services.ts'
+import { DEALS, FEATURE_FORMATS, type Line } from '../data/topics.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { ROUTES } from '../i18n/routes.ts'
 import { SITE_ORIGIN } from '../site.ts'
@@ -147,10 +148,10 @@ describe('Markdown form of a page', () => {
         )
         expect(en).toContain('- Take back your consent at any time\n')
         expect(en).toContain('contact the Belgian [Data Protection Authority](https://www.dataprotectionauthority.be/).')
-        expect(en).toContain('Last update: 20 Dec 2026.')
+        expect(en).toContain('Last update: 20 December 2026.')
         expect(fr).toContain("adressez-vous à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/), en Belgique.")
         expect(fr).toContain('[politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/)')
-        expect(fr).toContain('Dernière mise à jour\u202F: 20 déc. 2026.')
+        expect(fr).toContain('Dernière mise à jour\u202F: 20 décembre 2026.')
         for (const markdown of [en, fr]) {
             expect(markdown).not.toMatch(/\{\w+\}/u)
             expect(markdown).not.toContain('NEED')
@@ -165,8 +166,8 @@ describe('Markdown form of a page', () => {
         expect(en).toContain('Do you need the terms in another format? Write to [sebastien@developassion.be](mailto:sebastien@developassion.be).')
         expect(en).toContain('## Known gaps\n\nBefore the launch, every page of the site')
         expect(en).toContain('No test with a screen reader was done yet.')
-        expect(en).toContain('I wrote this statement on 18 Dec 2026. The last check of the site was on 18 Dec 2026.')
-        expect(fr).toContain("J'ai rédigé cette déclaration le 18 déc. 2026. La dernière vérification du site date du 18 déc. 2026.")
+        expect(en).toContain('I wrote this statement on 18 December 2026. The last check of the site was on 18 December 2026.')
+        expect(fr).toContain("J'ai rédigé cette déclaration le 18 décembre 2026. La dernière vérification du site date du 18 décembre 2026.")
         expect(fr).toContain('les deux pages «\u00A0introuvable\u00A0»')
         for (const markdown of [en, fr]) {
             expect(markdown).not.toMatch(/\{\w+\}/u)
@@ -287,16 +288,27 @@ describe('facts that are not confirmed, and open [NEED] facts (the collector of 
             .map((key) => (item[key] as Record<string, string> | undefined)?.[lang])
             .filter((entry): entry is string => entry !== undefined)
 
-    test('the collector finds items to check', () => {
-        expect(unconfirmed.length).toBeGreaterThan(0)
-    })
+    // The data of the site may have no line that waits for a confirmation: a
+    // fixture marks one format ("Podcast") and one deal as not confirmed.
+    const unconfirm = (lines: readonly Line[], at: number): Line[] =>
+        lines.map((line, index) => (index === at ? { ...line, confirmed: false } : line))
+    const pending: AgentSources = { ...DEFAULT_SOURCES, formats: unconfirm(FEATURE_FORMATS, 0), deals: unconfirm(DEALS, 1) }
+    const pendingLines = [
+        { path: 'fixture formats[0]', item: pending.formats[0] as unknown as Record<string, unknown>, pages: ['work-with-me'] as const },
+        { path: 'fixture deals[1]', item: pending.deals[1] as unknown as Record<string, unknown>, pages: ['work-with-me'] as const }
+    ]
+    const cases = [
+        ...unconfirmed.map((entry) => ({ path: entry.path, item: value(entry.path), pages: entry.pages, sources: DEFAULT_SOURCES, fixture: false })),
+        ...pendingLines.map((entry) => ({ ...entry, sources: pending, fixture: true }))
+    ]
+    const markPattern = /\((?:[^)]*, )?(?:not confirmed|non confirmé)\)/u
 
     test('llms.txt and the structured data hold no line that is not confirmed', () => {
-        const llms = llmsText()
-        const data = pagePaths().map((page) => JSON.stringify(structuredData(page.id, page.lang))).join('\n')
-        for (const entry of unconfirmed) {
+        for (const entry of cases) {
+            const llms = llmsText(entry.sources)
+            const data = pagePaths().map((page) => JSON.stringify(structuredData(page.id, page.lang, entry.sources))).join('\n')
             for (const lang of LANGS) {
-                for (const line of texts(value(entry.path), lang)) {
+                for (const line of texts(entry.item, lang)) {
                     // A line of one or two words ("Workshop") is also a word of other texts: it must not be a list item.
                     const short = line.split(/\s+/u).length < 3
                     expect(short ? llms.includes(`- ${line}\n`) : llms.includes(line), `${entry.path}: ${line}`).toBe(false)
@@ -307,13 +319,17 @@ describe('facts that are not confirmed, and open [NEED] facts (the collector of 
     })
 
     test('the Markdown forms mark each line that is not confirmed', () => {
-        for (const entry of unconfirmed) {
+        for (const entry of cases) {
             for (const lang of LANGS) {
-                for (const line of texts(value(entry.path), lang)) {
+                for (const line of texts(entry.item, lang)) {
                     for (const page of entry.pages) {
-                        const markdown = pageMarkdown(page, lang)
-                        for (const row of markdown.split('\n').filter((candidate) => candidate.includes(line))) {
-                            expect(row, `${entry.path} on ${page}`).toMatch(/\((?:[^)]*, )?(?:not confirmed|non confirmé)\)/u)
+                        const markdown = pageMarkdown(page, lang, entry.sources)
+                        const rows = markdown.split('\n').filter((candidate) => candidate.includes(line))
+                        if (entry.fixture) {
+                            expect(rows.length, `${entry.path} on ${page}`).toBeGreaterThan(0)
+                        }
+                        for (const row of rows) {
+                            expect(row, `${entry.path} on ${page}`).toMatch(markPattern)
                         }
                     }
                 }
@@ -321,12 +337,40 @@ describe('facts that are not confirmed, and open [NEED] facts (the collector of 
         }
     })
 
+    test('the Markdown form of Work with me lists the confirmed formats and deals with no mark', () => {
+        for (const lang of LANGS) {
+            const markdown = pageMarkdown('work-with-me', lang)
+            for (const line of [...FEATURE_FORMATS, ...DEALS]) {
+                expect(line.confirmed, line.text.en).toBe(true)
+                expect(markdown, `${line.text.en} (${lang})`).toContain(`- ${text(line.text[lang])}\n`)
+            }
+            expect(markdown).not.toMatch(markPattern)
+        }
+    })
+
     test('/mcp gives each item that is not confirmed with "confirmed": false and a notice', () => {
-        const contact = runTool('get_contact', { lang: 'en' }, { sources: DEFAULT_SOURCES })
-        const data = contact !== undefined && 'data' in contact ? contact.data : {}
-        expect(data['notice']).toBeDefined()
-        const formats = (data['featureMe'] as { formats: { confirmed: boolean }[] }).formats
-        expect(formats.some((format) => !format.confirmed)).toBe(true)
+        for (const lang of LANGS) {
+            const contact = runTool('get_contact', { lang }, { sources: pending })
+            const data = contact !== undefined && 'data' in contact ? contact.data : {}
+            expect(data['notice']).toBeDefined()
+            const formats = (data['featureMe'] as { formats: { text: string; confirmed: boolean }[] }).formats
+            const deals = (data['sponsorOrDeal'] as { deals: { text: string; confirmed: boolean }[] }).deals
+            expect(formats.filter((format) => !format.confirmed).map((format) => format.text)).toEqual(FEATURE_FORMATS.slice(0, 1).map((line) => line.text[lang]))
+            expect(deals.filter((deal) => !deal.confirmed).map((deal) => deal.text)).toEqual(DEALS.slice(1, 2).map((line) => line.text[lang]))
+        }
+    })
+
+    test('/mcp gives the confirmed formats and deals with "confirmed": true, and no notice when the answer holds none that is not confirmed', () => {
+        for (const lang of LANGS) {
+            const contact = runTool('get_contact', { lang }, { sources: DEFAULT_SOURCES })
+            const data = contact !== undefined && 'data' in contact ? contact.data : {}
+            const formats = (data['featureMe'] as { formats: { text: string; confirmed: boolean }[] }).formats
+            const deals = (data['sponsorOrDeal'] as { deals: { text: string; confirmed: boolean }[] }).deals
+            expect(formats).toEqual(FEATURE_FORMATS.map((line) => ({ text: line.text[lang], confirmed: true })))
+            expect(deals).toEqual(DEALS.map((line) => ({ text: line.text[lang], confirmed: true })))
+            const { notice, ...rest } = data
+            expect(notice === undefined).toBe(!JSON.stringify(rest).includes('"confirmed":false'))
+        }
     })
 
     test('/mcp gives a confirmed number with "confirmed": true, and no notice when the answer holds none that is not confirmed', () => {

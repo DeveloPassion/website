@@ -30,7 +30,7 @@ import { PROFILE } from '../data/profile.ts'
 import { profileById } from '../data/profiles.ts'
 import { enabledService, enabledServices, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
 import { PORTAL, SUPPORT } from '../data/support.ts'
-import { AFFILIATE_PROGRAM, AUDIENCE, DEALS, DOORS, FEATURE_FORMATS, TOPICS } from '../data/topics.ts'
+import { AFFILIATE_PROGRAM, AUDIENCE, DOORS, TOPICS } from '../data/topics.ts'
 import { homeValues, valueHome, valueLine, VALUES } from '../data/values.ts'
 import { formatDate, formatMonth, formatNumber, LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
 import { anchorHref, pathOf, sectionHref, type PageId } from '../i18n/routes.ts'
@@ -121,7 +121,7 @@ function home(lang: Lang, sources: AgentSources): string {
     ])
 }
 
-function workWithMe(lang: Lang): string {
+function workWithMe(lang: Lang, sources: AgentSources): string {
     const copy = WORK_WITH_ME_COPY[lang]
     const cta = (texts: { text: string; email: string; book: string }): string =>
         `${text(texts.text)}\n\n${list([link(texts.email, mail), link(texts.book, CONTACT.booking.href)])}`
@@ -136,7 +136,7 @@ function workWithMe(lang: Lang): string {
         `### ${text(copy.feature.topicsTitle)}`,
         list(TOPICS.map((topic) => text(topic[lang]))),
         `### ${text(copy.feature.formatsTitle)}`,
-        list(FEATURE_FORMATS.map((format) => marked(text(format.text[lang]), format.confirmed, lang))),
+        list(sources.formats.map((format) => marked(text(format.text[lang]), format.confirmed, lang))),
         `### ${link(copy.feature.mediaKit.title, pathOf('media-kit', lang))}`,
         text(copy.feature.mediaKit.text),
         cta(copy.feature.cta),
@@ -150,7 +150,7 @@ function workWithMe(lang: Lang): string {
         ]),
         text(AUDIENCE[lang]),
         `### ${text(copy.sponsor.dealsTitle)}`,
-        list(DEALS.map((deal) => marked(text(deal.text[lang]), deal.confirmed, lang))),
+        list(sources.deals.map((deal) => marked(text(deal.text[lang]), deal.confirmed, lang))),
         text(copy.sponsor.note),
         cta(copy.sponsor.cta),
         `## ${text(copy.partner.title)}`,
@@ -506,7 +506,7 @@ function privacy(lang: Lang): string {
             fillMd(copy.rights.p3, { authority: link(copy.rights.authority, PRIVACY_POLICY.authority[lang]) })
         ]),
         section(2, copy.changes.title, [
-            fillMd(copy.changes.p1, { updated: text(formatDate(PRIVACY_POLICY.updated, lang)) }),
+            fillMd(copy.changes.p1, { updated: text(formatDate(PRIVACY_POLICY.updated, lang, 'long')) }),
             text(copy.changes.p2)
         ])
     ])
@@ -524,8 +524,8 @@ function accessibility(lang: Lang): string {
         section(2, copy.report.title, [fillMd(copy.report.p1, { email })]),
         section(2, copy.statement.title, [
             fillMd(copy.statement.p1, {
-                statementDate: text(formatDate(ACCESSIBILITY_STATEMENT.written, lang)),
-                checkDate: text(formatDate(ACCESSIBILITY_STATEMENT.checked, lang))
+                statementDate: text(formatDate(ACCESSIBILITY_STATEMENT.written, lang, 'long')),
+                checkDate: text(formatDate(ACCESSIBILITY_STATEMENT.checked, lang, 'long'))
             })
         ])
     ])
@@ -557,7 +557,7 @@ function body(id: PageId, lang: Lang, sources: AgentSources): string {
         case 'home':
             return home(lang, sources)
         case 'work-with-me':
-            return workWithMe(lang)
+            return workWithMe(lang, sources)
         case 'services':
             return services(lang, sources)
         case 'about':

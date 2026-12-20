@@ -253,16 +253,16 @@ describe('the legal pages', () => {
         }
         expect(tags(en, 'a').map((a) => a['href'])).toContain('https://www.dataprotectionauthority.be/')
         expect(tags(fr, 'a').map((a) => a['href'])).toContain('https://www.autoriteprotectiondonnees.be/')
-        expect(textOf(en)).toContain('Last update: 20 Dec 2026.')
-        expect(textOf(fr)).toContain('Dernière mise à jour\u202F: 20 déc. 2026.')
+        expect(textOf(en)).toContain('Last update: 20 December 2026.')
+        expect(textOf(fr)).toContain('Dernière mise à jour\u202F: 20 décembre 2026.')
     })
 
     test('the Accessibility statement shows its two dates', () => {
         expect(textOf(page('accessibility', 'en'))).toContain(
-            'I wrote this statement on 18 Dec 2026. The last check of the site was on 18 Dec 2026.'
+            'I wrote this statement on 18 December 2026. The last check of the site was on 18 December 2026.'
         )
         expect(textOf(page('accessibility', 'fr'))).toContain(
-            "J'ai rédigé cette déclaration le 18 déc. 2026. La dernière vérification du site date du 18 déc. 2026."
+            "J'ai rédigé cette déclaration le 18 décembre 2026. La dernière vérification du site date du 18 décembre 2026."
         )
     })
 })

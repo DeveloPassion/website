@@ -1,7 +1,7 @@
 // The facts of the privacy policy and of the accessibility statement that are
 // not text: their dates (`YYYY-MM-DD`) and the links to other sites. The two
 // pages and their Markdown forms read this file, and show the dates with
-// `formatDate()`.
+// `formatDate()` and the long month.
 
 import type { Text } from '../i18n/lang.ts'
 
