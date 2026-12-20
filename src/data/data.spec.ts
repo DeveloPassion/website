@@ -123,6 +123,11 @@ describe('data files', () => {
         expect(NUMBER_MARKS['publicNotesPlain']).toEqual(roundedForms(SNAPSHOT.publicNotes).plain)
     })
 
+    test('the plugins family is named "Obsidian plugins", and its id is still the anchor "plugins"', () => {
+        const plugins = FAMILIES.find((family) => family.id === 'plugins')
+        expect(plugins?.name).toEqual({ en: 'Obsidian plugins', fr: 'Plugins Obsidian' })
+    })
+
     test('the number of books is the count of the Books family', () => {
         expect(itemCount('books')).toBe(numberById('books').value)
     })

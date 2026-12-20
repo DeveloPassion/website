@@ -114,7 +114,7 @@ const en = {
             sites: 'Sites',
             newsletter: 'Newsletter',
             community: 'Community',
-            plugins: 'Plugins',
+            plugins: 'Obsidian plugins',
             'open-source': 'Open source'
         },
         actions: {
@@ -238,7 +238,7 @@ const fr: UiLabels = {
             sites: 'Sites',
             newsletter: 'Newsletter',
             community: 'Communauté',
-            plugins: 'Plugins',
+            plugins: 'Plugins Obsidian',
             'open-source': 'Open source'
         },
         actions: {

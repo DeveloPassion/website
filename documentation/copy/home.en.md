@@ -116,7 +116,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-7.title: Community
 - tile-7.text: The Knowii Community.
 - tile-7.count: 600+ (data)
-- tile-8.title: Plugins
+- tile-8.title: Obsidian plugins
 - tile-8.text: My Obsidian plugins on the community site.
 - tile-8.count: 22 (data)
 - tile-9.title: Open source

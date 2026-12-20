@@ -115,7 +115,7 @@ Conventions: a line marked "(not in the mockup)" is a string that the build need
 - palette.family-5: Sites
 - palette.family-6: Newsletter
 - palette.family-7: Communauté
-- palette.family-8: Plugins
+- palette.family-8: Plugins Obsidian
 - palette.family-9: Open source
 - palette.action-write: M'écrire
 - palette.action-write.hint: sebastien@developassion.be

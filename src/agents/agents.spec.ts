@@ -73,6 +73,12 @@ describe('llms.txt', () => {
         }
     })
 
+    test('names the plugins family "Obsidian plugins" in each language, with its anchor', () => {
+        expect(text).toContain(`- [Obsidian plugins](${SITE_ORIGIN}/what-i-make/#plugins): `)
+        expect(text).toContain(`- [Plugins Obsidian](${SITE_ORIGIN}/fr/ce-que-je-cree/#plugins): `)
+        expect(text).not.toMatch(/\[Plugins\]\(/u)
+    })
+
     test('names the services that are on, the contact links and the MCP endpoint', () => {
         expect(text).toContain('AI adoption for organizations')
         expect(text).toContain("Adoption de l'IA dans les organisations")
@@ -155,6 +161,17 @@ describe('Markdown form of a page', () => {
         }
         expect(fill(UI.en.footer.newsletter.hint, { count: '6,000' })).toBe('More than 6,000 people read it. No spam.')
         expect(fill(UI.fr.footer.newsletter.hint, { count: `6${nnbsp}000` })).toBe(`Plus de 6${nnbsp}000 personnes la lisent. Pas de spam.`)
+    })
+
+    test('the plugins family is "Obsidian plugins" on What I make, on the home page and in /mcp', () => {
+        const names = { en: 'Obsidian plugins', fr: 'Plugins Obsidian' } as const
+        for (const lang of LANGS) {
+            expect(pageMarkdown('what-i-make', lang)).toContain(`\n## ${names[lang]}\n`)
+            expect(pageMarkdown('home', lang)).toMatch(new RegExp(`- \\[${names[lang]}\\]\\([^)]+#plugins\\) \\(\\d+\\)`, 'u'))
+            const catalog = runTool('list_catalog', { lang, family: 'plugins' }, { sources: DEFAULT_SOURCES })
+            const data = catalog !== undefined && 'data' in catalog ? catalog.data : {}
+            expect((data['families'] as { id: string; name: string }[]).map((family) => [family.id, family.name])).toEqual([['plugins', names[lang]]])
+        }
     })
 
     test('the Legal page gives the company details, the register with its court included', () => {

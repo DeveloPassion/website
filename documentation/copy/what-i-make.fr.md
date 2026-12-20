@@ -25,7 +25,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - nav.family-5: Sites
 - nav.family-6: Newsletter
 - nav.family-7: Communauté
-- nav.family-8: Plugins
+- nav.family-8: Plugins Obsidian
 - nav.family-9: Open source
 - nav.count: {n} (data: the same number as the count of each family)
 
@@ -135,9 +135,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.knowii-community-space: Une communauté de pratique autour du travail intellectuel et de l'IA. Elle est au centre de tout ce que je fais.
 - item.subreddit: Un subreddit sur la gestion des connaissances personnelles.
 
-## Family 8: Plugins
+## Family 8: Obsidian plugins
 
-- family-8.title: Plugins
+- family-8.title: Plugins Obsidian
 - family-8.count.value: 22 (data)
 - family-8.count.label: sur le site de la communauté Obsidian
 - family-8.count.date: · 17 déc. 2026 (data)
