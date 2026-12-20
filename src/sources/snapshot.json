@@ -1,5 +1,5 @@
 {
-    "fetchedAt": "2026-12-18",
+    "fetchedAt": "2026-12-20",
     "store": [
         {"id":"knowii-community","name":"Knowii: Complete Knowledge System & Community","href":"https://store.dsebastien.net/product/knowii-community","category":"community"},
         {"id":"knowledge-worker-kit","name":"Knowledge Worker Kit","href":"https://store.dsebastien.net/product/knowledge-worker-kit","category":"knowledge-work"},
@@ -52,5 +52,5 @@
         {"id":"music-practice","name":"Music Practice","repo":"dsebastien/obsidian-music-practice"}
     ],
     "githubPublicRepos": 212,
-    "publicNotes": 21683
+    "publicNotes": 21702
 }

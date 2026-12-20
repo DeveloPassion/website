@@ -66,7 +66,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 3: Courses
 
 - family-3.title: Courses
-- family-3.count.value: 8 (data)
+- family-3.count.value: 7 (data)
 - family-3.count.label: courses and workshops
 - family-3.intro: Video courses and workshop recordings, for people who want to learn Obsidian, knowledge management or AI step by step.
 - item.obsidian-starter-course: A video course on Obsidian and personal knowledge management, for beginners.
@@ -76,7 +76,6 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.clarity-101: A workshop recording, to stop drifting and start designing your life.
 - item.personal-organization-101: A workshop recording for beginners, to get your tasks under control.
 - item.journaling-deep-dive: A workshop recording on your journal as the operating system of your life.
-- item.learn-knowii: The order in which to go through what you own. For customers and members.
 
 ## Family 4: Books
 
@@ -94,7 +93,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 5: Sites
 
 - family-5.title: Sites
-- family-5.count.value: 9 (data)
+- family-5.count.value: 10 (data)
 - family-5.count.label: sites
 - family-5.intro: Where my work lives on the web. Most of it is free to read.
 - item.dsebastien-net: My main site: articles, the newsletter and news.
@@ -104,6 +103,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.concepts-site.asof: {n} concepts · {date} (data)
 - item.tools-site: The tools, plugins and utilities that I built.
 - item.store-site: My store. It sells and delivers all my products.
+- item.learn-knowii: The order in which to go through what you own. For customers and members.
 - item.obsidianstarterkit-com: The home page of the Obsidian Starter Kit.
 - item.kmfb-site: The home page of the Knowledge Management for Beginners course.
 - item.voice-ai-site: The home page and the documentation of Knowii Voice AI.
@@ -139,9 +139,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 
 - family-8.title: Obsidian plugins
 - family-8.count.value: 22 (data)
-- family-8.count.label: on the Obsidian community site
+- family-8.count.label: in the official community directory
 - family-8.count.date: · 17 Dec 2026 (data)
-- family-8.intro: Free and open source plugins for Obsidian users. I built more, closed source, for myself and my customers.
+- family-8.intro: All free and open source. I built more, closed source, for myself and my customers.
 - item.obsidian-dataview-serializer: Writes the results of Dataview queries as Markdown.
 - item.obsidian-update-time: Keeps the creation and update times of each note.
 - item.obsidian-journal-base: Base views for journaling and periodic reviews.

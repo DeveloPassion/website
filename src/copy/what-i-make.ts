@@ -49,8 +49,8 @@ const en = {
             intro: 'For knowledge workers and creators who want to learn with other people.'
         },
         plugins: {
-            count: 'on the Obsidian community site',
-            intro: 'Free and open source plugins for Obsidian users. I built more, closed source, for myself and my customers.',
+            count: 'in the official community directory',
+            intro: 'All free and open source. I built more, closed source, for myself and my customers.',
             link: 'My profile on the Obsidian community site'
         },
         'open-source': {
@@ -122,8 +122,8 @@ const fr: WhatIMakeCopy = {
             intro: "Pour les travailleurs du savoir et les créateurs qui veulent apprendre avec d'autres."
         },
         plugins: {
-            count: 'sur le site de la communauté Obsidian',
-            intro: "Des plugins gratuits et open source pour les utilisateurs d'Obsidian. J'en ai construit d'autres, en code fermé, pour moi-même et pour mes clients.",
+            count: "dans l'annuaire officiel de la communauté",
+            intro: "Tous gratuits et open source. J'en ai construit d'autres, en code fermé, pour moi-même et pour mes clients.",
             link: 'Mon profil sur le site de la communauté Obsidian'
         },
         'open-source': {

@@ -120,8 +120,8 @@ export const FAMILIES: readonly Family[] = [
         id: 'plugins',
         name: { en: 'Obsidian plugins', fr: 'Plugins Obsidian' },
         blurb: {
-            en: 'Free and open source, on the Obsidian community site.',
-            fr: 'Gratuits et open source, sur le site de la communauté Obsidian.'
+            en: 'Free and open source, in the official community directory.',
+            fr: "Gratuits et open source, dans l'annuaire officiel de la communauté."
         },
         count: { from: 'number', id: 'obsidian-plugins' }
     },
@@ -425,17 +425,6 @@ const ENTRIES: readonly CatalogEntry[] = [
         },
         status: 'live'
     },
-    {
-        id: 'learn-knowii',
-        family: 'courses',
-        name: 'Knowii Learning Paths',
-        href: 'https://learn.knowii.net',
-        line: {
-            en: 'The order in which to go through what you own. For customers and members.',
-            fr: "L'ordre dans lequel suivre ce que vous possédez. Pour les clients et les membres."
-        },
-        status: 'live'
-    },
 
     // Books.
     {
@@ -566,6 +555,17 @@ const ENTRIES: readonly CatalogEntry[] = [
         line: {
             en: 'My store. It sells and delivers all my products.',
             fr: 'Ma boutique. Elle vend et livre tous mes produits.'
+        },
+        status: 'live'
+    },
+    {
+        id: 'learn-knowii',
+        family: 'sites',
+        name: 'Knowii Learning Paths',
+        href: 'https://learn.knowii.net',
+        line: {
+            en: 'The order in which to go through what you own. For customers and members.',
+            fr: "L'ordre dans lequel suivre ce que vous possédez. Pour les clients et les membres."
         },
         status: 'live'
     },

@@ -138,8 +138,8 @@ describe('data files', () => {
     test('the home tile of the plugins family does not repeat its title', () => {
         const plugins = FAMILIES.find((family) => family.id === 'plugins')
         expect(plugins?.blurb).toEqual({
-            en: 'Free and open source, on the Obsidian community site.',
-            fr: 'Gratuits et open source, sur le site de la communauté Obsidian.'
+            en: 'Free and open source, in the official community directory.',
+            fr: "Gratuits et open source, dans l'annuaire officiel de la communauté."
         })
     })
 
