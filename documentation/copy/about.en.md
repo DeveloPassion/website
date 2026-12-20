@@ -15,7 +15,7 @@ Page: `/about/`. Mockup: `documentation/design/mockups/src/about.html`. Same lab
 
 - head.eyebrow: About
 - head.title: About me
-- head.lead: I'm Sébastien Dubois, an AI expert, knowledge management expert and software architect from Belgium. I've worked in IT for 20 years, and since 2020 I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management, through my company, DeveloPassion, and Knowii, my family of products.
+- head.lead: I'm Sébastien Dubois, a knowledge management expert, AI expert and software architect from Belgium. I've worked in IT for 20 years, and since 2020 I've helped people get out of information overload with systems that work. Today, most of my work is about knowledge management and AI, through my company, DeveloPassion, and Knowii, my family of products.
 
 ## facts
 

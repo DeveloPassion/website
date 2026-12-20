@@ -10,8 +10,8 @@ import { fillCopy } from './data-marks.ts'
 const en = {
     hero: {
         eyebrow: 'DeveloPassion',
-        titleStart: "I'm Sébastien Dubois, an ",
-        titleAccent: 'AI expert, knowledge management expert',
+        titleStart: "I'm Sébastien Dubois, a ",
+        titleAccent: 'knowledge management expert, AI expert',
         titleEnd: ' and software architect.',
         lead: 'DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.',
         primary: 'Work with me',
@@ -68,7 +68,7 @@ const fr: HomeCopy = {
     hero: {
         eyebrow: 'DeveloPassion',
         titleStart: 'Je suis Sébastien Dubois, ',
-        titleAccent: 'expert en IA, expert en gestion des connaissances',
+        titleAccent: 'expert en gestion des connaissances, expert en IA',
         titleEnd: ' et architecte logiciel.',
         lead: "DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.",
         primary: 'Travailler avec moi',

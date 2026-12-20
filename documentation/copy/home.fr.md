@@ -6,13 +6,13 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 
 ## Page
 
-- meta.title: Sébastien Dubois, IA et gestion des connaissances
-- meta.description: Je suis Sébastien Dubois, expert en IA, expert en gestion des connaissances et architecte logiciel. DeveloPassion est mon entreprise. Travaillez avec moi, ou découvrez ce que je crée. (not in the mockup)
+- meta.title: Sébastien Dubois, gestion des connaissances et IA
+- meta.description: Je suis Sébastien Dubois, expert en gestion des connaissances, expert en IA et architecte logiciel. DeveloPassion est mon entreprise. Travaillez avec moi, ou découvrez ce que je crée. (not in the mockup)
 
 ## Hero
 
 - hero.eyebrow: DeveloPassion
-- hero.title: Je suis Sébastien Dubois, *expert en IA, expert en gestion des connaissances* et architecte logiciel.
+- hero.title: Je suis Sébastien Dubois, *expert en gestion des connaissances, expert en IA* et architecte logiciel.
 - hero.lead: DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.
 - hero.action-primary: Travailler avec moi
 - hero.action-secondary: Voir ce que je crée
@@ -130,7 +130,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - about.portrait.alt: Portrait de Sébastien Dubois
 - about.eyebrow: À propos
 - about.title: 20 ans d'informatique, et beaucoup de notes
-- about.lead: J'ai été développeur, architecte, chef d'équipe et expert en sécurité informatique. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, l'essentiel de mon travail porte sur l'IA et la gestion des connaissances.
+- about.lead: J'ai été développeur, architecte, chef d'équipe et expert en sécurité informatique. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, l'essentiel de mon travail porte sur la gestion des connaissances et l'IA.
 - value-1.title: Partager ce que j'apprends
 - value-1.text: Plus de {publicNotesPlain} de mes notes sont publiques.
 - value-2.title: Des systèmes plutôt que de la volonté

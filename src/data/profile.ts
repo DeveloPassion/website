@@ -28,8 +28,8 @@ export interface Profile {
 export const PROFILE: Profile = {
     name: 'Sébastien Dubois',
     role: {
-        en: 'AI expert, knowledge management expert and software architect',
-        fr: 'Expert en IA, expert en gestion des connaissances et architecte logiciel'
+        en: 'Knowledge management expert, AI expert and software architect',
+        fr: 'Expert en gestion des connaissances, expert en IA et architecte logiciel'
     },
     founderOf: { en: 'Founder of DeveloPassion', fr: 'Fondateur de DeveloPassion' },
     country: { en: 'Belgium', fr: 'Belgique' },
@@ -37,18 +37,18 @@ export const PROFILE: Profile = {
     inItSince: 2006,
     slogan: 'Passion makes all the difference.',
     summary: {
-        en: "I've been a developer, an architect, a team leader and an IT security expert. Since 2020, I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management.",
-        fr: "J'ai été développeur, architecte, chef d'équipe et expert en sécurité informatique. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, l'essentiel de mon travail porte sur l'IA et la gestion des connaissances."
+        en: "I've been a developer, an architect, a team leader and an IT security expert. Since 2020, I've helped people get out of information overload with systems that work. Today, most of my work is about knowledge management and AI.",
+        fr: "J'ai été développeur, architecte, chef d'équipe et expert en sécurité informatique. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, l'essentiel de mon travail porte sur la gestion des connaissances et l'IA."
     },
     bio: {
         short: {
-            en: 'Sébastien Dubois is an AI expert, knowledge management expert and software architect from Belgium, with 20 years in IT. In 2019, he founded DeveloPassion. He created the Obsidian Starter Kit, bought by more than 1,000 people, and the Knowii Community. He has published four books, and his newsletter has more than 6,000 readers.',
-            fr: "Sébastien Dubois est expert en IA, expert en gestion des connaissances et architecte logiciel. Belge, il travaille dans l'informatique depuis 20 ans. En 2019, il a fondé DeveloPassion. Il a créé l'Obsidian Starter Kit, acheté par plus de 1\u202F000 personnes, et la Knowii Community. Il a publié quatre livres, et sa newsletter compte plus de 6\u202F000 lecteurs."
+            en: 'Sébastien Dubois is a knowledge management expert, AI expert and software architect from Belgium, with 20 years in IT. In 2019, he founded DeveloPassion. He created the Obsidian Starter Kit, bought by more than 1,000 people, and the Knowii Community. He has published four books, and his newsletter has more than 6,000 readers.',
+            fr: "Sébastien Dubois est expert en gestion des connaissances, expert en IA et architecte logiciel. Belge, il travaille dans l'informatique depuis 20 ans. En 2019, il a fondé DeveloPassion. Il a créé l'Obsidian Starter Kit, acheté par plus de 1\u202F000 personnes, et la Knowii Community. Il a publié quatre livres, et sa newsletter compte plus de 6\u202F000 lecteurs."
         },
         long: [
             {
-                en: 'Sébastien Dubois is an AI expert, knowledge management expert and software architect from Belgium. He has worked in IT for 20 years, as a developer, technical lead, architect, team leader and IT security expert, and he has been writing code for more than 30 years.',
-                fr: "Sébastien Dubois est expert en IA, expert en gestion des connaissances et architecte logiciel. Il vit en Belgique et travaille dans l'informatique depuis 20 ans, comme développeur, responsable technique, architecte, chef d'équipe et expert en sécurité informatique. Il écrit du code depuis plus de 30 ans."
+                en: 'Sébastien Dubois is a knowledge management expert, AI expert and software architect from Belgium. He has worked in IT for 20 years, as a developer, technical lead, architect, team leader and IT security expert, and he has been writing code for more than 30 years.',
+                fr: "Sébastien Dubois est expert en gestion des connaissances, expert en IA et architecte logiciel. Il vit en Belgique et travaille dans l'informatique depuis 20 ans, comme développeur, responsable technique, architecte, chef d'équipe et expert en sécurité informatique. Il écrit du code depuis plus de 30 ans."
             },
             {
                 en: 'In January 2019, he founded DeveloPassion. Since 2020, he has helped people get out of information overload with knowledge management systems that work, and today most of his work is about AI.',
