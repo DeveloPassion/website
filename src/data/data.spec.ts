@@ -135,6 +135,14 @@ describe('data files', () => {
         expect(plugins?.name).toEqual({ en: 'Obsidian plugins', fr: 'Plugins Obsidian' })
     })
 
+    test('the home tile of the plugins family does not repeat its title', () => {
+        const plugins = FAMILIES.find((family) => family.id === 'plugins')
+        expect(plugins?.blurb).toEqual({
+            en: 'Free and open source, on the Obsidian community site.',
+            fr: 'Gratuits et open source, sur le site de la communauté Obsidian.'
+        })
+    })
+
     test('the Products family counts the products of the store feed, not the items it lists', () => {
         const products = FAMILIES.find((family) => family.id === 'products')
         expect(products?.count).toEqual({ from: 'store' })

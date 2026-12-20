@@ -120,8 +120,8 @@ export const FAMILIES: readonly Family[] = [
         id: 'plugins',
         name: { en: 'Obsidian plugins', fr: 'Plugins Obsidian' },
         blurb: {
-            en: 'My Obsidian plugins on the community site.',
-            fr: 'Mes plugins Obsidian sur le site de la communauté.'
+            en: 'Free and open source, on the Obsidian community site.',
+            fr: 'Gratuits et open source, sur le site de la communauté Obsidian.'
         },
         count: { from: 'number', id: 'obsidian-plugins' }
     },
