@@ -20,6 +20,20 @@ function marks(dictionary: unknown): Record<string, string> {
     return found
 }
 
+/** The length of every list of a dictionary, by key: the key check counts a list as one value. */
+function listLengths(value: unknown, path = ''): Record<string, number> {
+    if (Array.isArray(value)) {
+        return { [path]: value.length }
+    }
+    if (typeof value !== 'object' || value === null) {
+        return {}
+    }
+    return Object.assign({}, ...Object.entries(value).map(([key, entry]) => listLengths(entry, path === '' ? key : `${path}.${key}`))) as Record<
+        string,
+        number
+    >
+}
+
 describe('dictionaries', () => {
     test.each(Object.keys(DICTIONARIES))('%s has the same keys in each language', (name) => {
         const dictionary = DICTIONARIES[name] ?? {}
@@ -32,6 +46,14 @@ describe('dictionaries', () => {
         const [first, ...others] = LANGS
         for (const lang of others) {
             expect(marks(dictionary[lang])).toEqual(marks(dictionary[first]))
+        }
+    })
+
+    test.each(Object.keys(DICTIONARIES))('%s has lists of the same length in each language', (name) => {
+        const dictionary = DICTIONARIES[name] ?? {}
+        const [first, ...others] = LANGS
+        for (const lang of others) {
+            expect(listLengths(dictionary[lang])).toEqual(listLengths(dictionary[first]))
         }
     })
 
