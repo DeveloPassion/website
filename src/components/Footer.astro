@@ -102,10 +102,9 @@ const year = new Date().getUTCFullYear()
                         />
                         <button class="button" type="submit">{ui.footer.newsletter.button}</button>
                     </div>
-                    <div class="newsletter-note">
+                    <div class="newsletter-note" data-longest={longestMessage(ui.footer.newsletter)}>
                         <p class="hint" id="newsletter-hint">{hint}</p>
                         <p class="newsletter-status" id="newsletter-status" role="status" data-newsletter-status></p>
-                        <p class="newsletter-sizer" aria-hidden="true">{longestMessage(ui.footer.newsletter)}</p>
                     </div>
                 </form>
                 <ul class="profiles" aria-label={ui.footer.profiles}>

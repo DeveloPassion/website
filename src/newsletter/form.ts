@@ -22,10 +22,11 @@ export const MESSAGE_KEYS = ['sending', 'sent', 'already', 'invalid', 'error'] a
 export type MessageKey = (typeof MESSAGE_KEYS)[number]
 
 /**
- * The longest message of a dictionary. The footer keeps it, hidden, in the
- * cell of the hint and of the live region, so that the cell is never lower
- * than a message: the form keeps its height when a message takes the place
- * of a shorter hint.
+ * The longest message of a dictionary. The footer puts it in the attribute
+ * `data-longest` of the cell of the hint and of the live region, and the
+ * style sheet shows it, hidden, in the `::before` of that cell: the cell is
+ * never lower than a message, so the form keeps its height when a message
+ * takes the place of a shorter hint.
  */
 export function longestMessage(labels: Readonly<Record<MessageKey, string>>): string {
     return MESSAGE_KEYS.map((key) => labels[key]).reduce((longest, message) => (message.length > longest.length ? message : longest))
