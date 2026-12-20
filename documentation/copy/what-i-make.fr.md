@@ -128,9 +128,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 7: Community
 
 - family-7.title: Communauté
-- family-7.count.value: 570+ (data, not confirmed yet)
+- family-7.count.value: 600+ (data)
 - family-7.count.label: membres
-- family-7.count.date: · 18 déc. 2026 (data)
+- family-7.count.date: · 20 déc. 2026 (data)
 - family-7.intro: Pour les travailleurs du savoir et les créateurs qui veulent apprendre avec d'autres.
 - item.knowii-community-space: Une communauté de pratique autour du travail intellectuel et de l'IA. Elle est au centre de tout ce que je fais.
 - item.subreddit: Un subreddit sur la gestion des connaissances personnelles.

@@ -2,6 +2,6 @@ Sébastien Dubois is an AI and knowledge management expert and a software archit
 
 In January 2019, he founded DeveloPassion. Since 2020, he has helped people get out of information overload with knowledge management systems that work, and today most of his work is about AI.
 
-He created the Obsidian Starter Kit, used by more than 1,000 people, and the Knowii Community. His four books include The Obsidian Search Handbook, and about 20,000 of his notes are public. He also builds tools: more than 20 Obsidian plugins on the community site, plus closed source ones for himself and his customers. His newsletter goes to more than 2,000 people by email.
+He created the Obsidian Starter Kit, bought by more than 1,000 people, and the Knowii Community. His four books include The Obsidian Search Handbook, and about 20,000 of his notes are public. He also builds tools: more than 20 Obsidian plugins on the community site, plus closed source ones for himself and his customers. His newsletter goes to more than 2,000 people by email.
 
 Next to DeveloPassion, he works half time as an IT solution architect for a large financial organization in Belgium.

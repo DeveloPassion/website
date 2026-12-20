@@ -56,9 +56,9 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - sponsor.stat-1.value: 2,000+ (data)
 - sponsor.stat-1.label: newsletter readers, by email
 - sponsor.stat-1.date: 16 Dec 2026 (data)
-- sponsor.stat-2.value: 570+ (data, not confirmed yet)
+- sponsor.stat-2.value: 600+ (data)
 - sponsor.stat-2.label: Knowii Community members
-- sponsor.stat-2.date: 18 Dec 2026 (data)
+- sponsor.stat-2.date: 20 Dec 2026 (data)
 - sponsor.stat-3.value: {publicNotes} (data)
 - sponsor.stat-3.label: public notes on notes.dsebastien.net
 - sponsor.stat-3.date: computed at each build
