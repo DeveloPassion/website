@@ -3,7 +3,8 @@
 // three doors, the numbers with their dates, the services, what I make, a
 // short about, the contact block. Behind the hero, a network of nodes drifts
 // slowly (`NetworkBackground.astro`); the text of the hero carries
-// `data-network-quiet`, so that the network stays faint behind it.
+// `data-network-quiet`, so that the network stays faint behind it. A button
+// in a corner of the hero pauses it (`NetworkPause.astro`).
 import { Image } from 'astro:assets'
 import portrait from '../assets/sebastien-dubois-portrait.jpg'
 import { HOME_COPY } from '../copy/home.ts'
@@ -20,6 +21,7 @@ import { anchorHref, pathOf, sectionHref } from '../i18n/routes.ts'
 import { fill } from '../i18n/ui.ts'
 import { trackEvent } from '../lib/events.ts'
 import NetworkBackground from './NetworkBackground.astro'
+import NetworkPause from './NetworkPause.astro'
 import NumberStat from './NumberStat.astro'
 
 interface Props {
@@ -77,6 +79,7 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
             </div>
         </div>
     </div>
+    <NetworkPause labels={copy.hero.animation} />
 </section>
 
 <section class="section" aria-labelledby="doors-title">

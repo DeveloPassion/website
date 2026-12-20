@@ -4,7 +4,7 @@
 // Mastodon, Threads and Obsidian are letter marks, as in the mockups.
 import type { ProfileIcon } from '../data/profiles.ts'
 
-type Name = 'search' | 'menu' | 'sun' | 'moon' | ProfileIcon
+type Name = 'search' | 'menu' | 'sun' | 'moon' | 'pause' | 'play' | ProfileIcon
 
 interface Props {
     name: Name
@@ -64,6 +64,20 @@ const letter = letters[name]
     name === 'moon' && (
         <svg class:list={['moon', className]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" />
+        </svg>
+    )
+}
+{
+    name === 'pause' && (
+        <svg class:list={['pause', className]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M9 5v14M15 5v14" />
+        </svg>
+    )
+}
+{
+    name === 'play' && (
+        <svg class:list={['play', className]} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+            <path d="M8 5.5v13l10-6.5z" />
         </svg>
     )
 }

@@ -17,13 +17,24 @@ import {
     type LayerMode,
     type Network
 } from './network.ts'
+import {
+    buttonShown,
+    initialState,
+    labelOf,
+    readChoice,
+    storeChoice,
+    toggled,
+    type PauseLabels
+} from './pause.ts'
 
 // The script of the network behind the hero, copied from the notes website
 // (see ORIGIN.md). It starts after the first paint and the load of the page,
 // so it never delays the text. It draws one still frame when the reader asks
 // for less motion (AGENTS.md rule 8), and moves
 // only while the page is shown and the layer is on screen, at 30 frames per
-// second at most. The layer is not printed (a class of the canvas).
+// second at most. The layer is not printed (a class of the canvas). A button
+// of its section pauses it on the current frame and starts it again from
+// there (WCAG 2.2.2); the choice is stored (`pause.ts`).
 
 /** A box of text over the layer, in pixels of the layer. */
 export interface Box {
@@ -170,6 +181,9 @@ export interface Environment {
     onScreenChange: (listener: (onScreen: boolean) => void) => void
     onResize: (listener: () => void) => void
     onModeChange: (listener: () => void) => void
+    /** True while the reader keeps the layer paused. */
+    paused: () => boolean
+    onPauseChange: (listener: () => void) => void
     requestFrame: (callback: (now: number) => void) => number
     cancelFrame: (handle: number) => void
     devicePixelRatio: () => number
@@ -204,6 +218,10 @@ export function startLayer(environment: Environment): Layer {
     let elapsed = 0
     let drawn = 0
     let reduced = environment.reducedMotion()
+    let paused = environment.paused()
+    // A layer that starts paused shows the network at rest at once, as the
+    // still frame of less motion, and keeps it whole when it moves: no fade.
+    const settled = paused
     // The theme is read when the layer starts or resizes and when the mode
     // changes, never at each frame.
     let mode: LayerMode = 'dark'
@@ -232,7 +250,7 @@ export function startLayer(environment: Environment): Layer {
             // The still frame of less motion shows at once: no fade, which is
             // motion too. Otherwise a frame keeps the fade where it is, so a
             // page that loads below the hero shows no node before it moves.
-            intro: reduced ? 1 : introFade(elapsed),
+            intro: reduced || settled ? 1 : introFade(elapsed),
             mode,
             color,
             quiet,
@@ -252,7 +270,8 @@ export function startLayer(environment: Environment): Layer {
 
     const update = (): void => {
         reduced = environment.reducedMotion()
-        const moves = animates({
+        // A paused layer keeps its frame, and moves on from it when it plays again.
+        const moves = !paused && animates({
             reducedMotion: reduced,
             hidden: environment.hidden(),
             onScreen
@@ -269,13 +288,17 @@ export function startLayer(environment: Environment): Layer {
             elapsed = 0
             draw(false)
         }
-        // A layer that is hidden or off screen keeps its last frame.
+        // A layer that is paused, hidden or off screen keeps its last frame.
     }
 
     resize()
     draw(false)
     environment.onReducedMotionChange(update)
     environment.onVisibilityChange(update)
+    environment.onPauseChange(() => {
+        paused = environment.paused()
+        update()
+    })
     environment.onScreenChange((value) => {
         onScreen = value
         update()
@@ -293,10 +316,58 @@ export function startLayer(environment: Environment): Layer {
     return { running: () => handle !== undefined, frames: () => drawn }
 }
 
+/** The pause of a layer, as its button gives it. */
+export interface Pause {
+    paused: () => boolean
+    onChange: (listener: () => void) => void
+}
+
+/** A layer with no pause button never pauses. */
+const NO_PAUSE: Pause = { paused: () => false, onChange: () => undefined }
+
+/**
+ * Runs the pause button of a layer: it shows when motion is allowed, starts
+ * in the stored state, and stores each choice. Its labels come from its data
+ * attributes, so this script holds no text.
+ */
+export function startPauseButton(button: HTMLButtonElement): Pause {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)')
+    const storage = (): Storage => localStorage
+    const labels: PauseLabels = {
+        pause: button.dataset['pauseLabel'] ?? '',
+        play: button.dataset['playLabel'] ?? ''
+    }
+    const listeners: (() => void)[] = []
+    let state = initialState(readChoice(storage))
+    const mark = (): void => {
+        const label = labelOf(state, labels)
+        button.setAttribute('aria-label', label)
+        button.title = label
+        if (state === 'paused') button.dataset['paused'] = ''
+        else delete button.dataset['paused']
+        button.hidden = !buttonShown(motion.matches)
+    }
+    mark()
+    motion.addEventListener('change', mark)
+    button.addEventListener('click', () => {
+        state = toggled(state)
+        storeChoice(storage, state)
+        mark()
+        for (const listener of listeners) listener()
+    })
+    return {
+        paused: () => state === 'paused',
+        onChange: (listener) => {
+            listeners.push(listener)
+        }
+    }
+}
+
 /** The environment of a canvas of the page, with the elements whose text it keeps readable. */
 export function browserEnvironment(
     canvas: HTMLCanvasElement,
-    textElements: readonly Element[]
+    textElements: readonly Element[],
+    pause: Pause = NO_PAUSE
 ): Environment {
     const motion = matchMedia('(prefers-reduced-motion: reduce)')
     const root = document.documentElement
@@ -333,6 +404,8 @@ export function browserEnvironment(
                 attributeFilter: ['data-theme', 'data-design']
             })
         },
+        paused: pause.paused,
+        onPauseChange: pause.onChange,
         requestFrame: (callback) => requestAnimationFrame(callback),
         cancelFrame: (handle) => {
             cancelAnimationFrame(handle)
@@ -347,6 +420,19 @@ export function browserEnvironment(
             const range = document.createRange()
             const boxes: Box[] = []
             for (const element of textElements) {
+                // A control with no text (an icon button) is quiet over its whole box.
+                if (element.textContent?.trim() === '') {
+                    const box = element.getBoundingClientRect()
+                    if (box.width > 0 && box.height > 0) {
+                        boxes.push({
+                            left: box.left - origin.left,
+                            top: box.top - origin.top,
+                            right: box.right - origin.left,
+                            bottom: box.bottom - origin.top
+                        })
+                    }
+                    continue
+                }
                 // One box per line of the text, so the space beside a short line stays lively.
                 range.selectNodeContents(element)
                 for (const line of range.getClientRects()) {
@@ -369,13 +455,30 @@ export function browserEnvironment(
     }
 }
 
-/** Starts the layer of each network canvas of the page, after the first paint and the load. */
+/**
+ * Starts the layer of each network canvas of the page, after the first paint
+ * and the load. The pause button of its section shows at once.
+ */
 export function startNetworkLayers(page: Document): void {
-    const start = (): void => {
-        for (const canvas of page.querySelectorAll<HTMLCanvasElement>('canvas[data-network]')) {
+    const layers = [...page.querySelectorAll<HTMLCanvasElement>('canvas[data-network]')].map(
+        (canvas) => {
             const scope = canvas.closest('[data-network-scope]') ?? page.body
+            const button = scope.querySelector<HTMLButtonElement>('button[data-network-pause]')
+            return {
+                canvas,
+                scope,
+                pause: button === null ? NO_PAUSE : startPauseButton(button)
+            }
+        }
+    )
+    const start = (): void => {
+        for (const { canvas, scope, pause } of layers) {
             startLayer(
-                browserEnvironment(canvas, [...scope.querySelectorAll('[data-network-quiet]')])
+                browserEnvironment(
+                    canvas,
+                    [...scope.querySelectorAll('[data-network-quiet]')],
+                    pause
+                )
             )
         }
     }
