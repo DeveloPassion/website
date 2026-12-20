@@ -14,6 +14,8 @@ bun test tools/sources.test.ts
 
 The manifest and lockfile of the deploy job of the weekly rebuild: Wrangler alone, at the exact version of the root `package.json`. The job installs it with `bun install --frozen-lockfile --ignore-scripts` and runs its `wrangler deploy`; CI runs the same with `--dry-run`. When you change the version of Wrangler in the root `package.json`, change it here too and run `bun install` in `tools/deploy/`.
 
+Both manifests hold an `overrides` block that forces `ws` 8.23.4 (the same in both) and, in the root only, `css-what` 8.1.0, because security advisories hit the older versions that `miniflare` (under Wrangler) pins and that `svgo` asks for. Remove the `ws` override when `miniflare` pins `ws` 8.23.4 or later, and the `css-what` override when `svgo` accepts `css-what` 8. `css-what` 8 is ESM only, so it needs the Node version of `.nvmrc`.
+
 ```
 bun test tools/deploy.test.ts
 ```
