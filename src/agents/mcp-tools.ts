@@ -7,7 +7,7 @@
 
 import { AGENTS_COPY } from '../copy/agents.ts'
 import { PAGES_COPY } from '../copy/pages.ts'
-import { CATALOG_STORE, FAMILIES, FAMILY_LINKS, type FamilyId, type Item } from '../data/catalog.ts'
+import { CATALOG_STORE, FAMILIES, familyCount, FAMILY_LINKS, type FamilyId, type Item } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
 import { LOGOS, mediaKitHref, PHOTO, SOCIAL_IMAGE, TEXT_FILES } from '../data/media-kit.ts'
@@ -239,8 +239,8 @@ const TOOLS: readonly Tool[] = [
                         families: FAMILIES.filter((family) => only === undefined || family.id === only).map((family) => {
                             const members = items.filter((item) => item.family === family.id)
                             const count =
-                                family.count.from === 'items'
-                                    ? { value: members.filter((item) => item.shown !== false).reduce((sum, item) => sum + (item.units ?? 1), 0), confirmed: true }
+                                family.count.from !== 'number'
+                                    ? { value: familyCount(family, items), confirmed: true }
                                     : (() => {
                                           const fact = numberFact(family.count.id, lang)
                                           return { value: fact.value, plus: numberById(family.count.id).plus, checked: fact.checked, confirmed: fact.confirmed }

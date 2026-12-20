@@ -20,7 +20,7 @@ import { SUPPORT_COPY } from '../copy/support.ts'
 import { TERMS_COPY } from '../copy/terms.ts'
 import { WHAT_I_MAKE_COPY } from '../copy/what-i-make.ts'
 import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
-import { FAMILIES, FAMILY_LINKS, OPEN_SOURCE_LINKS, type Family, type Item } from '../data/catalog.ts'
+import { FAMILIES, familyCount, FAMILY_LINKS, OPEN_SOURCE_LINKS, type Family, type Item } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL, TERMS, TERMS_NAME } from '../data/legal.ts'
 import { fileName, filesInOrder, LOGOS, mediaKitHref, PHOTO, TEXT_FILES } from '../data/media-kit.ts'
@@ -81,8 +81,8 @@ function home(lang: Lang, sources: AgentSources): string {
         return marked(`${strong(fact.text)} ${text(number.label[lang])} (${text(when)})`, fact.confirmed, lang)
     })
     const count = (family: Family): string => {
-        if (family.count.from === 'items') {
-            return formatNumber(familyItems(family, sources).reduce((sum, item) => sum + (item.units ?? 1), 0), lang)
+        if (family.count.from !== 'number') {
+            return formatNumber(familyCount(family, agentItems(sources)), lang)
         }
         const fact = numberFact(family.count.id, lang)
         return marked(fact.text, fact.confirmed, lang)
@@ -308,8 +308,8 @@ function whatIMake(lang: Lang, sources: AgentSources): string {
         const texts = copy.families[family.id]
         const shown = familyItems(family, sources)
         let count: string
-        if (family.count.from === 'items') {
-            count = `${strong(formatNumber(shown.reduce((sum, item) => sum + (item.units ?? 1), 0), lang))} ${text(texts.count)}`
+        if (family.count.from !== 'number') {
+            count = `${strong(formatNumber(familyCount(family, items), lang))} ${text(texts.count)}`
         } else {
             const fact = numberFact(family.count.id, lang)
             count = marked(`${strong(fact.text)} ${text(texts.count)} (${fact.date})`, fact.confirmed, lang)

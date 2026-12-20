@@ -8,6 +8,7 @@ import { LANGS } from '../i18n/lang.ts'
 import { ROUTES } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
 import { SITE_ORIGIN } from '../site.ts'
+import { SNAPSHOT } from '../sources/snapshot.ts'
 import { agentFiles } from '../integrations/agent-files.ts'
 import { aiCatalog, apiCatalog, MCP_VERSIONS, serverCard } from './discovery.ts'
 import { llmsText } from './llms.ts'
@@ -171,6 +172,20 @@ describe('Markdown form of a page', () => {
             const catalog = runTool('list_catalog', { lang, family: 'plugins' }, { sources: DEFAULT_SOURCES })
             const data = catalog !== undefined && 'data' in catalog ? catalog.data : {}
             expect((data['families'] as { id: string; name: string }[]).map((family) => [family.id, family.name])).toEqual([['plugins', names[lang]]])
+        }
+    })
+
+    test('the Products family shows the number of products of the store feed, on What I make, on the home page and in /mcp', () => {
+        const count = SNAPSHOT.store.length
+        expect(pageMarkdown('what-i-make', 'en')).toContain(`## Products\n\n**${String(count)}** products in my store\n`)
+        expect(pageMarkdown('what-i-make', 'fr')).toContain(`## Produits\n\n**${String(count)}** produits dans ma boutique\n`)
+        expect(pageMarkdown('home', 'en')).toMatch(new RegExp(`- \\[Products\\]\\([^)]+#products\\) \\(${String(count)}\\)`, 'u'))
+        expect(pageMarkdown('home', 'fr')).toMatch(new RegExp(`- \\[Produits\\]\\([^)]+#products\\) \\(${String(count)}\\)`, 'u'))
+        for (const lang of LANGS) {
+            const catalog = runTool('list_catalog', { lang, family: 'products' }, { sources: DEFAULT_SOURCES })
+            const data = catalog !== undefined && 'data' in catalog ? catalog.data : {}
+            const [products] = data['families'] as { count: { value: number } }[]
+            expect(products?.count.value).toBe(count)
         }
     })
 

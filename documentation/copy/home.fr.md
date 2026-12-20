@@ -97,7 +97,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - make.text: Chaque élément a une ligne et un lien vers l'endroit où il se trouve.
 - tile-1.title: Produits
 - tile-1.text: L'abonnement Knowii, l'Obsidian Starter Kit, Knowii Voice AI et d'autres.
-- tile-1.count: 7 (data)
+- tile-1.count: 25 (data)
 - tile-2.title: Ressources gratuites
 - tile-2.text: Des guides, des checklists, la PKM Library et des skills IA gratuits.
 - tile-2.count: 10 (data)

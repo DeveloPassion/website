@@ -32,7 +32,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 1: Products
 
 - family-1.title: Produits
-- family-1.count.value: 7 (data)
+- family-1.count.value: 25 (data)
 - family-1.count.label: produits dans ma boutique
 - family-1.intro: Ce que je vends, pour ceux qui veulent un système de connaissances qui fonctionne, avec l'IA intégrée. Knowii est ma famille de produits, et la Knowii Community est au centre.
 - item.knowii-community: La Knowii Community, avec des formations et des outils pour maîtriser l'information et l'IA.

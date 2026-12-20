@@ -205,7 +205,7 @@ There is one page. There is no page for each product, site or plugin. Each famil
 
 | # | Family | Items | Source of items | Number |
 |---|---|---|---|---|
-| 1 | Products | Paid products of the store, with the Knowii membership. | Store feed `https://www.store.dsebastien.net/products-light.json` | Computed at build time from the feed. |
+| 1 | Products | Paid products of the store, with the Knowii membership. | Store feed `https://www.store.dsebastien.net/products-light.json` | Computed at build time: the number of entries of the feed (free ones included), not the number of items that the family lists. |
 | 2 | Free resources | Guides, checklists, cheat sheet, PKM Library and its vault, free workshop, free AI skills, the school workshop slides (marked French). | `catalog` | Computed where a source exists, otherwise by rule below. |
 | 3 | Courses | Obsidian Starter Course, Knowledge Management for Beginners, Knowii workshops, Knowii Learning Paths. | Store feed, `catalog` | From the feed. |
 | 4 | Books | TypeScript book, two Dev Concepts volumes, The Obsidian Search Handbook. | `catalog` | Count from `catalog`. |
