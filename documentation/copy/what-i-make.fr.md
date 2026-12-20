@@ -66,7 +66,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 3: Courses
 
 - family-3.title: Cours
-- family-3.count.value: 8 (data)
+- family-3.count.value: 7 (data)
 - family-3.count.label: cours et ateliers
 - family-3.intro: Des cours vidéo et des enregistrements d'ateliers, pour apprendre Obsidian, la gestion des connaissances ou l'IA pas à pas.
 - item.obsidian-starter-course: Un cours vidéo sur Obsidian et la gestion des connaissances personnelles, pour les débutants.
@@ -76,7 +76,6 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.clarity-101: L'enregistrement d'un atelier, pour arrêter de dériver et commencer à concevoir votre vie.
 - item.personal-organization-101: L'enregistrement d'un atelier pour débutants, pour reprendre la main sur vos tâches.
 - item.journaling-deep-dive: L'enregistrement d'un atelier sur le journal comme système d'exploitation de votre vie.
-- item.learn-knowii: L'ordre dans lequel suivre ce que vous possédez. Pour les clients et les membres.
 
 ## Family 4: Books
 
@@ -94,7 +93,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 ## Family 5: Sites
 
 - family-5.title: Sites
-- family-5.count.value: 9 (data)
+- family-5.count.value: 10 (data)
 - family-5.count.label: sites
 - family-5.intro: Là où mon travail vit sur le web. L'essentiel se lit gratuitement.
 - item.dsebastien-net: Mon site principal : articles, newsletter et actualités.
@@ -104,6 +103,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - item.concepts-site.asof: {n} concepts · {date} (data)
 - item.tools-site: Les outils, plugins et utilitaires que j'ai construits.
 - item.store-site: Ma boutique. Elle vend et livre tous mes produits.
+- item.learn-knowii: L'ordre dans lequel suivre ce que vous possédez. Pour les clients et les membres.
 - item.obsidianstarterkit-com: La page d'accueil de l'Obsidian Starter Kit.
 - item.kmfb-site: La page d'accueil de la formation Knowledge Management for Beginners.
 - item.voice-ai-site: La page d'accueil et la documentation de Knowii Voice AI.
@@ -139,9 +139,9 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 
 - family-8.title: Plugins Obsidian
 - family-8.count.value: 22 (data)
-- family-8.count.label: sur le site de la communauté Obsidian
+- family-8.count.label: dans l'annuaire officiel de la communauté
 - family-8.count.date: · 17 déc. 2026 (data)
-- family-8.intro: Des plugins gratuits et open source pour les utilisateurs d'Obsidian. J'en ai construit d'autres, en code fermé, pour moi-même et pour mes clients.
+- family-8.intro: Tous gratuits et open source. J'en ai construit d'autres, en code fermé, pour moi-même et pour mes clients.
 - item.obsidian-dataview-serializer: Écrit les résultats des requêtes Dataview en Markdown.
 - item.obsidian-update-time: Garde la date de création et de mise à jour de chaque note.
 - item.obsidian-journal-base: Des vues Bases pour le journal et les revues périodiques.
