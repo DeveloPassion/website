@@ -26,6 +26,7 @@
     },
     // The rate limit of `/mcp`: 60 requests in 60 seconds for each client
     // address. `namespace_id` is a number chosen for the account, not a
-    // secret: the switch session sets the one of the real account.
-    "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 60, "period": 60 } }]
+    // secret. It must differ from the ones of the other Workers of the
+    // account: two Workers with the same number share one count.
+    "ratelimits": [{ "name": "MCP_RATE_LIMITER", "namespace_id": "620511387", "simple": { "limit": 60, "period": 60 } }]
 }
