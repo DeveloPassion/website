@@ -1,5 +1,7 @@
-// Who I am. The pages, the media kit and, later, the files for agents read
-// this file. The bios are the ones of the media kit.
+// Who I am. The pages, the media kit and the files for agents read this
+// file. The bios are the ones of the media kit: every number in them is
+// confirmed (2026-12-20), so `/llms.txt` and the structured data give the
+// short bio.
 
 import type { Text } from '../i18n/lang.ts'
 

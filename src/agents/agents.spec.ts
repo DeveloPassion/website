@@ -3,6 +3,7 @@ import { openNeeds, openUnconfirmed } from '../../tools/blockers.ts'
 import { DATA } from '../data/check.ts'
 import { SUPPORT_COPY } from '../copy/support.ts'
 import { SOCIAL_IMAGE } from '../data/media-kit.ts'
+import { PROFILE } from '../data/profile.ts'
 import { SERVICES, type ServiceId } from '../data/services.ts'
 import { PORTAL } from '../data/support.ts'
 import { DEALS, FEATURE_FORMATS, type Line } from '../data/topics.ts'
@@ -74,6 +75,12 @@ describe('llms.txt', () => {
         for (const page of pagePaths()) {
             expect(text).toContain(`(${SITE_ORIGIN}${markdownPath(page.path)})`)
         }
+    })
+
+    test('gives my short bio in English and in French, after my summary', () => {
+        expect(text).toContain(`\n\n${PROFILE.bio.short.en}\n\n`)
+        expect(text).toContain(`\n\n${PROFILE.bio.short.fr}\n\n`)
+        expect(text.indexOf(PROFILE.bio.short.en)).toBeGreaterThan(text.indexOf(PROFILE.summary.en))
     })
 
     test('names the plugins family "Obsidian plugins" in each language, with its anchor', () => {
@@ -274,6 +281,22 @@ describe('structured data', () => {
         expect(byType('Person')?.['worksFor']).toEqual({ '@id': 'https://developassion.be/#organization' })
         expect(byType('WebSite')?.['inLanguage']).toEqual(['en', 'fr'])
         expect(graph.filter((node) => node['@type'] === 'Service').length).toBe(SERVICES.filter((service) => service.enabled).length)
+    })
+
+    test('the person is described by my short bio, in the language of the page', () => {
+        for (const page of pagePaths()) {
+            const graph = structuredData(page.id, page.lang)['@graph'] as Record<string, unknown>[]
+            expect(graph.find((node) => node['@type'] === 'Person')?.['description'], page.path).toBe(PROFILE.bio.short[page.lang])
+        }
+    })
+
+    test('/mcp gives my bios with no notice: every number of them is confirmed', () => {
+        for (const lang of LANGS) {
+            const profile = runTool('get_profile', { lang }, { sources: DEFAULT_SOURCES })
+            const data = profile !== undefined && 'data' in profile ? profile.data : {}
+            expect(data['bio']).toEqual({ short: PROFILE.bio.short[lang], long: PROFILE.bio.long.map((paragraph) => paragraph[lang]) })
+            expect(data['notice']).toBeUndefined()
+        }
     })
 
     test('an inner page has a breadcrumb, in its language', () => {

@@ -1,8 +1,9 @@
 // `/llms.txt` (https://llmstxt.org/): the index of the site for language
-// models, in English then in French, from the data files: who I am, the
-// pages with their Markdown form, the services that are on with their
-// formats, the families of the catalog, the contact and booking links, the
-// official profiles and the files for agents. Numbers and lines that are not
+// models, in English then in French, from the data files: who I am (my
+// summary, and my short bio in both languages), the pages with their
+// Markdown form, the services that are on with their formats, the families
+// of the catalog, the contact and booking links, the official profiles and
+// the files for agents. Numbers and lines that are not
 // confirmed are not in it (rule 3 of `./sources.ts`).
 
 import { AGENTS_COPY } from '../copy/agents.ts'
@@ -58,10 +59,12 @@ export function llmsText(sources: AgentSources = DEFAULT_SOURCES, origin?: strin
     const en = AGENTS_COPY.en.llms
     const parts = [
         `# ${SITE_NAME}`,
-        // The description of the home page and my summary: no number in them
-        // (the bios hold numbers that are not all confirmed).
+        // The description of the home page, my summary and my short bio in
+        // both languages. Every number of the bios is confirmed (2026-12-20),
+        // so rule 3 of `./sources.ts` lets them in.
         `> ${text(PAGES_COPY.en.home.description)}`,
         text(PROFILE.summary.en),
+        ...LANGS.map((lang) => text(PROFILE.bio.short[lang])),
         text(en.intro),
         text(AGENTS_COPY.fr.llms.intro),
         ...LANGS.flatMap((lang) => sections(lang, sources, origin)),
