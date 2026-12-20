@@ -29,7 +29,7 @@ import { ACCESSIBILITY_STATEMENT, PRIVACY_POLICY } from '../data/policies.ts'
 import { PROFILE } from '../data/profile.ts'
 import { profileById } from '../data/profiles.ts'
 import { enabledService, enabledServices, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
-import { PORTAL, SUPPORT } from '../data/support.ts'
+import { openPortal, SUPPORT } from '../data/support.ts'
 import { AFFILIATE_PROGRAM, AUDIENCE, DOORS, TOPICS } from '../data/topics.ts'
 import { homeValues, valueHome, valueLine, VALUES } from '../data/values.ts'
 import { formatDate, formatMonth, formatNumber, LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
@@ -428,8 +428,9 @@ function contact(lang: Lang, sources: AgentSources): string {
     ])
 }
 
-function support(lang: Lang): string {
+function support(lang: Lang, sources: AgentSources): string {
     const copy = SUPPORT_COPY[lang]
+    const portal = openPortal(sources.portal)
     return blocks([
         `# ${text(copy.head.title)}`,
         text(copy.head.lead),
@@ -443,7 +444,7 @@ function support(lang: Lang): string {
                 .filter((part) => part !== '')
                 .join('\n\n')
         ),
-        PORTAL.live ? link(PORTAL.text[lang], PORTAL.href) : `${strong(copy.portal.label)} ${text(PORTAL.text[lang])}`,
+        portal !== undefined && link(portal.text[lang], portal.href),
         `${text(copy.invoices.text)}\n\n${list([link(copy.invoices.terms, pathOf('terms', lang)), link(copy.invoices.legal, pathOf('legal', lang))])}`
     ])
 }
@@ -569,7 +570,7 @@ function body(id: PageId, lang: Lang, sources: AgentSources): string {
         case 'contact':
             return contact(lang, sources)
         case 'support':
-            return support(lang)
+            return support(lang, sources)
         case 'legal':
             return legal(lang)
         case 'privacy':

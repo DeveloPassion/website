@@ -405,6 +405,17 @@ describe('files for agents', () => {
         }
     })
 
+    test('the Support page names no customer portal while it is closed, and keeps no empty block', () => {
+        for (const page of PAGES.filter((entry) => entry.route.id === 'support')) {
+            const html = read(page.file)
+            const main = /<main\b[\s\S]*<\/main>/u.exec(html)?.[0] ?? ''
+            expect(main, page.path).not.toContain('my.knowii.net')
+            expect(main, page.path).not.toMatch(/Coming soon|Bientôt|portal-note/u)
+            expect(main, page.path).not.toMatch(/<(p|section|h2|div)\b[^>]*>\s*<\/\1>/u)
+            expect(read(`${page.path}index.md`), page.path).not.toContain('my.knowii.net')
+        }
+    })
+
     test('the footer links to llms.txt on every page', () => {
         for (const page of PAGES) {
             expect(tags(read(page.file), 'a').some((a) => a['href'] === '/llms.txt'), page.path).toBe(true)

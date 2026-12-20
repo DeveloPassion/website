@@ -257,9 +257,9 @@ Main action: follow the entry that fits.
 | 2 | How I start: learn.knowii.net and its help page. | `support` |
 | 3 | I am a Knowii member: the community. | `support` |
 | 4 | I need a person: my address. | `support`, `contact` |
-| 5 | A mention that my.knowii.net is the customer portal that comes soon. No link until it opens. | `support` |
+| 5 | The link to my.knowii.net, the customer portal, once it opens. Until then nothing: no text, no heading, no empty block. | `support` |
 
-The monthly check adds the portal link on the day it opens.
+On the day the portal opens, set `live` of `PORTAL` (`src/data/support.ts`) to `true`: the page, its Markdown form and `/mcp` then show the link.
 
 ### 3.9 Legal
 

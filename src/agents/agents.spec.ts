@@ -1,8 +1,10 @@
 import { describe, expect, test } from 'bun:test'
 import { openNeeds, openUnconfirmed } from '../../tools/blockers.ts'
 import { DATA } from '../data/check.ts'
+import { SUPPORT_COPY } from '../copy/support.ts'
 import { SOCIAL_IMAGE } from '../data/media-kit.ts'
 import { SERVICES, type ServiceId } from '../data/services.ts'
+import { PORTAL } from '../data/support.ts'
 import { DEALS, FEATURE_FORMATS, type Line } from '../data/topics.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { ROUTES } from '../i18n/routes.ts'
@@ -187,6 +189,24 @@ describe('Markdown form of a page', () => {
             const [products] = data['families'] as { count: { value: number } }[]
             expect(products?.count.value).toBe(count)
         }
+    })
+
+    test('the Support page names no customer portal while it is closed, and links to it once it opens', () => {
+        const open: AgentSources = { ...DEFAULT_SOURCES, portal: { ...PORTAL, live: true } }
+        for (const lang of LANGS) {
+            const closed = pageMarkdown('support', lang)
+            expect(closed).not.toContain('my.knowii.net')
+            expect(closed).not.toMatch(/Coming soon|Bientôt/u)
+            expect(pageMarkdown('support', lang, open)).toContain(`${link(PORTAL.text[lang], PORTAL.href)}\n`)
+            const contact = (sources: AgentSources): Record<string, unknown> => {
+                const outcome = runTool('get_contact', { lang }, { sources })
+                return (outcome !== undefined && 'data' in outcome ? outcome.data['support'] : {}) as Record<string, unknown>
+            }
+            expect(contact(DEFAULT_SOURCES)['portal']).toBeUndefined()
+            expect(contact(open)['portal']).toEqual({ name: PORTAL.name, url: PORTAL.href })
+        }
+        expect(PORTAL.live).toBe(false)
+        expect(Object.keys(SUPPORT_COPY.en)).not.toContain('portal')
     })
 
     test('the Legal page gives the company details, the register with its court included', () => {
