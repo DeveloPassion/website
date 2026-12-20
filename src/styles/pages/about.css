@@ -31,7 +31,8 @@
         }
         .about-aside {
             position: sticky;
-            top: 6rem;
+            /* 2rem under the header, on one line or on two (`--header-block-size`). */
+            top: calc(var(--header-block-size, 4rem) + 2rem);
             align-self: start;
         }
     }

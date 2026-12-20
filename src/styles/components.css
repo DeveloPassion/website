@@ -212,11 +212,18 @@ a.arrow:hover::after {
         background-position: 100% 0;
     }
 }
+/*
+ * One line of 4rem. When the content does not fit (the text spacing of a
+ * reader, WCAG 1.4.12), the controls take a second line, at the right edge;
+ * the padding keeps the first line where it is in one line.
+ */
 .header-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 1rem;
-    height: 4rem;
+    gap: 0.5rem 1rem;
+    min-height: 4rem;
+    padding-block: 0.625rem;
     max-width: 75rem;
     margin-inline: auto;
     padding-inline: 1rem;
@@ -366,8 +373,8 @@ a.arrow:hover::after {
     background: var(--surface);
     padding: 0.5rem 1rem 1.5rem;
     /* A long menu scrolls inside the viewport, under the header row. */
-    max-height: calc(100vh - 4rem);
-    max-height: calc(100dvh - 4rem);
+    max-height: calc(100vh - var(--header-block-size, 4rem));
+    max-height: calc(100dvh - var(--header-block-size, 4rem));
     overflow-y: auto;
     overscroll-behavior: contain;
 }
@@ -846,7 +853,8 @@ main {
     }
     .split > header {
         position: sticky;
-        top: 6rem;
+        /* 2rem under the header, on one line or on two (`--header-block-size`). */
+        top: calc(var(--header-block-size, 4rem) + 2rem);
         align-self: start;
     }
 }

@@ -68,6 +68,19 @@ for (const select of selects) {
     })
 }
 
+// Header on two lines: when its content does not fit (the text spacing of a
+// reader), its row grows. The anchor offset of the page (`scroll-padding-top`)
+// and the sticky asides follow its height through `--header-block-size`. In
+// one line, the property is not set and the stylesheets use 4rem.
+const headerRow = document.querySelector<HTMLElement>('.site-header .header-row')
+if (headerRow !== null) {
+    new ResizeObserver(() => {
+        const oneLine = Number.parseFloat(getComputedStyle(headerRow).minHeight)
+        if (headerRow.offsetHeight > oneLine + 1) root.style.setProperty('--header-block-size', `${String(headerRow.offsetHeight)}px`)
+        else root.style.removeProperty('--header-block-size')
+    }).observe(headerRow)
+}
+
 // Phone menu: below 76rem. It closes with Escape, and when the window grows
 // past the breakpoint, where the navigation shows in the header row.
 const menuButton = document.querySelector<HTMLButtonElement>('[data-menu-button]')
