@@ -103,22 +103,22 @@ export const NUMBERS: readonly HandNumber[] = [
         value: 1000,
         plus: true,
         label: {
-            en: 'people use the Obsidian Starter Kit',
-            fr: "personnes utilisent l'Obsidian Starter Kit"
+            en: 'people bought the Obsidian Starter Kit',
+            fr: "personnes ont acheté l'Obsidian Starter Kit"
         },
         checked: '2026-12-18',
-        confirmed: false
+        confirmed: true
     },
     {
         id: 'knowii-members',
-        value: 570,
+        value: 600,
         plus: true,
         label: {
             en: 'members in the Knowii Community',
             fr: 'membres de la Knowii Community'
         },
-        checked: '2026-12-18',
-        confirmed: false
+        checked: '2026-12-20',
+        confirmed: true
     },
     {
         // My plugins in the Obsidian community list.

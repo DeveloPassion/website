@@ -40,8 +40,8 @@ export const PROFILE: Profile = {
     },
     bio: {
         short: {
-            en: 'Sébastien Dubois is an AI and knowledge management expert and a software architect from Belgium, with 20 years in IT. In 2019, he founded DeveloPassion. He created the Obsidian Starter Kit, used by more than 1,000 people, and the Knowii Community. He has published four books, and his newsletter goes to more than 2,000 people by email.',
-            fr: "Sébastien Dubois est expert en IA et en gestion des connaissances, et architecte logiciel. Belge, il travaille dans l'informatique depuis 20 ans. En 2019, il a fondé DeveloPassion. Il a créé l'Obsidian Starter Kit, utilisé par plus de 1\u202F000 personnes, et la Knowii Community. Il a publié quatre livres, et sa newsletter part par e-mail à plus de 2\u202F000 personnes."
+            en: 'Sébastien Dubois is an AI and knowledge management expert and a software architect from Belgium, with 20 years in IT. In 2019, he founded DeveloPassion. He created the Obsidian Starter Kit, bought by more than 1,000 people, and the Knowii Community. He has published four books, and his newsletter goes to more than 2,000 people by email.',
+            fr: "Sébastien Dubois est expert en IA et en gestion des connaissances, et architecte logiciel. Belge, il travaille dans l'informatique depuis 20 ans. En 2019, il a fondé DeveloPassion. Il a créé l'Obsidian Starter Kit, acheté par plus de 1\u202F000 personnes, et la Knowii Community. Il a publié quatre livres, et sa newsletter part par e-mail à plus de 2\u202F000 personnes."
         },
         long: [
             {
@@ -53,8 +53,8 @@ export const PROFILE: Profile = {
                 fr: "En janvier 2019, il a fondé DeveloPassion. Depuis 2020, il aide les gens à sortir de la surcharge d'information avec des systèmes de gestion des connaissances qui fonctionnent, et aujourd'hui, l'essentiel de son travail porte sur l'IA."
             },
             {
-                en: 'He created the Obsidian Starter Kit, used by more than 1,000 people, and the Knowii Community. His four books include The Obsidian Search Handbook, and about 20,000 of his notes are public. He also builds tools: more than 20 Obsidian plugins on the community site, plus closed source ones for himself and his customers. His newsletter goes to more than 2,000 people by email.',
-                fr: "Il a créé l'Obsidian Starter Kit, utilisé par plus de 1\u202F000 personnes, et la Knowii Community. Parmi ses quatre livres figure The Obsidian Search Handbook, et environ 20\u202F000 de ses notes sont publiques. Il construit aussi des outils\u202F: plus de 20 plugins Obsidian sur le site de la communauté Obsidian, et d'autres, en code fermé, pour lui-même et pour ses clients. Sa newsletter part par e-mail à plus de 2\u202F000 personnes."
+                en: 'He created the Obsidian Starter Kit, bought by more than 1,000 people, and the Knowii Community. His four books include The Obsidian Search Handbook, and about 20,000 of his notes are public. He also builds tools: more than 20 Obsidian plugins on the community site, plus closed source ones for himself and his customers. His newsletter goes to more than 2,000 people by email.',
+                fr: "Il a créé l'Obsidian Starter Kit, acheté par plus de 1\u202F000 personnes, et la Knowii Community. Parmi ses quatre livres figure The Obsidian Search Handbook, et environ 20\u202F000 de ses notes sont publiques. Il construit aussi des outils\u202F: plus de 20 plugins Obsidian sur le site de la communauté Obsidian, et d'autres, en code fermé, pour lui-même et pour ses clients. Sa newsletter part par e-mail à plus de 2\u202F000 personnes."
             },
             {
                 en: 'Next to DeveloPassion, he works half time as an IT solution architect for a large financial organization in Belgium.',

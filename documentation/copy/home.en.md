@@ -48,12 +48,12 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - stat-2.value: 2,000+ (data)
 - stat-2.label: people get my newsletter by email
 - stat-2.date: 16 Dec 2026 (data)
-- stat-3.value: 1,000+ (data, not confirmed yet)
-- stat-3.label: people use the Obsidian Starter Kit
+- stat-3.value: 1,000+ (data)
+- stat-3.label: people bought the Obsidian Starter Kit
 - stat-3.date: 18 Dec 2026 (data)
-- stat-4.value: 570+ (data, not confirmed yet)
+- stat-4.value: 600+ (data)
 - stat-4.label: members in the Knowii Community
-- stat-4.date: 18 Dec 2026 (data)
+- stat-4.date: 20 Dec 2026 (data)
 - stat-5.value: 22 (data)
 - stat-5.label: Obsidian plugins on the community site
 - stat-5.date: 17 Dec 2026 (data)
@@ -115,7 +115,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-6.count: 2,000+ (data)
 - tile-7.title: Community
 - tile-7.text: The Knowii Community.
-- tile-7.count: 570+ (data, not confirmed yet)
+- tile-7.count: 600+ (data)
 - tile-8.title: Plugins
 - tile-8.text: My Obsidian plugins on the community site.
 - tile-8.count: 22 (data)

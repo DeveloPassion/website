@@ -5,7 +5,7 @@ import { frenchTypography } from './typography.ts'
 describe('French typography of the media kit files', () => {
     test.each([
         'Il construit aussi des outils : plus de 20 plugins',
-        'utilisé par plus de 1 000 personnes, et 2 000 000 lecteurs',
+        'acheté par plus de 1 000 personnes, et 2 000 000 lecteurs',
         'Les fichiers « on-dark » vont sur un fond sombre ; vraiment ? Oui !',
         `Déjà juste\u202F: rien à changer`
     ])('"%s" follows the rules once fixed', (text) => {

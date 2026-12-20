@@ -329,6 +329,16 @@ describe('facts that are not confirmed, and open [NEED] facts (the collector of 
         expect(formats.some((format) => !format.confirmed)).toBe(true)
     })
 
+    test('/mcp gives a confirmed number with "confirmed": true, and no notice when the answer holds none that is not confirmed', () => {
+        const profile = runTool('get_profile', { lang: 'en' }, { sources: DEFAULT_SOURCES })
+        const data = profile !== undefined && 'data' in profile ? profile.data : {}
+        const numbers = data['numbers'] as { id: string; confirmed: boolean }[]
+        for (const id of ['osk-owners', 'knowii-members']) {
+            expect(numbers.find((number) => number.id === id)?.confirmed, id).toBe(true)
+        }
+        expect(data['notice'] === undefined).toBe(numbers.every((number) => number.confirmed))
+    })
+
     test('no file for agents holds an open [NEED] marker', () => {
         const needs = openNeeds()
         const all = [...agentFiles().values()].join('\n')

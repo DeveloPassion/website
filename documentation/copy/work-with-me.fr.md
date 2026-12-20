@@ -56,9 +56,9 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - sponsor.stat-1.value: 2 000+ (data)
 - sponsor.stat-1.label: lecteurs de ma newsletter, par e-mail
 - sponsor.stat-1.date: 16 déc. 2026 (data)
-- sponsor.stat-2.value: 570+ (data, not confirmed yet)
+- sponsor.stat-2.value: 600+ (data)
 - sponsor.stat-2.label: membres de la Knowii Community
-- sponsor.stat-2.date: 18 déc. 2026 (data)
+- sponsor.stat-2.date: 20 déc. 2026 (data)
 - sponsor.stat-3.value: {publicNotes} (data)
 - sponsor.stat-3.label: notes publiques sur notes.dsebastien.net
 - sponsor.stat-3.date: recalculé à chaque mise à jour du site
