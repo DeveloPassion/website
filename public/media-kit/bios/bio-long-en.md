@@ -1,4 +1,4 @@
-Sébastien Dubois is an AI and knowledge management expert and a software architect from Belgium. He has worked in IT for 20 years, as a developer, technical lead, architect, team leader and IT security expert, and he has been writing code for more than 30 years.
+Sébastien Dubois is an AI expert, knowledge management expert and software architect from Belgium. He has worked in IT for 20 years, as a developer, technical lead, architect, team leader and IT security expert, and he has been writing code for more than 30 years.
 
 In January 2019, he founded DeveloPassion. Since 2020, he has helped people get out of information overload with knowledge management systems that work, and today most of his work is about AI.
 

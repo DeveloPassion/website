@@ -11,8 +11,8 @@ const en = {
     hero: {
         eyebrow: 'DeveloPassion',
         titleStart: "I'm Sébastien Dubois, an ",
-        titleAccent: 'AI and knowledge management',
-        titleEnd: ' expert and a software architect.',
+        titleAccent: 'AI expert, knowledge management expert',
+        titleEnd: ' and software architect.',
         lead: 'DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.',
         primary: 'Work with me',
         secondary: 'See what I make',
@@ -67,9 +67,9 @@ export type HomeCopy = typeof en
 const fr: HomeCopy = {
     hero: {
         eyebrow: 'DeveloPassion',
-        titleStart: 'Je suis Sébastien Dubois, expert en ',
-        titleAccent: 'IA et en gestion des connaissances',
-        titleEnd: ', et architecte logiciel.',
+        titleStart: 'Je suis Sébastien Dubois, ',
+        titleAccent: 'expert en IA, expert en gestion des connaissances',
+        titleEnd: ' et architecte logiciel.',
         lead: "DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.",
         primary: 'Travailler avec moi',
         secondary: 'Voir ce que je crée',

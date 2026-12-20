@@ -7,12 +7,12 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 ## Page
 
 - meta.title: Sébastien Dubois, AI and knowledge management
-- meta.description: I'm Sébastien Dubois, an AI and knowledge management expert and a software architect. DeveloPassion is my company. Work with me, or see what I make. (not in the mockup)
+- meta.description: I'm Sébastien Dubois, an AI expert, knowledge management expert and software architect. DeveloPassion is my company. Work with me, or see what I make. (not in the mockup)
 
 ## Hero
 
 - hero.eyebrow: DeveloPassion
-- hero.title: I'm Sébastien Dubois, an *AI and knowledge management* expert and a software architect.
+- hero.title: I'm Sébastien Dubois, an *AI expert, knowledge management expert* and software architect.
 - hero.lead: DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.
 - hero.action-primary: Work with me
 - hero.action-secondary: See what I make

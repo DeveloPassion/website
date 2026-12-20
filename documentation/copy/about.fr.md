@@ -16,7 +16,7 @@ Page : `/fr/a-propos/`. Maquette : `documentation/design/mockups/src/about.html`
 
 - head.eyebrow: À propos
 - head.title: À propos de moi
-- head.lead: Je suis Sébastien Dubois, expert en IA et en gestion des connaissances, et architecte logiciel. Je vis en Belgique et je travaille dans l'informatique depuis 20 ans. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, je travaille surtout sur l'IA et la gestion des connaissances, avec mon entreprise, DeveloPassion, et Knowii, ma famille de produits.
+- head.lead: Je suis Sébastien Dubois, expert en IA, expert en gestion des connaissances et architecte logiciel. Je vis en Belgique et je travaille dans l'informatique depuis 20 ans. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, je travaille surtout sur l'IA et la gestion des connaissances, avec mon entreprise, DeveloPassion, et Knowii, ma famille de produits.
 
 ## facts
 

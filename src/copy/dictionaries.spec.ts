@@ -1,7 +1,11 @@
 import { describe, expect, test } from 'bun:test'
+import { readFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { CATALOG_LINE_WARNING, checkData, keyDifferences, keyPaths, missingLanguages } from '../data/check.ts'
 import { LANGS } from '../i18n/lang.ts'
 import { UI } from '../i18n/ui.ts'
+import { BIO_FILES } from '../data/media-kit.ts'
+import { PROFILE } from '../data/profile.ts'
 import { COPY } from './index.ts'
 
 const DICTIONARIES: Readonly<Record<string, Readonly<Record<string, unknown>>>> = { ui: UI, ...COPY }
@@ -60,6 +64,33 @@ describe('dictionaries', () => {
     test('the key check sees a missing and an extra key', () => {
         const problems = keyDifferences({ en: { a: 'x', b: { c: 'y' } }, fr: { a: 'x', d: 'z' } }, 'sample')
         expect(problems).toEqual(['sample.fr: no key b.c', 'sample.en: no key d'])
+    })
+})
+
+describe('the three roles', () => {
+    // The roles are a list with one "and": the old form had two
+    // ("an AI and knowledge management expert and a software architect").
+    const OLD_FORMS = [
+        /AI and knowledge management expert/u,
+        /expert and a software architect/u,
+        /IA et en gestion des connaissances/u,
+        /connaissances, et architecte/u
+    ]
+    const bio = (file: string): string => readFileSync(fileURLToPath(new URL(`../../public/media-kit/${file}`, import.meta.url)), 'utf8')
+    const bioFiles = Object.values(BIO_FILES).map((files) => ({ en: bio(files.en), fr: bio(files.fr) }))
+    const texts = [...Object.values(DICTIONARIES), PROFILE, ...bioFiles].map((value) => JSON.stringify(value))
+
+    test.each(OLD_FORMS.map((form) => [form.source, form] as const))('no page dictionary and no bio holds "%s"', (_, form) => {
+        for (const text of texts) {
+            expect(text).not.toMatch(form)
+        }
+    })
+
+    test('the bios start with the three roles', () => {
+        for (const files of bioFiles) {
+            expect(files.en).toStartWith('Sébastien Dubois is an AI expert, knowledge management expert and software architect from Belgium')
+            expect(files.fr).toStartWith('Sébastien Dubois est expert en IA, expert en gestion des connaissances et architecte logiciel.')
+        }
     })
 })
 

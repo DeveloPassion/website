@@ -11,7 +11,7 @@ const en = {
     head: {
         eyebrow: 'About',
         title: 'About me',
-        lead: "I'm Sébastien Dubois, an AI and knowledge management expert and a software architect from Belgium. I've worked in IT for {years} years, and since 2020 I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management, through my company, DeveloPassion, and Knowii, my family of products."
+        lead: "I'm Sébastien Dubois, an AI expert, knowledge management expert and software architect from Belgium. I've worked in IT for {years} years, and since 2020 I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management, through my company, DeveloPassion, and Knowii, my family of products."
     },
     facts: {
         label: 'Facts',
@@ -68,7 +68,7 @@ const fr: AboutCopy = {
     head: {
         eyebrow: 'À propos',
         title: 'À propos de moi',
-        lead: "Je suis Sébastien Dubois, expert en IA et en gestion des connaissances, et architecte logiciel. Je vis en Belgique et je travaille dans l'informatique depuis {years} ans. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, je travaille surtout sur l'IA et la gestion des connaissances, avec mon entreprise, DeveloPassion, et Knowii, ma famille de produits."
+        lead: "Je suis Sébastien Dubois, expert en IA, expert en gestion des connaissances et architecte logiciel. Je vis en Belgique et je travaille dans l'informatique depuis {years} ans. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, je travaille surtout sur l'IA et la gestion des connaissances, avec mon entreprise, DeveloPassion, et Knowii, ma famille de produits."
     },
     facts: {
         label: 'En bref',
