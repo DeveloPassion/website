@@ -188,6 +188,85 @@ describe('pages', () => {
     })
 })
 
+describe('the legal pages', () => {
+    const LEGAL_PAGES = PAGES.filter((page) => ['legal', 'privacy', 'accessibility'].includes(page.route.id))
+    const page = (id: string, lang: 'en' | 'fr'): string => {
+        const found = LEGAL_PAGES.find((entry) => entry.route.id === id && entry.lang === lang)
+        if (found === undefined) throw new Error(`No page ${id} in ${lang}`)
+        return read(found.file)
+    }
+    /** The visible text of a page: no script, no tag, the entities of the build decoded, white space collapsed. */
+    const textOf = (html: string): string =>
+        html
+            .replace(/<script\b[\s\S]*?<\/script>/gu, '')
+            .replace(/<[^>]+>/gu, ' ')
+            .replace(/&#39;/gu, "'")
+            .replace(/&quot;/gu, '"')
+            .replace(/&amp;/gu, '&')
+            .replace(/[ \t\n]+/gu, ' ')
+
+    test('the six pages are built', () => {
+        expect(LEGAL_PAGES).toHaveLength(6)
+    })
+
+    test.each(LEGAL_PAGES.map((entry) => [entry.path, entry] as const))(
+        '%s and its Markdown form: no [NEED] marker, no mark, no raw Markdown link, no empty paragraph',
+        (_path, entry) => {
+            const html = read(entry.file)
+            const markdown = read(`${entry.path}index.md`)
+            for (const body of [textOf(html), markdown]) {
+                expect(body).not.toContain('[NEED')
+                expect(body).not.toMatch(/\{\w+\}/u)
+            }
+            // The main content: the footer has an empty live region on purpose (the status of the newsletter form).
+            const main = /<main\b[\s\S]*<\/main>/u.exec(html)?.[0] ?? ''
+            expect(main).not.toBe('')
+            expect(main).not.toContain('class="need"')
+            expect(textOf(main)).not.toContain('](')
+            expect(main).not.toMatch(/<p\b[^>]*>\s*<\/p>/u)
+        }
+    )
+
+    test('no page and no Markdown file keeps a date mark of the policies', () => {
+        const files = readdirSync(DIST, { recursive: true, encoding: 'utf8' })
+            .filter((file) => /\.(?:html|md)$/u.test(file) || file.endsWith('llms.txt'))
+            .map((file) => `/${file.split(sep).join('/')}`)
+        for (const file of files) {
+            expect(read(file), file).not.toMatch(/\{(?:updated|statementDate|checkDate)\}/u)
+        }
+    })
+
+    test('the Legal page names the court of the register in both languages', () => {
+        expect(textOf(page('legal', 'en'))).toContain('Register of legal persons RPM Hainaut, division Charleroi')
+        expect(textOf(page('legal', 'fr'))).toContain('Registre des personnes morales RPM Hainaut, division Charleroi')
+        // The official name is French: on the English page it says so.
+        expect(page('legal', 'en')).toContain('<span lang="fr">Hainaut, division Charleroi</span>')
+        expect(page('legal', 'fr')).not.toContain('<span lang="fr">')
+    })
+
+    test('the Privacy policy shows its lists, its links to other sites and the date of its last update', () => {
+        const en = page('privacy', 'en')
+        const fr = page('privacy', 'fr')
+        for (const html of [en, fr]) {
+            expect(html.match(/<li>/gu)?.length).toBeGreaterThanOrEqual(3 + 3 + 3 + 3 + 7)
+            expect(tags(html, 'a').map((a) => a['href'])).toContain('https://www.cloudflare.com/privacypolicy/')
+        }
+        expect(tags(en, 'a').map((a) => a['href'])).toContain('https://www.dataprotectionauthority.be/')
+        expect(tags(fr, 'a').map((a) => a['href'])).toContain('https://www.autoriteprotectiondonnees.be/')
+        expect(textOf(en)).toContain('Last update: 20 Dec 2026.')
+        expect(textOf(fr)).toContain('Dernière mise à jour\u202F: 20 déc. 2026.')
+    })
+
+    test('the Accessibility statement shows its two dates', () => {
+        expect(textOf(page('accessibility', 'en'))).toContain(
+            'I wrote this statement on 18 Dec 2026. The last check of the site was on 18 Dec 2026.'
+        )
+        expect(textOf(page('accessibility', 'fr'))).toContain(
+            "J'ai rédigé cette déclaration le 18 déc. 2026. La dernière vérification du site date du 18 déc. 2026."
+        )
+    })
+})
+
 describe('no other host for fonts, styles and scripts', () => {
     const external = (url: string | undefined): boolean => url !== undefined && /^(?:[a-z]+:)?\/\//iu.test(url) && !url.startsWith(SITE_ORIGIN)
     /** The one other host allowed for a script: the analytics proxy of the build, on every page, or on none. */

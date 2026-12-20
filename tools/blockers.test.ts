@@ -12,13 +12,8 @@ describe('blockers', () => {
         expect(needLabel(marker)).toBe('[NEED: court of the seat]')
     })
 
-    test('the open markers name their page, once for both languages', () => {
-        const needs = openNeeds()
-        const keys = needs.map((entry) => `${entry.page}: ${entry.need}`)
-        expect(new Set(keys).size).toBe(keys.length)
-        for (const entry of needs) {
-            expect(['privacy', 'accessibility']).toContain(entry.page)
-        }
+    test('no marker is open: the legal pages hold all their facts', () => {
+        expect(openNeeds()).toEqual([])
     })
 
     test('a component shows on its page, the header and the footer on every page', () => {

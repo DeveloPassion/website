@@ -25,13 +25,14 @@ import { CONTACT } from '../data/contact.ts'
 import { LEGAL, TERMS, TERMS_NAME } from '../data/legal.ts'
 import { fileName, filesInOrder, LOGOS, mediaKitHref, PHOTO, TEXT_FILES } from '../data/media-kit.ts'
 import { HOME_BAND, numberById, type NumberId } from '../data/numbers.ts'
+import { ACCESSIBILITY_STATEMENT, PRIVACY_POLICY } from '../data/policies.ts'
 import { PROFILE } from '../data/profile.ts'
 import { profileById } from '../data/profiles.ts'
 import { enabledService, enabledServices, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
 import { PORTAL, SUPPORT } from '../data/support.ts'
 import { AFFILIATE_PROGRAM, AUDIENCE, DEALS, DOORS, FEATURE_FORMATS, TOPICS } from '../data/topics.ts'
 import { homeValues, valueHome, valueLine, VALUES } from '../data/values.ts'
-import { formatMonth, formatNumber, LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
+import { formatDate, formatMonth, formatNumber, LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
 import { anchorHref, pathOf, sectionHref, type PageId } from '../i18n/routes.ts'
 import { fill, UI } from '../i18n/ui.ts'
 import { pieces } from '../lib/marks.ts'
@@ -482,6 +483,7 @@ function section(level: 2 | 3, title: string, parts: readonly (string | undefine
 function privacy(lang: Lang): string {
     const copy = PRIVACY_COPY[lang]
     const email = link(CONTACT.email, mail)
+    const cloudflare = link(copy.retention.cloudflare, PRIVACY_POLICY.cloudflarePolicy)
     return blocks([
         `# ${text(copy.head.title)}`,
         text(copy.head.lead),
@@ -490,23 +492,42 @@ function privacy(lang: Lang): string {
             fillMd(copy.responsible.p2, { email })
         ]),
         `## ${text(copy.collected.title)}`,
-        section(3, copy.collected.newsletter.title, [text(copy.collected.newsletter.p1)]),
+        section(3, copy.collected.newsletter.title, [text(copy.collected.newsletter.p1), text(copy.collected.newsletter.p2)]),
         section(3, copy.collected.analytics.title, [text(copy.collected.analytics.p1)]),
-        section(3, copy.collected.logs.title, [text(copy.collected.logs.p1)]),
+        section(3, copy.collected.logs.title, [text(copy.collected.logs.p1), text(copy.collected.logs.p2)]),
         section(3, copy.collected.not.title, [list(copy.collected.not.items.map(text))]),
-        section(2, copy.purposes.title, [list(copy.purposes.items.map(text))]),
-        section(2, copy.rights.title, [fillMd(copy.rights.p1, { email })])
+        section(2, copy.purposes.title, [list(copy.purposes.items.map(text)), text(copy.purposes.basis.p1), text(copy.purposes.basis.p2)]),
+        section(2, copy.processors.title, [list(copy.processors.items.map(text)), text(copy.processors.p1), text(copy.processors.p2)]),
+        section(2, copy.retention.title, [list(copy.retention.items.map((item) => fillMd(item, { cloudflare }))), text(copy.retention.p1)]),
+        section(2, copy.rights.title, [
+            text(copy.rights.p1),
+            list(copy.rights.items.map(text)),
+            fillMd(copy.rights.p2, { email }),
+            fillMd(copy.rights.p3, { authority: link(copy.rights.authority, PRIVACY_POLICY.authority[lang]) })
+        ]),
+        section(2, copy.changes.title, [
+            fillMd(copy.changes.p1, { updated: text(formatDate(PRIVACY_POLICY.updated, lang)) }),
+            text(copy.changes.p2)
+        ])
     ])
 }
 
 function accessibility(lang: Lang): string {
     const copy = ACCESSIBILITY_COPY[lang]
+    const email = link(CONTACT.email, mail)
     return blocks([
         `# ${text(copy.head.title)}`,
         text(copy.head.lead),
         section(2, copy.target.title, [text(copy.target.p1), text(copy.target.p2), list(copy.target.items.map(text))]),
-        section(2, copy.scope.title, [text(copy.scope.p1), text(copy.scope.p2)]),
-        section(2, copy.report.title, [fillMd(copy.report.p1, { email: link(CONTACT.email, mail) })])
+        section(2, copy.scope.title, [text(copy.scope.p1), text(copy.scope.p2), text(copy.scope.p3), fillMd(copy.scope.p4, { email })]),
+        section(2, copy.gaps.title, [text(copy.gaps.p1), text(copy.gaps.p2), text(copy.gaps.p3), text(copy.gaps.p4)]),
+        section(2, copy.report.title, [fillMd(copy.report.p1, { email })]),
+        section(2, copy.statement.title, [
+            fillMd(copy.statement.p1, {
+                statementDate: text(formatDate(ACCESSIBILITY_STATEMENT.written, lang)),
+                checkDate: text(formatDate(ACCESSIBILITY_STATEMENT.checked, lang))
+            })
+        ])
     ])
 }
 

@@ -20,6 +20,7 @@ import * as contact from './contact.ts'
 import * as legal from './legal.ts'
 import * as mediaKit from './media-kit.ts'
 import * as numbers from './numbers.ts'
+import * as policies from './policies.ts'
 import * as profile from './profile.ts'
 import * as profiles from './profiles.ts'
 import * as services from './services.ts'
@@ -34,6 +35,7 @@ export const DATA_FILES: Readonly<Record<string, Readonly<Record<string, unknown
     legal,
     'media-kit': mediaKit,
     numbers,
+    policies,
     profile,
     profiles,
     services,

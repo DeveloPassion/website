@@ -134,6 +134,45 @@ describe('Markdown form of a page', () => {
         expect(pageMarkdown('legal', 'fr')).toContain('**Registre des personnes morales**: RPM Hainaut, division Charleroi')
         expect(markdown).not.toContain('NEED')
     })
+
+    test('the Privacy policy gives every block of its copy, with its links and the date of its last update', () => {
+        const en = pageMarkdown('privacy', 'en')
+        const fr = pageMarkdown('privacy', 'fr')
+        expect(en).toContain('The form sends your address to Ghost(Pro), the service that hosts dsebastien.net.')
+        expect(en).toContain('For each request, Cloudflare processes your IP address')
+        expect(en).toContain('The legal basis for the analytics and the server logs is my legitimate interest')
+        expect(en).toContain('## Who processes it\n\n- Cloudflare (United States): the hosting of this site\n')
+        expect(en).toContain(
+            '- The server logs: for the period that Cloudflare sets, in the [Cloudflare privacy policy](https://www.cloudflare.com/privacypolicy/)\n'
+        )
+        expect(en).toContain('- Take back your consent at any time\n')
+        expect(en).toContain('contact the Belgian [Data Protection Authority](https://www.dataprotectionauthority.be/).')
+        expect(en).toContain('Last update: 20 Dec 2026.')
+        expect(fr).toContain("adressez-vous à l'[Autorité de protection des données](https://www.autoriteprotectiondonnees.be/), en Belgique.")
+        expect(fr).toContain('[politique de confidentialité de Cloudflare](https://www.cloudflare.com/privacypolicy/)')
+        expect(fr).toContain('Dernière mise à jour\u202F: 20 déc. 2026.')
+        for (const markdown of [en, fr]) {
+            expect(markdown).not.toMatch(/\{\w+\}/u)
+            expect(markdown).not.toContain('NEED')
+            expect(markdown.match(/^- /gmu)?.length).toBe(3 + 3 + 3 + 3 + 7)
+        }
+    })
+
+    test('the Accessibility statement gives every block of its copy and its two dates', () => {
+        const en = pageMarkdown('accessibility', 'en')
+        const fr = pageMarkdown('accessibility', 'fr')
+        expect(en).toContain('The two PDF files of the terms and conditions (older documents, in French) do not meet the target.')
+        expect(en).toContain('Do you need the terms in another format? Write to [sebastien@developassion.be](mailto:sebastien@developassion.be).')
+        expect(en).toContain('## Known gaps\n\nBefore the launch, every page of the site')
+        expect(en).toContain('No test with a screen reader was done yet.')
+        expect(en).toContain('I wrote this statement on 18 Dec 2026. The last check of the site was on 18 Dec 2026.')
+        expect(fr).toContain("J'ai rédigé cette déclaration le 18 déc. 2026. La dernière vérification du site date du 18 déc. 2026.")
+        expect(fr).toContain('les deux pages «\u00A0introuvable\u00A0»')
+        for (const markdown of [en, fr]) {
+            expect(markdown).not.toMatch(/\{\w+\}/u)
+            expect(markdown).not.toContain('NEED')
+        }
+    })
 })
 
 describe('structured data', () => {
@@ -292,7 +331,6 @@ describe('facts that are not confirmed, and open [NEED] facts (the collector of 
 
     test('no file for agents holds an open [NEED] marker', () => {
         const needs = openNeeds()
-        expect(needs.length).toBeGreaterThan(0)
         const all = [...agentFiles().values()].join('\n')
         expect(all).not.toContain('[NEED')
         for (const need of needs) {
