@@ -101,6 +101,80 @@ describe('status codes', () => {
     })
 })
 
+describe('the www host', () => {
+    const at = (url: string, method = 'GET', init: RequestInit = {}): Promise<Response> => worker.fetch(new Request(url, { method, ...init }), env)
+
+    /** A 301 to the site host, with no body and the security headers of the other redirects. */
+    async function expectToSite(response: Response, location: string): Promise<void> {
+        expect(response.status).toBe(301)
+        expect(response.headers.get('location')).toBe(location)
+        expect(new URL(response.headers.get('location') ?? '').host).toBe('developassion.be')
+        expect(response.headers.get('x-content-type-options')).toBe('nosniff')
+        expect(response.headers.get('strict-transport-security')).toBe('max-age=31536000')
+        expect(response.headers.get('x-from-headers-file')).toBeNull()
+        expect(await response.text()).toBe('')
+    }
+
+    test('the home page on www answers 301 to the home page of the site host', async () => {
+        await expectToSite(await at('https://www.developassion.be/'), 'https://developassion.be/')
+    })
+
+    test('a deep path keeps its path and its query exactly', async () => {
+        await expectToSite(await at('https://www.developassion.be/fr/a-propos/?x=1&y=%2F'), 'https://developassion.be/fr/a-propos/?x=1&y=%2F')
+    })
+
+    test('/terms/, a terms PDF file and a moved path redirect to the same path, before the other rules', async () => {
+        await expectToSite(await at('https://www.developassion.be/terms/'), 'https://developassion.be/terms/')
+        await expectToSite(await at('https://www.developassion.be/ConditionsGeneralesDeveloPassionV2.pdf'), 'https://developassion.be/ConditionsGeneralesDeveloPassionV2.pdf')
+        await expectToSite(await at('https://www.developassion.be/team/'), 'https://developassion.be/team/')
+        await expectToSite(await at('https://www.developassion.be/about/', 'GET', { headers: { accept: 'text/markdown' } }), 'https://developassion.be/about/')
+    })
+
+    test('every method answers 301: HEAD, and POST to /mcp', async () => {
+        await expectToSite(await at('https://www.developassion.be/about/', 'HEAD'), 'https://developassion.be/about/')
+        const post = await at('https://www.developassion.be/mcp', 'POST', {
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'tools/list' })
+        })
+        await expectToSite(post, 'https://developassion.be/mcp')
+    })
+
+    test('a path that looks like another host stays on the site host', async () => {
+        await expectToSite(await at('https://www.developassion.be//evil.example/x'), 'https://developassion.be//evil.example/x')
+        await expectToSite(await at('https://www.developassion.be/a//evil.example'), 'https://developassion.be/a//evil.example')
+        // The URL parser turns a backslash into a slash in an https path.
+        await expectToSite(await at('https://www.developassion.be/\\evil.example'), 'https://developassion.be//evil.example')
+        await expectToSite(await at('https://www.developassion.be/%2F%2Fevil.example'), 'https://developassion.be/%2F%2Fevil.example')
+    })
+
+    test('the host compares in lower case and without its port', async () => {
+        await expectToSite(await at('https://WWW.DeveloPassion.BE/about/'), 'https://developassion.be/about/')
+        await expectToSite(await at('https://www.developassion.be:8443/about/?a=1'), 'https://developassion.be/about/?a=1')
+        await expectToSite(await at('http://www.developassion.be/'), 'https://developassion.be/')
+    })
+
+    test('no other host is redirected: the bare host, a local run, a look-alike host', async () => {
+        const hosts = [
+            'https://developassion.be',
+            'http://localhost:8787',
+            'http://127.0.0.1:8787',
+            'https://developassion.example.workers.dev',
+            'https://unknown.example',
+            'https://www.developassion.be.evil.example',
+            'https://wwwdevelopassion.be',
+            // A trailing dot is another host name for the rule: it is served as it is, never sent elsewhere.
+            'https://www.developassion.be.',
+            'https://www.www.developassion.be',
+            'https://evil.example.www.developassion.be'
+        ]
+        for (const host of hosts) {
+            const response = await at(`${host}/about/`)
+            expect(response.status).toBe(200)
+            expect(response.headers.get('location')).toBeNull()
+        }
+    })
+})
+
 describe('discovery files', () => {
     test('the API catalog has the linkset media type and its Link header, also for HEAD', async () => {
         for (const method of ['GET', 'HEAD']) {

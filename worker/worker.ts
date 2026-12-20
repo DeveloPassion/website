@@ -1,6 +1,8 @@
 // The Worker of the site: it runs before the static assets (`run_worker_first`
 // in `wrangler.jsonc`) and gives them back through the `ASSETS` binding, with
 // these additions (section 2.3 and 2.4 of `documentation/site-map.md`):
+// 0. a request on `www.` + the site host answers 301 to the same path and
+//    query on the site host, before any other rule;
 // 1. a page asked for as `text/markdown` gets its Markdown form (built at
 //    `<page path>index.md`), with `Vary: Accept`;
 // 2. every page gets the `Link` header: its Markdown form, `llms.txt`, the
@@ -63,6 +65,20 @@ export const OWN_HEADERS: Readonly<Record<string, string>> = {
     'strict-transport-security': 'max-age=31536000',
     'x-frame-options': 'DENY',
     'cross-origin-resource-policy': 'same-site'
+}
+
+/** The host of the site (from `SITE_ORIGIN`), and the `www` host that redirects to it. */
+const SITE_HOST = new URL(SITE_ORIGIN).hostname
+const WWW_HOST = `www.${SITE_HOST}`
+
+/**
+ * The redirect of the `www` host: the same path and query on the site origin.
+ * The target starts with `SITE_ORIGIN` and a path always starts with `/`, so
+ * no request can make it point to another host. `undefined` for any other host.
+ */
+export function wwwRedirect(url: URL): string | undefined {
+    if (url.hostname.toLowerCase() !== WWW_HOST) return undefined
+    return `${SITE_ORIGIN}${url.pathname}${url.search}`
 }
 
 function own(body: BodyInit | null, status: number, headers: Readonly<Record<string, string>> = {}): Response {
@@ -225,6 +241,9 @@ export function createWorker(options: WorkerOptions = {}): { fetch(request: Requ
         async fetch(request, env) {
             const url = new URL(request.url)
             const path = url.pathname
+
+            const www = wwwRedirect(url)
+            if (www !== undefined) return own(null, 301, { location: www, 'cache-control': 'public, max-age=3600' })
 
             if (path === MCP_PATH) return mcp(request, env, limiter, sources)
 
