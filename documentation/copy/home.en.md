@@ -6,13 +6,13 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 
 ## Page
 
-- meta.title: Sébastien Dubois, AI and knowledge management
-- meta.description: I'm Sébastien Dubois, an AI expert, knowledge management expert and software architect. DeveloPassion is my company. Work with me, or see what I make. (not in the mockup)
+- meta.title: Sébastien Dubois, knowledge management and AI
+- meta.description: I'm Sébastien Dubois, a knowledge management expert, AI expert and software architect. DeveloPassion is my company. Work with me, or see what I make. (not in the mockup)
 
 ## Hero
 
 - hero.eyebrow: DeveloPassion
-- hero.title: I'm Sébastien Dubois, an *AI expert, knowledge management expert* and software architect.
+- hero.title: I'm Sébastien Dubois, a *knowledge management expert, AI expert* and software architect.
 - hero.lead: DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.
 - hero.action-primary: Work with me
 - hero.action-secondary: See what I make
@@ -130,7 +130,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - about.portrait.alt: Portrait of Sébastien Dubois
 - about.eyebrow: About
 - about.title: 20 years in IT, and a lot of notes
-- about.lead: I've been a developer, an architect, a team leader and an IT security expert. Since 2020, I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management.
+- about.lead: I've been a developer, an architect, a team leader and an IT security expert. Since 2020, I've helped people get out of information overload with systems that work. Today, most of my work is about knowledge management and AI.
 - value-1.title: Sharing what I learn
 - value-1.text: I've made {publicNotes} of my notes public.
 - value-2.title: Systems over willpower

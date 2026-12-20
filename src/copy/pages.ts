@@ -17,10 +17,10 @@ export type PagesCopy = Readonly<Record<PageId, PageMeta>>
 
 const en: PagesCopy = {
     home: {
-        title: 'Sébastien Dubois, AI and knowledge management',
+        title: 'Sébastien Dubois, knowledge management and AI',
         description:
-            "I'm Sébastien Dubois, an AI expert, knowledge management expert and software architect. DeveloPassion is my company. Work with me, or see what I make.",
-        heading: 'Sébastien Dubois, AI and knowledge management'
+            "I'm Sébastien Dubois, a knowledge management expert, AI expert and software architect. DeveloPassion is my company. Work with me, or see what I make.",
+        heading: 'Sébastien Dubois, knowledge management and AI'
     },
     'work-with-me': {
         title: 'Work with me',
@@ -43,7 +43,7 @@ const en: PagesCopy = {
     about: {
         title: 'About',
         description:
-            "I'm Sébastien Dubois, an AI expert, knowledge management expert and software architect from Belgium.",
+            "I'm Sébastien Dubois, a knowledge management expert, AI expert and software architect from Belgium.",
         heading: 'About me'
     },
     'what-i-make': {
@@ -87,10 +87,10 @@ const en: PagesCopy = {
 
 const fr: PagesCopy = {
     home: {
-        title: 'Sébastien Dubois, IA et gestion des connaissances',
+        title: 'Sébastien Dubois, gestion des connaissances et IA',
         description:
-            'Je suis Sébastien Dubois, expert en IA, expert en gestion des connaissances et architecte logiciel. DeveloPassion est mon entreprise. Travaillez avec moi, ou découvrez ce que je crée.',
-        heading: 'Sébastien Dubois, IA et gestion des connaissances'
+            'Je suis Sébastien Dubois, expert en gestion des connaissances, expert en IA et architecte logiciel. DeveloPassion est mon entreprise. Travaillez avec moi, ou découvrez ce que je crée.',
+        heading: 'Sébastien Dubois, gestion des connaissances et IA'
     },
     'work-with-me': {
         title: 'Travailler avec moi',
@@ -113,7 +113,7 @@ const fr: PagesCopy = {
     about: {
         title: 'À propos',
         description:
-            'Je suis Sébastien Dubois, expert en IA, expert en gestion des connaissances et architecte logiciel, en Belgique.',
+            'Je suis Sébastien Dubois, expert en gestion des connaissances, expert en IA et architecte logiciel, en Belgique.',
         heading: 'À propos de moi'
     },
     'what-i-make': {
