@@ -13,7 +13,8 @@ html {
     font-size: 100%;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
-    scroll-padding-top: 5rem;
+    /* The header row and 1rem; the script of the header sets the height of a row on two lines. */
+    scroll-padding-top: calc(var(--header-block-size, 4rem) + 1rem);
     scrollbar-gutter: stable;
 }
 body {
