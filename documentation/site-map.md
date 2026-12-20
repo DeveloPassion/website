@@ -347,7 +347,7 @@ Links to the same page in the other language. It never guesses from the browser.
 
 ### 4.4 Theme switcher
 
-Copied from the notes website. Two themes, Aurora and Signal, each with light and dark modes. Aurora is the default, as it is. No animated network background. The theme tokens stay free of notes-website code.
+Copied from the notes website. Two themes, Aurora and Signal, each with light and dark modes. Aurora is the default, as it is. The hero of the home page, and only it, has the network of the home page of the notes website behind it: linked nodes that drift slowly, one still frame when the reader asks for less motion (decided on 2026-12-20, which replaces "no animated network background"). The theme tokens stay free of notes-website code.
 
 ### 4.5 Command palette
 

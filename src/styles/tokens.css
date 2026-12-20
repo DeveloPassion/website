@@ -40,6 +40,8 @@
     /* The second accent: violet in Aurora, magenta in Signal. */
     --violet: var(--theme-violet);
     --card-edge-hover: var(--theme-card-edge-hover);
+    /* The nodes of the network behind the hero of the home page. */
+    --network: var(--theme-network);
     --border: var(--theme-border);
     --border-strong: var(--theme-border-strong);
     /* The edge of a field or a select: 3:1 on every surface (WCAG 1.4.11). */

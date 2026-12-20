@@ -1,7 +1,9 @@
 ---
 // The home page, in seven blocks (section 3.1 of the site map): who I am,
 // three doors, the numbers with their dates, the services, what I make, a
-// short about, the contact block.
+// short about, the contact block. Behind the hero, a network of nodes drifts
+// slowly (`NetworkBackground.astro`); the text of the hero carries
+// `data-network-quiet`, so that the network stays faint behind it.
 import { Image } from 'astro:assets'
 import portrait from '../assets/sebastien-dubois-portrait.jpg'
 import { HOME_COPY } from '../copy/home.ts'
@@ -17,6 +19,7 @@ import { formatMonth, formatNumber, type Lang } from '../i18n/lang.ts'
 import { anchorHref, pathOf, sectionHref } from '../i18n/routes.ts'
 import { fill } from '../i18n/ui.ts'
 import { trackEvent } from '../lib/events.ts'
+import NetworkBackground from './NetworkBackground.astro'
 import NumberStat from './NumberStat.astro'
 
 interface Props {
@@ -39,19 +42,20 @@ const years = numberById('years-in-it').value
 const pad = (index: number): string => String(index + 1).padStart(2, '0')
 ---
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero" aria-labelledby="hero-title" data-network-scope>
+    <NetworkBackground />
     <div class="wrap hero-grid">
         <div>
-            <span class="eyebrow">{copy.hero.eyebrow}</span>
-            <h1 class="display" id="hero-title">
+            <span class="eyebrow" data-network-quiet>{copy.hero.eyebrow}</span>
+            <h1 class="display" id="hero-title" data-network-quiet>
                 {copy.hero.titleStart}<em>{copy.hero.titleAccent}</em>{copy.hero.titleEnd}
             </h1>
-            <p class="lead">{copy.hero.lead}</p>
-            <div class="actions">
+            <p class="lead" data-network-quiet>{copy.hero.lead}</p>
+            <div class="actions" data-network-quiet>
                 <a class="button" href={pathOf('work-with-me', lang)}>{copy.hero.primary}</a>
                 <a class="button-quiet" href={pathOf('what-i-make', lang)}>{copy.hero.secondary}</a>
             </div>
-            <p class="hero-meta">
+            <p class="hero-meta" data-network-quiet>
                 {`${LEGAL.name} ${LEGAL.form} · ${PROFILE.country[lang]} · ${fill(copy.hero.since, { month: formatMonth(PROFILE.companyStart, lang) })}`}
             </p>
         </div>
