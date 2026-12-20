@@ -1,5 +1,6 @@
-// What the files for agents read: the services and the catalog items, which
-// the tests replace to switch a service off, and the rules that every file
+// What the files for agents read: the services, the catalog items and the
+// formats and deals of "Work with me", which the tests replace to switch a
+// service off or to mark a line as not confirmed, and the rules that every file
 // for agents follows.
 //
 // 1. A service whose switch is off is nowhere: the files read the services
@@ -14,6 +15,7 @@
 import { ITEMS, type Item } from '../data/catalog.ts'
 import { numberById, numberText, type HandNumber, type NumberId } from '../data/numbers.ts'
 import { enabledService, SERVICES, type Service } from '../data/services.ts'
+import { DEALS, FEATURE_FORMATS, type Line } from '../data/topics.ts'
 import { AGENTS_COPY } from '../copy/agents.ts'
 import { formatDate, type Lang } from '../i18n/lang.ts'
 import { SERVICE_ITEMS } from '../palette/entries.ts'
@@ -21,9 +23,13 @@ import { SERVICE_ITEMS } from '../palette/entries.ts'
 export interface AgentSources {
     readonly services: readonly Service[]
     readonly items: readonly Item[]
+    /** The formats under "Feature me". */
+    readonly formats: readonly Line[]
+    /** The kinds of deal under "Sponsor me or make a deal". */
+    readonly deals: readonly Line[]
 }
 
-export const DEFAULT_SOURCES: AgentSources = { services: SERVICES, items: ITEMS }
+export const DEFAULT_SOURCES: AgentSources = { services: SERVICES, items: ITEMS, formats: FEATURE_FORMATS, deals: DEALS }
 
 /** The catalog items that agents get: an item that is also a service shows only when its service is on. */
 export function agentItems(sources: AgentSources = DEFAULT_SOURCES): readonly Item[] {

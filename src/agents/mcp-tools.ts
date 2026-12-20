@@ -16,7 +16,7 @@ import { PROFILE } from '../data/profile.ts'
 import { PROFILES } from '../data/profiles.ts'
 import { enabledServices, FORMATS } from '../data/services.ts'
 import { PORTAL, SUPPORT } from '../data/support.ts'
-import { AFFILIATE_PROGRAM, AUDIENCE, DEALS, DOORS, FEATURE_FORMATS, TOPICS } from '../data/topics.ts'
+import { AFFILIATE_PROGRAM, AUDIENCE, DOORS, TOPICS } from '../data/topics.ts'
 import { VALUES, valueLine } from '../data/values.ts'
 import { LANGS, otherLang, type Lang } from '../i18n/lang.ts'
 import { anchorHref, pathOf, ROUTES, sectionHref } from '../i18n/routes.ts'
@@ -357,8 +357,8 @@ const TOOLS: readonly Tool[] = [
                             name: service.name[lang],
                             url: absolute(sectionHref(service.id, lang), origin)
                         })),
-                        featureMe: { topics: TOPICS.map((topic) => topic[lang]), formats: FEATURE_FORMATS.map((line) => ({ text: line.text[lang], confirmed: line.confirmed })) },
-                        sponsorOrDeal: { audience: AUDIENCE[lang], deals: DEALS.map((line) => ({ text: line.text[lang], confirmed: line.confirmed })) },
+                        featureMe: { topics: TOPICS.map((topic) => topic[lang]), formats: sources.formats.map((line) => ({ text: line.text[lang], confirmed: line.confirmed })) },
+                        sponsorOrDeal: { audience: AUDIENCE[lang], deals: sources.deals.map((line) => ({ text: line.text[lang], confirmed: line.confirmed })) },
                         affiliateProgram: { name: AFFILIATE_PROGRAM.name, url: AFFILIATE_PROGRAM.href },
                         support: {
                             entries: SUPPORT.map((entry) => ({

@@ -57,10 +57,10 @@ describe('blockers', () => {
         for (const entry of found) {
             expect(entry.pages.length, entry.path).toBeGreaterThan(0)
         }
-        // While the deals are not confirmed, they show on the Work with me page only.
-        const deals = found.filter((entry) => entry.path.startsWith('topics.DEALS['))
-        for (const deal of deals) {
-            expect(deal.pages).toEqual(['work-with-me'])
-        }
+    })
+
+    test('the formats and the deals of Work with me are confirmed: the collector lists none of them', () => {
+        const lines = openUnconfirmed().filter((entry) => /^topics\.(?:DEALS|FEATURE_FORMATS)\[/u.test(entry.path))
+        expect(lines).toEqual([])
     })
 })

@@ -92,12 +92,12 @@ export interface Line {
 
 /** The formats under "Feature me". */
 export const FEATURE_FORMATS: readonly Line[] = [
-    { text: { en: 'Podcast', fr: 'Podcast' }, confirmed: false },
-    { text: { en: 'Interview', fr: 'Interview' }, confirmed: false },
-    { text: { en: 'Guest article', fr: 'Article invité' }, confirmed: false },
-    { text: { en: 'Talk', fr: 'Conférence' }, confirmed: false },
-    { text: { en: 'Workshop', fr: 'Atelier' }, confirmed: false },
-    { text: { en: 'In English or in French', fr: 'En anglais ou en français' }, confirmed: false }
+    { text: { en: 'Podcast', fr: 'Podcast' }, confirmed: true },
+    { text: { en: 'Interview', fr: 'Interview' }, confirmed: true },
+    { text: { en: 'Guest article', fr: 'Article invité' }, confirmed: true },
+    { text: { en: 'Talk', fr: 'Conférence' }, confirmed: true },
+    { text: { en: 'Workshop', fr: 'Atelier' }, confirmed: true },
+    { text: { en: 'In English or in French', fr: 'En anglais ou en français' }, confirmed: true }
 ]
 
 /** The kinds of deal I accept. No price list. */
@@ -107,21 +107,21 @@ export const DEALS: readonly Line[] = [
             en: 'A discount or a perk for the paid Knowii members, in exchange for something',
             fr: "Une réduction ou un avantage pour les membres payants de Knowii, en échange d'une contrepartie"
         },
-        confirmed: false
+        confirmed: true
     },
     {
         text: {
             en: 'A sponsored slot in my newsletter',
             fr: 'Un emplacement sponsorisé dans ma newsletter'
         },
-        confirmed: false
+        confirmed: true
     },
     {
         text: {
             en: 'Support for my open source work, through GitHub Sponsors',
             fr: 'Un soutien à mon travail open source, via GitHub Sponsors'
         },
-        confirmed: false
+        confirmed: true
     }
 ]
 
