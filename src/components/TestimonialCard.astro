@@ -7,6 +7,7 @@ import { TESTIMONIALS_COPY } from '../copy/testimonials.ts'
 import type { ProductTestimonial } from '../data/testimonials.ts'
 import type { Lang } from '../i18n/lang.ts'
 import { fill } from '../i18n/ui.ts'
+import { hueOf, initials } from '../lib/avatar.ts'
 
 interface Props {
     testimonial: ProductTestimonial
@@ -15,20 +16,32 @@ interface Props {
     showProduct?: boolean
     /** Home slot: a candidate that is not shown (until the script shows it). */
     off?: boolean
+    /** On the page: the card takes part in the entrance as it comes into view. */
+    reveal?: boolean
 }
 
-const { testimonial, lang, showProduct = true, off = false } = Astro.props
+const { testimonial, lang, showProduct = true, off = false, reveal = false } = Astro.props
 const copy = TESTIMONIALS_COPY[lang]
 const who = [testimonial.role, testimonial.company].filter((part): part is string => part !== null).join(', ')
 ---
 
-<figure class="quote" data-quote data-off={off ? '' : undefined}>
+<figure
+    class="quote"
+    data-quote
+    data-off={off ? '' : undefined}
+    data-reveal={reveal ? '' : undefined}
+    data-tone={(hueOf(testimonial.author) + testimonial.quote.length) % 3}
+    data-size={testimonial.quote.length <= 140 ? 'short' : undefined}
+>
     <blockquote lang={lang === 'en' ? undefined : 'en'}>
         <p>{testimonial.quote}</p>
     </blockquote>
     <figcaption>
-        <span class="quote-author">{testimonial.author}</span>
-        {who !== '' && <span class="quote-who" lang={lang === 'en' ? undefined : 'en'}>{who}</span>}
+        <span class="avatar" data-hue={hueOf(testimonial.author)} aria-hidden="true">{initials(testimonial.author)}</span>
+        <span class="quote-person">
+            <span class="quote-author">{testimonial.author}</span>
+            {who !== '' && <span class="quote-who" lang={lang === 'en' ? undefined : 'en'}>{who}</span>}
+        </span>
         <span class="quote-links">
             {
                 showProduct && (

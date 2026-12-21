@@ -12,11 +12,11 @@ Texte de `/fr/temoignages/` et du bloc de témoignages de la page d'accueil. Les
 
 - head.eyebrow: Témoignages
 - head.title: Ce que les gens disent de ce que je crée
-- head.lead: Les mots de personnes qui ont acheté mes produits, rejoint la Knowii Community ou utilisé mes ressources gratuites. Les citations restent en anglais, la langue dans laquelle elles ont été écrites.
+- head.lead: Des mots de clients, de membres de la Knowii Community et de personnes qui utilisent mes ressources gratuites. Merci à toutes celles et ceux qui ont pris le temps de les écrire ; je les laisse en anglais, leur langue d'origine.
 
 ## Groups
 
-- jump.label: Aller à un produit (pas du ghostwriter : une liste de liens, pas un filtre)
+- jump.label: Témoignages par produit
 - group.label: Témoignages sur {product}
 - group.product: Voir le produit
 - group.productLabel: Voir le produit : {product}
@@ -26,7 +26,7 @@ Texte de `/fr/temoignages/` et du bloc de témoignages de la page d'accueil. Les
 
 - home.eyebrow: Témoignages
 - home.title: Avec leurs propres mots
-- home.lead: Quelques citations, tirées au hasard. Elles restent en anglais. (adapté de la proposition du ghostwriter)
+- home.lead: Quelques mots de personnes qui utilisent ce que je crée. Je les laisse en anglais.
 - home.more: Lire tous les témoignages
 - home.shuffle: Afficher d'autres témoignages
 
