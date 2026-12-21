@@ -26,6 +26,7 @@ import * as profile from './profile.ts'
 import * as profiles from './profiles.ts'
 import * as services from './services.ts'
 import * as support from './support.ts'
+import * as testimonials from './testimonials.ts'
 import * as topics from './topics.ts'
 import * as values from './values.ts'
 
@@ -42,6 +43,7 @@ export const DATA_FILES: Readonly<Record<string, Readonly<Record<string, unknown
     profiles,
     services,
     support,
+    testimonials,
     topics,
     values
 }

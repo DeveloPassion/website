@@ -12,7 +12,7 @@
 import raw from './snapshot.json'
 import { parseSnapshot, type Snapshot } from './parse.ts'
 
-const EMPTY: Snapshot = { fetchedAt: '1970-01-01', store: [], plugins: [], githubPublicRepos: 0, publicNotes: 0 }
+const EMPTY: Snapshot = { fetchedAt: '1970-01-01', store: [], plugins: [], githubPublicRepos: 0, publicNotes: 0, testimonials: [] }
 
 function load(): { snapshot: Snapshot; problem?: string } {
     try {

@@ -15,6 +15,7 @@ import { PRIVACY_COPY } from './privacy.ts'
 import { SERVICES_COPY } from './services.ts'
 import { SUPPORT_COPY } from './support.ts'
 import { TERMS_COPY } from './terms.ts'
+import { TESTIMONIALS_COPY } from './testimonials.ts'
 import { WHAT_I_MAKE_COPY } from './what-i-make.ts'
 import { WORK_WITH_ME_COPY } from './work-with-me.ts'
 
@@ -33,5 +34,6 @@ export const COPY: Readonly<Record<string, Readonly<Record<Lang, unknown>>>> = {
     services: SERVICES_COPY,
     contact: CONTACT_COPY,
     support: SUPPORT_COPY,
+    testimonials: TESTIMONIALS_COPY,
     agents: AGENTS_COPY
 }

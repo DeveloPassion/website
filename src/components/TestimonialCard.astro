@@ -1,0 +1,49 @@
+---
+// One testimonial: the quote (in English, marked as such on the other
+// languages), its author with the role and the company, the product it is
+// about (a link to the product page) and, when there is one, the link to the
+// place where it was said.
+import { TESTIMONIALS_COPY } from '../copy/testimonials.ts'
+import type { ProductTestimonial } from '../data/testimonials.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { fill } from '../i18n/ui.ts'
+
+interface Props {
+    testimonial: ProductTestimonial
+    lang: Lang
+    /** The product line, with the link to the product: left out in a group that names the product. */
+    showProduct?: boolean
+    /** Home slot: a candidate that is not shown (until the script shows it). */
+    off?: boolean
+}
+
+const { testimonial, lang, showProduct = true, off = false } = Astro.props
+const copy = TESTIMONIALS_COPY[lang]
+const who = [testimonial.role, testimonial.company].filter((part): part is string => part !== null).join(', ')
+---
+
+<figure class="quote" data-quote data-off={off ? '' : undefined}>
+    <blockquote lang={lang === 'en' ? undefined : 'en'}>
+        <p>{testimonial.quote}</p>
+    </blockquote>
+    <figcaption>
+        <span class="quote-author">{testimonial.author}</span>
+        {who !== '' && <span class="quote-who" lang={lang === 'en' ? undefined : 'en'}>{who}</span>}
+        <span class="quote-links">
+            {
+                showProduct && (
+                    <a class="link" href={testimonial.href} aria-label={fill(copy.group.productLabel, { product: testimonial.name })}>
+                        {testimonial.name}
+                    </a>
+                )
+            }
+            {
+                testimonial.sourceUrl !== null && (
+                    <a class="link" href={testimonial.sourceUrl} rel="noopener">
+                        {copy.quote.source}
+                    </a>
+                )
+            }
+        </span>
+    </figcaption>
+</figure>

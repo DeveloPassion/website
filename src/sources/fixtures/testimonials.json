@@ -1,0 +1,39 @@
+{
+    "generatedAt": "2026-12-21T10:12:50.980Z",
+    "count": 3,
+    "testimonials": [
+        {
+            "productId": "starter-kit",
+            "productName": "Starter Kit",
+            "productUrl": "https://store.dsebastien.net/product/starter-kit",
+            "author": "Ada",
+            "role": "Engineer",
+            "company": null,
+            "quote": "It works\nfor me.",
+            "featured": true,
+            "sourceUrl": "https://example.com/post"
+        },
+        {
+            "productId": "starter-kit",
+            "productName": "Starter Kit",
+            "productUrl": "https://store.dsebastien.net/product/starter-kit",
+            "author": "Bob",
+            "role": null,
+            "company": null,
+            "quote": "Great.",
+            "featured": false,
+            "sourceUrl": null
+        },
+        {
+            "productId": "free-guide",
+            "productName": "Guide",
+            "productUrl": "https://store.dsebastien.net/product/free-guide",
+            "author": "Cy",
+            "role": "",
+            "company": "Acme",
+            "quote": "Clear.",
+            "featured": false,
+            "sourceUrl": null
+        }
+    ]
+}

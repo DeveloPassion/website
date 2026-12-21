@@ -43,6 +43,7 @@ const live: Fetch = (input) => {
             SNAPSHOT.plugins.map((plugin) => ({ ...plugin, author: 'Sébastien Dubois', description: '' }))
         ),
         'https://api.github.com/users/dsebastien': JSON.stringify({ login: 'dsebastien', public_repos: SNAPSHOT.githubPublicRepos + 1 }),
+        'https://www.store.dsebastien.net/testimonials.json': JSON.stringify({ testimonials: SNAPSHOT.testimonials }),
         'https://notes.dsebastien.net/llms.txt': `## Indexes by note type\n\n- [Notes](https://notes.dsebastien.net/-/llms/types/notes.txt): ${String(SNAPSHOT.publicNotes)} notes\n`
     }
     const body = answers[input]

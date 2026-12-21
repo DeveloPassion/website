@@ -13,6 +13,9 @@ export const STORE_FEED_URL = 'https://www.store.dsebastien.net/products-light.j
  */
 export const STORE_LINK_HOSTS: readonly string[] = ['store.dsebastien.net', 'www.store.dsebastien.net', 'www.dsebastien.net', 'notes.dsebastien.net']
 
+/** The testimonials feed of the store: every testimonial of the catalog, featured first. */
+export const TESTIMONIALS_URL = 'https://www.store.dsebastien.net/testimonials.json'
+
 /** The list of the community plugins of Obsidian. */
 export const PLUGIN_LIST_URL =
     'https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/community-plugins.json'

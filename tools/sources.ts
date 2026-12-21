@@ -4,8 +4,8 @@
  * the snapshot that the data files read (`src/sources/snapshot.json`).
  * `bun run build` runs it first.
  *
- * 1. Live (the default): fetches the store feed, the Obsidian community
- *    plugin list, the GitHub profile and the `llms.txt` of the notes website,
+ * 1. Live (the default): fetches the store feed, the testimonials feed of
+ *    the store, the Obsidian community plugin list, the GitHub profile and the `llms.txt` of the notes website,
  *    with a time limit and one retry each, and merges them with the catalog.
  *    When a source does not answer, its shape is wrong or the merge finds an
  *    error, it exits 1 and keeps the snapshot as it is: the build stops, and
@@ -37,7 +37,8 @@ export function snapshotJson(snapshot: Snapshot): string {
         `    "store": ${list(snapshot.store)},`,
         `    "plugins": ${list(snapshot.plugins)},`,
         `    "githubPublicRepos": ${String(snapshot.githubPublicRepos)},`,
-        `    "publicNotes": ${String(snapshot.publicNotes)}`,
+        `    "publicNotes": ${String(snapshot.publicNotes)},`,
+        `    "testimonials": ${list(snapshot.testimonials)}`,
         '}',
         ''
     ].join('\n')
@@ -64,6 +65,7 @@ export function snapshotChanges(before: Snapshot | undefined, after: Snapshot): 
         }
         for (const id of old.keys()) if (!now.has(id)) changes.push(`${label} removed: ${id}`)
     }
+    number('testimonials', before.testimonials.length, after.testimonials.length)
     keyed('store product', before.store, after.store, (product) => `${product.name} | ${product.href}`)
     keyed('plugin', before.plugins, after.plugins, (plugin) => `${plugin.name} | ${plugin.repo}`)
     return changes
@@ -145,7 +147,7 @@ export async function runSources(options: RunOptions): Promise<number> {
     if (errors.length > 0) return stop(errors)
     writeFileSync(file, snapshotJson(snapshot))
     out.log(
-        `Sources of ${snapshot.fetchedAt}: ${String(snapshot.store.length)} store products, ${String(snapshot.plugins.length)} plugins, ${String(snapshot.githubPublicRepos)} public repositories, ${String(snapshot.publicNotes)} public notes.`
+        `Sources of ${snapshot.fetchedAt}: ${String(snapshot.store.length)} store products, ${String(snapshot.plugins.length)} plugins, ${String(snapshot.githubPublicRepos)} public repositories, ${String(snapshot.publicNotes)} public notes, ${String(snapshot.testimonials.length)} testimonials.`
     )
     for (const change of snapshotChanges(previous, snapshot)) out.log(`  changed: ${change}`)
     return 0

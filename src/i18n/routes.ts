@@ -20,6 +20,7 @@ export const ROUTES = [
     { id: 'services', en: '/services/', fr: '/fr/services/' },
     { id: 'about', en: '/about/', fr: '/fr/a-propos/' },
     { id: 'what-i-make', en: '/what-i-make/', fr: '/fr/ce-que-je-cree/' },
+    { id: 'testimonials', en: '/testimonials/', fr: '/fr/temoignages/' },
     { id: 'contact', en: '/contact/', fr: '/fr/contact/' },
     { id: 'support', en: '/support/', fr: '/fr/assistance/' },
     { id: 'legal', en: '/legal/', fr: '/fr/mentions-legales/' },

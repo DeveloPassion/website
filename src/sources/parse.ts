@@ -19,6 +19,22 @@ export interface StoreProduct {
     readonly category: string
 }
 
+/** One testimonial of the store feed, as the site keeps it: no avatar, no social handle. */
+export interface Testimonial {
+    readonly productId: string
+    /** The name of the product in the testimonials feed. */
+    readonly productName: string
+    readonly productUrl: string
+    readonly author: string
+    readonly role: string | null
+    readonly company: string | null
+    /** The quote, in English, on one line. */
+    readonly quote: string
+    readonly featured: boolean
+    /** Where the quote was given, a plain https link, or `null`. */
+    readonly sourceUrl: string | null
+}
+
 /** One of my plugins in the Obsidian community list. */
 export interface CommunityPlugin {
     /** The plugin id in Obsidian. */
@@ -35,6 +51,7 @@ export interface Snapshot {
     readonly plugins: readonly CommunityPlugin[]
     readonly githubPublicRepos: number
     readonly publicNotes: number
+    readonly testimonials: readonly Testimonial[]
 }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -80,10 +97,29 @@ function storeLink(value: unknown): value is string {
     }
 }
 
+/** A link to the place of a quote: https, no user name or port, in its plain form, any host. */
+function sourceLink(value: unknown): value is string {
+    if (typeof value !== 'string') return false
+    try {
+        const url = new URL(value)
+        return url.protocol === 'https:' && url.username === '' && url.password === '' && url.port === '' && url.href === value
+    } catch {
+        return false
+    }
+}
+
 const STORE_LINK_RULE = `https "href" on ${STORE_LINK_HOSTS.join(', ')}`
 
 function count(value: unknown): value is number {
     return typeof value === 'number' && Number.isInteger(value) && value >= 0
+}
+
+/** A text that may be `null` or absent: `null` for both, a string for a real text, `undefined` when the value is wrong. */
+function optionalText(value: unknown): string | null | undefined {
+    if (value === null || value === undefined) return null
+    const clean = plainText(value)
+    if (clean === undefined) return undefined
+    return clean === '' ? null : clean
 }
 
 const ID = /^[a-z0-9][a-z0-9-]*$/u
@@ -119,6 +155,59 @@ export function parseStoreFeed(raw: unknown): StoreProduct[] {
         if (!text(category)) throw new SourceError(`${at} ("${id}") has no "mainCategory".`)
         return { id, name, href, category }
     })
+}
+
+/**
+ * One testimonial of a feed or of the snapshot, checked. `at` says where it
+ * is, for the error messages.
+ */
+function parseTestimonial(entry: unknown, at: string): Testimonial {
+    if (!isRecord(entry)) throw new SourceError(`${at} is not an object.`)
+    const { productId, productUrl, sourceUrl } = entry
+    const productName = plainText(entry['productName'])
+    const author = plainText(entry['author'])
+    const quote = plainText(entry['quote'])
+    const role = optionalText(entry['role'])
+    const company = optionalText(entry['company'])
+    if (typeof productId !== 'string' || !ID.test(productId)) throw new SourceError(`${at} has no valid "productId".`)
+    if (!text(productName)) throw new SourceError(`${at} ("${productId}") has no "productName".`)
+    if (!storeLink(productUrl)) throw new SourceError(`${at} ("${productId}") has no ${STORE_LINK_RULE.replace('"href"', '"productUrl"')}.`)
+    if (!text(author)) throw new SourceError(`${at} ("${productId}") has no "author".`)
+    if (!text(quote)) throw new SourceError(`${at} ("${productId}") has no "quote".`)
+    if (role === undefined || company === undefined) throw new SourceError(`${at} ("${productId}") has a wrong "role" or "company".`)
+    if (typeof entry['featured'] !== 'boolean') throw new SourceError(`${at} ("${productId}") has no "featured" flag.`)
+    if (sourceUrl !== null && sourceUrl !== undefined && !sourceLink(sourceUrl)) {
+        throw new SourceError(`${at} ("${productId}") has a "sourceUrl" that is not a plain https link.`)
+    }
+    return {
+        productId,
+        productName,
+        productUrl,
+        author,
+        role,
+        company,
+        quote,
+        featured: entry['featured'],
+        sourceUrl: typeof sourceUrl === 'string' ? sourceUrl : null
+    }
+}
+
+/** The testimonials feed of the store (`testimonials.json`). The order of the feed is kept. */
+export function parseTestimonials(raw: unknown): Testimonial[] {
+    const where = 'The testimonials feed'
+    if (!isRecord(raw) || !Array.isArray(raw['testimonials'])) {
+        throw new SourceError(`${where} has no "testimonials" list.`)
+    }
+    const list = raw['testimonials'] as unknown[]
+    if (list.length === 0) throw new SourceError(`${where} has an empty "testimonials" list.`)
+    if (raw['count'] !== undefined && raw['count'] !== list.length) {
+        throw new SourceError(`${where} says "count": ${String(raw['count'])}, but lists ${String(list.length)} testimonials.`)
+    }
+    const testimonials = list.map((entry, index) => parseTestimonial(entry, `${where}, testimonial ${String(index + 1)}`))
+    if (!testimonials.some((testimonial) => testimonial.featured)) {
+        throw new SourceError(`${where} has no featured testimonial: the home page needs some.`)
+    }
+    return testimonials
 }
 
 /**
@@ -215,13 +304,15 @@ export function parseNotesLlms(raw: string): number {
 export function parseSnapshot(raw: unknown): Snapshot {
     const where = 'The snapshot of the sources (src/sources/snapshot.json)'
     if (!isRecord(raw)) throw new SourceError(`${where} is not an object.`)
-    const { fetchedAt, store, plugins, githubPublicRepos, publicNotes } = raw
+    const { fetchedAt, store, plugins, githubPublicRepos, publicNotes, testimonials } = raw
     if (typeof fetchedAt !== 'string' || !DATE.test(fetchedAt) || Number.isNaN(Date.parse(fetchedAt))) {
         throw new SourceError(`${where} has no "fetchedAt" date.`)
     }
     if (!Array.isArray(store) || !Array.isArray(plugins) || !count(githubPublicRepos) || !count(publicNotes)) {
         throw new SourceError(`${where} lacks "store", "plugins", "githubPublicRepos" or "publicNotes".`)
     }
+    if (!Array.isArray(testimonials)) throw new SourceError(`${where} lacks "testimonials".`)
+    const quotes = testimonials.map((entry: unknown, index) => parseTestimonial(entry, `${where}, testimonial ${String(index + 1)}`))
     const products = store.map((product: unknown) => {
         const id = isRecord(product) ? plainText(product['id']) : undefined
         const name = isRecord(product) ? plainText(product['name']) : undefined
@@ -244,5 +335,5 @@ export function parseSnapshot(raw: unknown): Snapshot {
         }
         return { id, name, repo: plugin['repo'] }
     })
-    return { fetchedAt, store: products, plugins: mine, githubPublicRepos, publicNotes }
+    return { fetchedAt, store: products, plugins: mine, githubPublicRepos, publicNotes, testimonials: quotes }
 }

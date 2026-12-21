@@ -14,6 +14,7 @@ import PrivacyPage from '../components/PrivacyPage.astro'
 import ServicesPage from '../components/ServicesPage.astro'
 import SupportPage from '../components/SupportPage.astro'
 import TermsPage from '../components/TermsPage.astro'
+import TestimonialsPage from '../components/TestimonialsPage.astro'
 import WhatIMakePage from '../components/WhatIMakePage.astro'
 import WorkWithMePage from '../components/WorkWithMePage.astro'
 import { PAGES_COPY } from '../copy/pages.ts'
@@ -53,7 +54,8 @@ const PAGE_COMPONENTS: Partial<Record<PageId, typeof HomePage>> = {
     legal: LegalPage,
     privacy: PrivacyPage,
     accessibility: AccessibilityPage,
-    terms: TermsPage
+    terms: TermsPage,
+    testimonials: TestimonialsPage
 }
 const Page = PAGE_COMPONENTS[page]
 ---

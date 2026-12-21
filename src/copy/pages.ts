@@ -52,6 +52,12 @@ const en: PagesCopy = {
             'Everything I make, on one page: products, free resources, courses, books, sites, the newsletter, the Knowii Community, Obsidian plugins and open source.',
         heading: 'Everything I make, on one page'
     },
+    testimonials: {
+        title: 'Testimonials',
+        description:
+            'What people say about the Obsidian Starter Kit, the Knowledge Worker Kit, the Knowii Community and my other products, in their own words.',
+        heading: 'What people say about what I make'
+    },
     contact: {
         title: 'Contact',
         description: 'Write to me at {contactEmail}, or book a {bookingMinutes}-minute call.',
@@ -121,6 +127,12 @@ const fr: PagesCopy = {
         description:
             'Tout ce que je crée, sur une seule page\u202F: produits, ressources gratuites, cours, livres, sites, newsletter, la Knowii Community, plugins Obsidian et open source.',
         heading: 'Tout ce que je crée, sur une seule page'
+    },
+    testimonials: {
+        title: 'Témoignages',
+        description:
+            "Ce que les gens disent de l'Obsidian Starter Kit, du Knowledge Worker Kit, de la Knowii Community et de mes autres produits. Citations en anglais.",
+        heading: 'Ce que les gens disent de ce que je crée'
     },
     contact: {
         title: 'Contact',

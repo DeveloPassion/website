@@ -2,7 +2,7 @@
 
 ## sources.ts
 
-Fetches the sources of the build (the store feed, the Obsidian community plugin list, GitHub, the notes website) and writes `src/sources/snapshot.json`. `bun run build` runs it first. It exits 1 and keeps the snapshot when a source does not answer, has a wrong shape, or does not merge with the catalog. See the section Sources of the main `README.md`.
+Fetches the sources of the build (the store feed, the testimonials feed of the store, the Obsidian community plugin list, GitHub, the notes website) and writes `src/sources/snapshot.json`. `bun run build` runs it first. It exits 1 and keeps the snapshot when a source does not answer, has a wrong shape, or does not merge with the catalog. See the section Sources of the main `README.md`.
 
 ```
 bun tools/sources.ts              # live sources

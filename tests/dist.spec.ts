@@ -439,3 +439,32 @@ describe('files for agents', () => {
         }
     })
 })
+
+describe('testimonials', () => {
+    test('both pages are built, with one h1, the quotes marked as English on the French page, and a Markdown form', () => {
+        for (const path of ['/testimonials/', '/fr/temoignages/']) {
+            const html = read(`${path}index.html`)
+            expect(html.match(/<h1\b/gu)).toHaveLength(1)
+            expect(html).toContain('class="quote"')
+            expect(read(`${path}index.md`)).toContain('> ')
+        }
+        expect(read('/fr/temoignages/index.html')).toContain('<blockquote lang="en"')
+        expect(read('/testimonials/index.html')).not.toContain('<blockquote lang=')
+    })
+
+    test('the home page shows three slots, the first quote of each visible, and links to the page and the footer', () => {
+        for (const [home, page] of [['/index.html', '/testimonials/'], ['/fr/index.html', '/fr/temoignages/']] as const) {
+            const html = read(home)
+            expect(html.match(/data-slot/gu)).toHaveLength(3)
+            expect(html).toContain(`href="${page}"`)
+            const quotes = html.match(/<figure class="quote" data-quote[^>]*>/gu) ?? []
+            expect(quotes.filter((quote) => !quote.includes('data-off'))).toHaveLength(3)
+        }
+    })
+
+    test('the sitemap lists both pages', () => {
+        const sitemap = read('/sitemap.xml')
+        expect(sitemap).toContain('/testimonials/')
+        expect(sitemap).toContain('/fr/temoignages/')
+    })
+})

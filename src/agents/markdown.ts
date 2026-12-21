@@ -18,6 +18,7 @@ import { PRIVACY_COPY } from '../copy/privacy.ts'
 import { SERVICES_COPY } from '../copy/services.ts'
 import { SUPPORT_COPY } from '../copy/support.ts'
 import { TERMS_COPY } from '../copy/terms.ts'
+import { TESTIMONIALS_COPY } from '../copy/testimonials.ts'
 import { WHAT_I_MAKE_COPY } from '../copy/what-i-make.ts'
 import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
 import { FAMILIES, familyCount, FAMILY_LINKS, OPEN_SOURCE_LINKS, type Family, type Item } from '../data/catalog.ts'
@@ -31,6 +32,7 @@ import { PROFILE } from '../data/profile.ts'
 import { profileById } from '../data/profiles.ts'
 import { enabledService, enabledServices, FORMATS, LEAD_PROOF, leadService } from '../data/services.ts'
 import { openPortal, SUPPORT } from '../data/support.ts'
+import { homeTestimonials, testimonialGroups, type ProductTestimonial } from '../data/testimonials.ts'
 import { AFFILIATE_PROGRAM, AUDIENCE, DOORS, TOPICS } from '../data/topics.ts'
 import { homeValues, valueHome, valueLine, VALUES } from '../data/values.ts'
 import { formatDate, formatMonth, formatNumber, LOCALE, otherLang, type Lang } from '../i18n/lang.ts'
@@ -112,6 +114,10 @@ function home(lang: Lang, sources: AgentSources): string {
         `## ${text(copy.make.title)}`,
         text(copy.make.lead),
         list(FAMILIES.map((family) => `${link(family.name[lang], sectionHref(family.id, lang))} (${count(family)}): ${text(family.blurb[lang])}`)),
+        `## ${text(TESTIMONIALS_COPY[lang].home.title)}`,
+        text(TESTIMONIALS_COPY[lang].agents.home),
+        homeTestimonials().map((testimonial) => quote(testimonial, lang, true)).join('\n\n'),
+        link(TESTIMONIALS_COPY[lang].home.more, pathOf('testimonials', lang)),
         `## ${text(fill(copy.about.title, { years }))}`,
         text(PROFILE.summary[lang]),
         list(homeValues().map((value) => `${strong(value.title[lang])}: ${text(valueHome(value, lang))}`)),
@@ -119,6 +125,34 @@ function home(lang: Lang, sources: AgentSources): string {
         `## ${text(copy.contact.title)}`,
         text(fill(copy.contact.text, { minutes: CONTACT.booking.minutes })),
         list([link(CONTACT.email, mail), link(copy.contact.book, CONTACT.booking.href)])
+    ])
+}
+
+/** A quote as a Markdown block quote, in English, with its author and the product. */
+function quote(testimonial: ProductTestimonial, lang: Lang, withProduct: boolean): string {
+    const who = [testimonial.role, testimonial.company].filter((part): part is string => part !== null).join(', ')
+    const copy = TESTIMONIALS_COPY[lang]
+    const parts = [
+        `${strong(testimonial.author)}${who === '' ? '' : `, ${text(who)}`}`,
+        withProduct ? link(testimonial.name, testimonial.href) : undefined,
+        testimonial.sourceUrl === null ? undefined : link(copy.quote.source, testimonial.sourceUrl)
+    ].filter((part): part is string => part !== undefined)
+    return `> ${text(testimonial.quote)}\n>\n> ${parts.join(' · ')}`
+}
+
+function testimonials(lang: Lang): string {
+    const copy = TESTIMONIALS_COPY[lang]
+    return blocks([
+        `# ${text(copy.head.title)}`,
+        text(copy.head.lead),
+        text(copy.agents.page),
+        ...testimonialGroups().map((group) =>
+            [
+                `## ${text(fill(copy.group.label, { product: group.name }))}`,
+                link(copy.group.product, group.href),
+                ...group.testimonials.map((testimonial) => quote(testimonial, lang, false))
+            ].join('\n\n')
+        )
     ])
 }
 
@@ -590,6 +624,8 @@ function body(id: PageId, lang: Lang, sources: AgentSources): string {
             return contact(lang, sources)
         case 'support':
             return support(lang, sources)
+        case 'testimonials':
+            return testimonials(lang)
         case 'legal':
             return legal(lang)
         case 'privacy':
