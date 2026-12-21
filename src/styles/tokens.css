@@ -39,6 +39,14 @@
     --slogan: var(--theme-slogan);
     /* The second accent: violet in Aurora, magenta in Signal. */
     --violet: var(--theme-violet);
+    /* A warm tint (peach in the light mode, plum in the dark one): text passes on it. */
+    --warm-glow: var(--theme-warm-glow);
+    /* Four warm hues for the avatars of people, with the color of their initials (4.5:1). */
+    --avatar-1: var(--theme-avatar-1);
+    --avatar-2: var(--theme-avatar-2);
+    --avatar-3: var(--theme-avatar-3);
+    --avatar-4: var(--theme-avatar-4);
+    --on-avatar: var(--theme-on-avatar);
     --card-edge-hover: var(--theme-card-edge-hover);
     /* The nodes of the network behind the hero of the home page. */
     --network: var(--theme-network);

@@ -12,11 +12,11 @@ Copy for `/testimonials/` and for the testimonials block of the home page. The l
 
 - head.eyebrow: Testimonials
 - head.title: What people say about what I make
-- head.lead: The words of people who bought my products, joined the Knowii Community or used my free resources.
+- head.lead: Words from customers, Knowii Community members and people who use my free resources. Thank you to everyone who took the time to write them.
 
 ## Groups
 
-- jump.label: Jump to a product (not from the ghostwriter: a list of links, not a filter)
+- jump.label: Testimonials by product
 - group.label: Words about {product}
 - group.product: See the product
 - group.productLabel: See the product: {product}
@@ -26,7 +26,7 @@ Copy for `/testimonials/` and for the testimonials block of the home page. The l
 
 - home.eyebrow: Testimonials
 - home.title: In their own words
-- home.lead: A few quotes, picked at random.
+- home.lead: A few words from people who use what I make.
 - home.more: Read all the testimonials
 - home.shuffle: Show other testimonials
 

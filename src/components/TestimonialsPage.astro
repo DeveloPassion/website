@@ -1,10 +1,15 @@
 ---
 // The testimonials page: every testimonial of the store, grouped by product,
-// with a list of links to jump to a product. No script.
+// with a list of links to jump to a product. The page reads in full with no
+// script; a small script adds the entrance of the cards and the slow drift of
+// the featured quotes (with its pause button).
 import { TESTIMONIALS_COPY } from '../copy/testimonials.ts'
-import { testimonialGroups } from '../data/testimonials.ts'
+import { HOME_QUOTE_MAX, TESTIMONIALS, testimonialGroups } from '../data/testimonials.ts'
+import { HOME_COPY } from '../copy/home.ts'
 import type { Lang } from '../i18n/lang.ts'
 import { fill } from '../i18n/ui.ts'
+import { hueOf, initials } from '../lib/avatar.ts'
+import Icon from './Icon.astro'
 import TestimonialCard from './TestimonialCard.astro'
 
 interface Props {
@@ -14,9 +19,12 @@ interface Props {
 const { lang } = Astro.props
 const copy = TESTIMONIALS_COPY[lang]
 const groups = testimonialGroups()
+const labels = HOME_COPY[lang].hero.animation
+// The featured quotes that drift above the groups: a decoration for the eye.
+const featured = TESTIMONIALS.filter((testimonial) => testimonial.featured && testimonial.quote.length <= HOME_QUOTE_MAX).slice(0, 10)
 ---
 
-<section class="page-head" aria-labelledby="page-title">
+<section class="page-head page-head-warm" aria-labelledby="page-title">
     <div class="wrap">
         <span class="eyebrow">{copy.head.eyebrow}</span>
         <h1 class="display" id="page-title">{copy.head.title}</h1>
@@ -24,8 +32,38 @@ const groups = testimonialGroups()
     </div>
 </section>
 
+{
+    featured.length > 0 && (
+        <div class="quote-band" data-strip>
+            <div class="quote-strip" aria-hidden="true">
+                <ul class="quote-strip-track" data-strip-track>
+                    {featured.map((testimonial) => (
+                        <li class="quote-chip">
+                            <span class="avatar" data-hue={hueOf(testimonial.author)}>{initials(testimonial.author)}</span>
+                            <q lang={lang === 'en' ? undefined : 'en'}>{testimonial.quote}</q>
+                            <span class="quote-chip-author">{testimonial.author}</span>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+            <button
+                class="strip-pause"
+                type="button"
+                data-strip-pause
+                data-pause-label={labels.pause}
+                data-play-label={labels.play}
+                aria-label={labels.pause}
+                title={labels.pause}
+            >
+                <Icon name="pause" />
+                <Icon name="play" />
+            </button>
+        </div>
+    )
+}
+
 <div class="section section-tight">
-    <div class="wrap">
+    <div class="wrap quote-wall" data-wall>
         <nav class="jump" aria-label={copy.jump.label}>
             <ul>
                 {
@@ -53,7 +91,7 @@ const groups = testimonialGroups()
                     </div>
                     <div class="quote-list">
                         {group.testimonials.map((testimonial) => (
-                            <TestimonialCard testimonial={testimonial} lang={lang} showProduct={false} />
+                            <TestimonialCard testimonial={testimonial} lang={lang} showProduct={false} reveal />
                         ))}
                     </div>
                 </section>
@@ -61,3 +99,7 @@ const groups = testimonialGroups()
         }
     </div>
 </div>
+
+<script>
+    import '../scripts/testimonials-page.ts'
+</script>

@@ -1,16 +1,42 @@
 /* Testimonials: the page, and the block of the home page. Tokens only. */
 @layer components {
+    /*
+     * One testimonial: a soft quote mark, the words, then the person (an avatar
+     * with initials in one of four warm hues, the name, the role). The tone of
+     * the card changes from one to the next, and a short quote is set larger,
+     * so that a wall of them has some variety.
+     */
     .quote {
+        position: relative;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 1rem;
+        gap: 1.25rem;
         margin: 0;
         padding: var(--card-pad, 1.5rem);
+        padding-block-start: 3.25rem;
         background: var(--surface);
         border: 1px solid var(--border);
         border-radius: var(--r-card);
         box-shadow: var(--shadow-card);
+    }
+    .quote[data-tone='1'] {
+        background: var(--warm-glow);
+    }
+    .quote[data-tone='2'] {
+        background: var(--card-fill);
+    }
+    .quote::before {
+        content: '\201C' / '';
+        position: absolute;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 1.25rem;
+        font-size: 4.5rem;
+        font-weight: 800;
+        line-height: 1;
+        color: var(--accent);
+        opacity: 0.35;
+        pointer-events: none;
     }
     .quote blockquote {
         margin: 0;
@@ -20,22 +46,42 @@
         line-height: 1.55;
         overflow-wrap: anywhere;
     }
+    .quote[data-size='short'] blockquote p {
+        font-size: 1.3125rem;
+        font-weight: 600;
+        line-height: 1.35;
+        text-wrap: balance;
+    }
     .quote figcaption {
         display: grid;
-        gap: 0.25rem;
+        grid-template-columns: auto 1fr;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
         font-size: 0.9375rem;
+    }
+    .quote-person {
+        display: grid;
+        gap: 0.125rem;
+        min-width: 0;
     }
     .quote-author {
         font-weight: 700;
+        font-size: 1.0625rem;
+        overflow-wrap: anywhere;
     }
     .quote-who {
         color: var(--muted);
         font-size: 0.875rem;
+        overflow-wrap: anywhere;
     }
     .quote-links {
+        grid-column: 1 / -1;
         display: flex;
         flex-wrap: wrap;
         gap: 0 1.5rem;
+    }
+    .quote-links:empty {
+        display: none;
     }
     .quote-links a {
         display: inline-flex;
@@ -43,6 +89,199 @@
         min-height: 2.75rem;
         font-weight: 600;
         overflow-wrap: anywhere;
+    }
+
+    /* The avatar: initials on a warm hue (a decoration, the name is next to it). */
+    .avatar {
+        display: inline-flex;
+        flex: none;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 50%;
+        background: var(--avatar-1);
+        color: var(--on-avatar);
+        font-size: 1rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        line-height: 1;
+    }
+    .avatar[data-hue='2'] {
+        background: var(--avatar-2);
+    }
+    .avatar[data-hue='3'] {
+        background: var(--avatar-3);
+    }
+    .avatar[data-hue='4'] {
+        background: var(--avatar-4);
+    }
+
+    /* A soft lift under a pointer that can hover, and never for the reader who asks for less motion. */
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .quote {
+            transition:
+                transform var(--quick) var(--ease),
+                box-shadow var(--quick) var(--ease);
+        }
+        .quote:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-card-hover);
+        }
+    }
+
+    /* The head of the page: a warm light behind the title. */
+    .page-head-warm {
+        background:
+            radial-gradient(44rem 18rem at 90% 0%, var(--warm-glow), transparent 70%),
+            radial-gradient(36rem 14rem at 0% 0%, var(--glow), transparent 70%);
+    }
+
+    /*
+     * The entrance. The page marks itself `data-reveal-ready` only once the
+     * script has marked the cards in the view (`data-in`), so with no script
+     * nothing is hidden. The rise is an animation that keeps no end state
+     * (`backwards`), so it never fights the lift of the hover.
+     */
+    @keyframes quote-rise {
+        from {
+            opacity: 0;
+            transform: translateY(1.75rem) scale(0.98);
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .quote-wall[data-reveal-ready] .quote[data-reveal]:not([data-in]) {
+            opacity: 0;
+        }
+        .quote-wall[data-reveal-ready] .quote[data-reveal][data-in] {
+            animation: quote-rise 700ms var(--ease) backwards;
+        }
+        .quote-wall[data-reveal-ready] .quote[data-reveal][data-in]:nth-child(3n + 2) {
+            animation-delay: 90ms;
+        }
+        .quote-wall[data-reveal-ready] .quote[data-reveal][data-in]:nth-child(3n) {
+            animation-delay: 180ms;
+        }
+    }
+
+    /*
+     * The drift of the featured quotes. It shows only with the script and when
+     * motion is allowed, and its height is fixed, so nothing moves when it
+     * appears. It is a decoration (`aria-hidden`): the same quotes are in the
+     * groups. The button is the pause (WCAG 2.2.2); a pointer over the strip
+     * stops it too.
+     */
+    .quote-band {
+        display: none;
+    }
+    @keyframes quote-drift {
+        to {
+            transform: translateX(-50%);
+        }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        :root[data-js] .quote-band {
+            position: relative;
+            display: block;
+            padding-block-end: 3.5rem;
+        }
+        .quote-strip {
+            overflow: hidden;
+            padding-block: 0.75rem;
+            mask-image: linear-gradient(90deg, transparent, black 6%, black 94%, transparent);
+        }
+        .quote-strip-track {
+            display: flex;
+            width: max-content;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+        .quote-band[data-ready] .quote-strip-track {
+            animation: quote-drift 140s linear infinite;
+        }
+        .quote-band[data-paused] .quote-strip-track,
+        .quote-band:hover .quote-strip-track {
+            animation-play-state: paused;
+        }
+    }
+    .quote-chip {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        align-content: start;
+        gap: 0.5rem 0.75rem;
+        flex: none;
+        width: 21rem;
+        height: 10.5rem;
+        margin-inline-end: 1rem;
+        padding: 1rem 1.25rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        box-shadow: var(--shadow-card);
+    }
+    .quote-chip:nth-child(3n + 2) {
+        background: var(--warm-glow);
+    }
+    .quote-chip q {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        font-size: 0.9375rem;
+        line-height: 1.5;
+        quotes: none;
+    }
+    .quote-chip-author {
+        grid-row: 1;
+        grid-column: 2;
+        align-self: center;
+        font-weight: 700;
+    }
+    .strip-pause {
+        position: absolute;
+        bottom: 0.25rem;
+        inset-inline-end: max(1rem, (100% - 75rem) / 2 + 1rem);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+        border: 1px solid var(--muted);
+        border-radius: var(--r-control);
+        background: var(--surface);
+        color: var(--muted);
+        transition:
+            background-color var(--quick) var(--ease),
+            color var(--quick) var(--ease);
+    }
+    .quote-band[data-ready] .strip-pause {
+        display: inline-flex;
+    }
+    .strip-pause:hover {
+        background: var(--surface-up);
+        color: var(--text);
+    }
+    .strip-pause svg {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+    .strip-pause[data-paused] .pause,
+    .strip-pause:not([data-paused]) .play {
+        display: none;
+    }
+    @media (min-width: 40rem) {
+        .strip-pause {
+            inset-inline-end: max(1.5rem, (100% - 75rem) / 2 + 1.5rem);
+        }
+    }
+    @media print {
+        .quote-band {
+            display: none !important;
+        }
     }
 
     /* The page: the jump list, then a group for each product. */
@@ -74,6 +313,15 @@
         align-items: center;
         min-height: 2.75rem;
         font-weight: 600;
+    }
+    .quote-group-head h2::before {
+        content: '';
+        display: inline-block;
+        width: 0.625rem;
+        height: 0.625rem;
+        margin-inline-end: 0.625rem;
+        border-radius: 50%;
+        background: var(--avatar-1);
     }
     .quote-list {
         columns: 1;

@@ -10,10 +10,10 @@ const en = {
     head: {
         eyebrow: 'Testimonials',
         title: 'What people say about what I make',
-        lead: 'The words of people who bought my products, joined the Knowii Community or used my free resources.'
+        lead: 'Words from customers, Knowii Community members and people who use my free resources. Thank you to everyone who took the time to write them.'
     },
     jump: {
-        label: 'Jump to a product'
+        label: 'Testimonials by product'
     },
     group: {
         label: 'Words about {product}',
@@ -26,7 +26,7 @@ const en = {
     home: {
         eyebrow: 'Testimonials',
         title: 'In their own words',
-        lead: 'A few quotes, picked at random.',
+        lead: 'A few words from people who use what I make.',
         more: 'Read all the testimonials',
         shuffle: 'Show other testimonials'
     },
@@ -42,10 +42,10 @@ const fr: TestimonialsCopy = {
     head: {
         eyebrow: 'Témoignages',
         title: 'Ce que les gens disent de ce que je crée',
-        lead: 'Les mots de personnes qui ont acheté mes produits, rejoint la Knowii Community ou utilisé mes ressources gratuites. Les citations restent en anglais, la langue dans laquelle elles ont été écrites.'
+        lead: "Des mots de clients, de membres de la Knowii Community et de personnes qui utilisent mes ressources gratuites. Merci à toutes celles et ceux qui ont pris le temps de les écrire\u202F; je les laisse en anglais, leur langue d'origine."
     },
     jump: {
-        label: 'Aller à un produit'
+        label: 'Témoignages par produit'
     },
     group: {
         label: 'Témoignages sur {product}',
@@ -58,7 +58,7 @@ const fr: TestimonialsCopy = {
     home: {
         eyebrow: 'Témoignages',
         title: 'Avec leurs propres mots',
-        lead: 'Quelques citations, tirées au hasard. Elles restent en anglais.',
+        lead: 'Quelques mots de personnes qui utilisent ce que je crée. Je les laisse en anglais.',
         more: 'Lire tous les témoignages',
         shuffle: "Afficher d'autres témoignages"
     },

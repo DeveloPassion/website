@@ -192,7 +192,7 @@ function contrast(one: string, surface: string): number {
  * cards, the raised surface (`--surface-up`), the well of the footer and of
  * the bands, and the glow, the decoration of the page and of a band.
  */
-const SURFACES = ['background', 'surface', 'surface-elevated', 'well', 'glow']
+const SURFACES = ['background', 'surface', 'surface-elevated', 'well', 'glow', 'warm-glow']
 
 /** Each pair that must pass, with its minimum: text 4.5, a part of the interface 3 (WCAG 1.4.3, 1.4.11). */
 const PAIRS: readonly (readonly [string, string, number])[] = [
@@ -208,6 +208,8 @@ const PAIRS: readonly (readonly [string, string, number])[] = [
     ...SURFACES.map((surface) => ['field-border', surface, 3] as const),
     // The flower of the header is a graphic on the bar (the surface).
     ['brand', 'surface', 3],
+    // The initials of an avatar on its fill.
+    ...[1, 2, 3, 4].map((hue) => ['on-avatar', `avatar-${String(hue)}`, 4.5] as const),
     // The text of a button on its fill, at rest and under the pointer.
     ['on-secondary', 'secondary', 4.5],
     ['on-secondary', 'secondary-hover', 4.5]
