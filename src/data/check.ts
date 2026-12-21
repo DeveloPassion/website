@@ -17,6 +17,7 @@ import { LANGS } from '../i18n/lang.ts'
 import { UI } from '../i18n/ui.ts'
 import * as catalog from './catalog.ts'
 import * as contact from './contact.ts'
+import * as ecosystem from './ecosystem.ts'
 import * as legal from './legal.ts'
 import * as mediaKit from './media-kit.ts'
 import * as numbers from './numbers.ts'
@@ -32,6 +33,7 @@ import * as values from './values.ts'
 export const DATA_FILES: Readonly<Record<string, Readonly<Record<string, unknown>>>> = {
     catalog,
     contact,
+    ecosystem,
     legal,
     'media-kit': mediaKit,
     numbers,

@@ -110,6 +110,29 @@ The rate limit of `/mcp` counts the requests of each client address, as Cloudfla
 
 The dev server (`bun run dev`) does not have these files: they are written after the build.
 
+## Ecosystem menu
+
+The sites of the owner show one shared menu of his sites, with developassion.be as the hub. This site is the source of the list: the build writes it to `/ecosystem.json` (https://developassion.be/ecosystem.json). Each other site takes a copy of the file at its own build and draws the menu with its own code. No site loads a script or a file of another site in the browser.
+
+The file has this form (version 1):
+
+```json
+{
+  "version": 1,
+  "hub": "https://developassion.be/",
+  "sites": [
+    { "id": "developassion", "name": "DeveloPassion", "url": "https://developassion.be/", "line": { "en": "...", "fr": "..." }, "hub": true },
+    { "id": "dsebastien-net", "name": "dsebastien.net", "url": "https://www.dsebastien.net", "line": { "en": "...", "fr": "..." }, "hub": false }
+  ]
+}
+```
+
+1. `sites` is in the order of the menu. The hub is the first entry and the only one with `hub` set to `true`.
+2. `line` has a text in English and in French. The French text holds its typography (a narrow no-break space before `: ; ? !`).
+3. A change that breaks a reader raises `version`. A new entry or a new text does not.
+
+The list is in `src/data/ecosystem.ts`: the text of the hub, and the ids of the other entries. The name, the address and the line of each other entry come from the catalog (`src/data/catalog.ts`), so a site changes in one place. `src/lib/ecosystem.spec.ts` checks the form.
+
 ## Sources
 
 Some names, links and numbers come from other sites, read once at each build (section 3.6 of `documentation/site-map.md`). `bun run build` runs `tools/sources.ts` before Astro. It fetches each source with a time limit of 20 s and one retry, checks its shape, merges it with the catalog, and writes `src/sources/snapshot.json`. The data files, the pages, the files for agents and the Worker all read that one snapshot.
