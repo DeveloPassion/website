@@ -166,6 +166,7 @@ The two terms PDF files and `.well-known/funding-manifest-urls` keep their bytes
 | `src/i18n/ui.ts` | The labels of the header, the footer and the controls, in both languages. |
 | `src/copy/` | The copy of each page, in both languages. |
 | `src/data/` | The data files: profile, contact, legal, profiles, values, services, topics, media kit, catalog, numbers, support. |
+| `src/legal/` | The full French text of the current terms (version 2), word for word from its PDF file, shown on the French terms page. Not a data file: the French typography of the site does not apply to it. |
 | `src/palette/` | The command palette: its entries (built from the data files), its match, the dialog and its loader. |
 | `src/styles/` | The tokens, the Aurora and Signal themes, the components. |
 | `src/components/`, `src/layouts/`, `src/pages/` | The pages. |

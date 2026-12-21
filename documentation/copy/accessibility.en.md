@@ -33,7 +33,7 @@ Page: `/accessibility/`. Mockup: `documentation/design/mockups/src/accessibility
 - scope.title: What it covers
 - scope.p1: All the pages of developassion.be, in English and in French.
 - scope.p2: It does not cover the other sites that this site links to.
-- scope.p3: The two PDF files of the terms and conditions (older documents, in French) do not meet the target. They hold real text, but they have no structure tags and do not declare their language. A screen reader can read the words, but it can get the order or the voice wrong.
+- scope.p3: The two PDF files of the terms and conditions (older documents, in French) do not meet the target. They hold real text, but they have no structure tags and do not declare their language. A screen reader can read the words, but it can get the order or the voice wrong. Version 2 is also a web page, in French, with the same text. That page aims at the same target as the other pages of the site. Version 1 is only a PDF file.
 - scope.p4: Do you need the terms in another format? Write to [sebastien@developassion.be](mailto:sebastien@developassion.be).
 
 ## gaps

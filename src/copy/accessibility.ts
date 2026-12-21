@@ -27,7 +27,7 @@ const en = {
         title: 'What it covers',
         p1: 'All the pages of developassion.be, in English and in French.',
         p2: 'It does not cover the other sites that this site links to.',
-        p3: 'The two PDF files of the terms and conditions (older documents, in French) do not meet the target. They hold real text, but they have no structure tags and do not declare their language. A screen reader can read the words, but it can get the order or the voice wrong.',
+        p3: 'The two PDF files of the terms and conditions (older documents, in French) do not meet the target. They hold real text, but they have no structure tags and do not declare their language. A screen reader can read the words, but it can get the order or the voice wrong. Version 2 is also a web page, in French, with the same text. That page aims at the same target as the other pages of the site. Version 1 is only a PDF file.',
         p4: 'Do you need the terms in another format? Write to {email}.'
     },
     gaps: {
@@ -71,7 +71,7 @@ const fr: AccessibilityCopy = {
         title: "Ce qu'elle couvre",
         p1: 'Toutes les pages de developassion.be, en anglais et en français.',
         p2: 'Elle ne couvre pas les autres sites vers lesquels ce site renvoie.',
-        p3: "Les deux fichiers PDF des conditions générales (des documents plus anciens, en français) n'atteignent pas l'objectif. Ils contiennent du vrai texte, mais ils n'ont pas de balises de structure et ne déclarent pas leur langue. Un lecteur d'écran peut lire les mots, mais il peut se tromper d'ordre ou de voix.",
+        p3: "Les deux fichiers PDF des conditions générales (des documents plus anciens, en français) n'atteignent pas l'objectif. Ils contiennent du vrai texte, mais ils n'ont pas de balises de structure et ne déclarent pas leur langue. Un lecteur d'écran peut lire les mots, mais il peut se tromper d'ordre ou de voix. La version 2 existe aussi en page web, en français, avec le même texte. Cette page vise le même objectif que les autres pages du site. La version 1 existe seulement en PDF.",
         p4: 'Vous avez besoin des conditions générales dans un autre format\u202F? Écrivez à {email}.'
     },
     gaps: {

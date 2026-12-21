@@ -1,9 +1,13 @@
 ---
 // Terms (section 3.12 of the site map): the binding text is in French, in two
 // PDF files at fixed URLs. Both language versions link to the same files.
+// The current version is also a web page: the French page shows its full text
+// (`src/legal/terms-v2.ts`, decision of 2026-12-21), and the English page links to it.
 import { TERMS_COPY } from '../copy/terms.ts'
 import { TERMS, TERMS_NAME } from '../data/legal.ts'
+import { TERMS_V2_HEADING, TERMS_V2_SECTIONS } from '../legal/terms-v2.ts'
 import { LOCALE, type Lang } from '../i18n/lang.ts'
+import { pathOf } from '../i18n/routes.ts'
 import { fill } from '../i18n/ui.ts'
 import Fill from './Fill.astro'
 
@@ -19,6 +23,11 @@ const longDate = (date: string): string =>
         new Date(`${date}T00:00:00Z`)
     )
 const french = lang === 'fr' ? undefined : 'fr'
+/** The anchor of the text of the current version, on the French page. */
+const TEXT_ANCHOR = 'version-2'
+const current = TERMS.find((terms) => terms.current)
+/** The link to the text of the current version: the same page in French, the French page in English. */
+const textHref = lang === 'fr' ? `#${TEXT_ANCHOR}` : `${pathOf('terms', 'fr')}#${TEXT_ANCHOR}`
 ---
 
 <section class="page-head">
@@ -52,14 +61,21 @@ const french = lang === 'fr' ? undefined : 'fr'
                                     {fill(texts.text, { date: terms.since === undefined ? '' : longDate(terms.since) })}
                                 </p>
                             </div>
-                            <a
-                                class={terms.current ? 'button' : 'button-quiet'}
-                                href={terms.file}
-                                hreflang="fr"
-                                type="application/pdf"
-                            >
-                                {fill(texts.link, { version: terms.version })}
-                            </a>
+                            <div class="doc-actions">
+                                <a
+                                    class={terms.current ? 'button' : 'button-quiet'}
+                                    href={terms.file}
+                                    hreflang="fr"
+                                    type="application/pdf"
+                                >
+                                    {fill(texts.link, { version: terms.version })}
+                                </a>
+                                {terms.current && (
+                                    <a class="button-quiet" href={textHref} hreflang={french}>
+                                        {fill(copy.current.page, { version: terms.version })}
+                                    </a>
+                                )}
+                            </div>
                         </div>
                     )
                 })
@@ -67,3 +83,31 @@ const french = lang === 'fr' ? undefined : 'fr'
         </div>
     </div>
 </div>
+
+{
+    lang === 'fr' && current !== undefined && (
+        <section class="section section-tight" id={TEXT_ANCHOR} aria-labelledby="version-2-title">
+            <div class="wrap">
+                <div class="prose">
+                    <h2 class="first" id="version-2-title">
+                        {fill(copy.text.title, { version: current.version })}
+                    </h2>
+                    <p>{fill(copy.text.lead, { version: current.version })}</p>
+                    <p class="muted">
+                        {TERMS_V2_HEADING.map((line, index) => (index === 0 ? line : [<br />, line]))}
+                    </p>
+                    {TERMS_V2_SECTIONS.map((section) => (
+                        <Fragment>
+                            <h3>
+                                {section.number}. {section.title}
+                            </h3>
+                            {section.paragraphs.map((paragraph) => (
+                                <p>{paragraph}</p>
+                            ))}
+                        </Fragment>
+                    ))}
+                </div>
+            </div>
+        </section>
+    )
+}

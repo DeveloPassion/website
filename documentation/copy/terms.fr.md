@@ -21,8 +21,9 @@ Page : `/fr/conditions-generales/`. Maquette : `documentation/design/mockups/src
 
 - current.title: Conditions générales, version 2
 - current.tag: En vigueur
-- current.text: Depuis le 29 septembre 2023. PDF, en français.
+- current.text: Depuis le 29 septembre 2023. En français, en PDF et sur cette page.
 - current.link.label: Ouvrir la version 2 (PDF)
+- current.page: Lire la version 2 sur cette page (lien vers `#version-2`)
 
 ## previous
 
@@ -30,3 +31,9 @@ Page : `/fr/conditions-generales/`. Maquette : `documentation/design/mockups/src
 - previous.tag: Précédente
 - previous.text: La version précédente. PDF, en français.
 - previous.link.label: Ouvrir la version 1 (PDF)
+
+## text
+
+- text.title: Texte de la version 2
+- text.lead: Ce texte reprend mot pour mot le PDF de la version 2. Le texte en français fait foi.
+- text.body: the sections of `src/legal/terms-v2.ts` (file), word for word from the PDF of version 2.

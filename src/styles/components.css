@@ -1299,3 +1299,9 @@ a.card.door {
     }
 }
 }
+/* The links of a document card of the terms page: the PDF file, and the web page of the current version. */
+.doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
