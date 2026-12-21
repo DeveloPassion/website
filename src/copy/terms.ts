@@ -14,14 +14,21 @@ const en = {
     current: {
         title: '{name}, version {version}',
         tag: 'Current',
-        text: 'Since {date}. PDF, in French.',
-        link: 'Open version {version} (PDF)'
+        text: 'Since {date}. In French, as a PDF and as a web page.',
+        link: 'Open version {version} (PDF)',
+        page: 'Read version {version} as a web page (in French)'
     },
     previous: {
         title: '{name}, version {version}',
         tag: 'Previous',
         text: 'The previous version. PDF, in French.',
         link: 'Open version {version} (PDF)'
+    },
+    // Only the French page shows the text of the terms: the English labels are
+    // never shown, they keep the two dictionaries the same.
+    text: {
+        title: 'Text of version {version}',
+        lead: 'This text is the PDF of version {version}, word for word. The French text is the binding one.'
     }
 }
 
@@ -36,14 +43,19 @@ const fr: TermsCopy = {
     current: {
         title: '{name}, version {version}',
         tag: 'En vigueur',
-        text: 'Depuis le {date}. PDF, en français.',
-        link: 'Ouvrir la version {version} (PDF)'
+        text: 'Depuis le {date}. En français, en PDF et sur cette page.',
+        link: 'Ouvrir la version {version} (PDF)',
+        page: 'Lire la version {version} sur cette page'
     },
     previous: {
         title: '{name}, version {version}',
         tag: 'Précédente',
         text: 'La version précédente. PDF, en français.',
         link: 'Ouvrir la version {version} (PDF)'
+    },
+    text: {
+        title: 'Texte de la version {version}',
+        lead: 'Ce texte reprend mot pour mot le PDF de la version {version}. Le texte en français fait foi.'
     }
 }
 

@@ -23,6 +23,7 @@ import { WORK_WITH_ME_COPY } from '../copy/work-with-me.ts'
 import { FAMILIES, familyCount, FAMILY_LINKS, OPEN_SOURCE_LINKS, type Family, type Item } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL, TERMS, TERMS_NAME } from '../data/legal.ts'
+import { TERMS_V2_HEADING, TERMS_V2_SECTIONS } from '../legal/terms-v2.ts'
 import { fileName, filesInOrder, LOGOS, mediaKitHref, PHOTO, TEXT_FILES } from '../data/media-kit.ts'
 import { HOME_BAND, numberById, type NumberId } from '../data/numbers.ts'
 import { ACCESSIBILITY_STATEMENT, PRIVACY_POLICY } from '../data/policies.ts'
@@ -546,9 +547,27 @@ function terms(lang: Lang): string {
             return [
                 `## ${fillMd(texts.title, { name: text(TERMS_NAME), version: String(version.version) })} (${text(texts.tag)})`,
                 text(fill(texts.text, { date: version.since === undefined ? '' : longDate(version.since) })),
-                link(fill(texts.link, { version: version.version }), version.file)
+                version.current
+                    ? list([
+                          link(fill(texts.link, { version: version.version }), version.file),
+                          link(fill(copy.current.page, { version: version.version }), `${pathOf('terms', 'fr')}#version-2`)
+                      ])
+                    : link(fill(texts.link, { version: version.version }), version.file)
             ].join('\n\n')
-        })
+        }),
+        // The French page holds the full text of the current version (src/legal/terms-v2.ts).
+        ...(lang === 'fr'
+            ? [
+                  `## ${text(fill(copy.text.title, { version: 2 }))}`,
+                  text(fill(copy.text.lead, { version: 2 })),
+                  TERMS_V2_HEADING.map((line) => text(line)).join('  \n'),
+                  ...TERMS_V2_SECTIONS.map((section) =>
+                      [`### ${String(section.number)}. ${text(section.title)}`, ...section.paragraphs.map((paragraph) => text(paragraph))].join(
+                          '\n\n'
+                      )
+                  )
+              ]
+            : [])
     ])
 }
 

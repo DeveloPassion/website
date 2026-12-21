@@ -34,7 +34,7 @@ Page : `/fr/accessibilite/`. Maquette : `documentation/design/mockups/src/access
 - scope.title: Ce qu'elle couvre
 - scope.p1: Toutes les pages de developassion.be, en anglais et en français.
 - scope.p2: Elle ne couvre pas les autres sites vers lesquels ce site renvoie.
-- scope.p3: Les deux fichiers PDF des conditions générales (des documents plus anciens, en français) n'atteignent pas l'objectif. Ils contiennent du vrai texte, mais ils n'ont pas de balises de structure et ne déclarent pas leur langue. Un lecteur d'écran peut lire les mots, mais il peut se tromper d'ordre ou de voix.
+- scope.p3: Les deux fichiers PDF des conditions générales (des documents plus anciens, en français) n'atteignent pas l'objectif. Ils contiennent du vrai texte, mais ils n'ont pas de balises de structure et ne déclarent pas leur langue. Un lecteur d'écran peut lire les mots, mais il peut se tromper d'ordre ou de voix. La version 2 existe aussi en page web, en français, avec le même texte. Cette page vise le même objectif que les autres pages du site. La version 1 existe seulement en PDF.
 - scope.p4: Vous avez besoin des conditions générales dans un autre format ? Écrivez à [sebastien@developassion.be](mailto:sebastien@developassion.be).
 
 ## gaps
