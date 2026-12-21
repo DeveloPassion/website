@@ -8,12 +8,14 @@
 import { Image } from 'astro:assets'
 import portrait from '../assets/sebastien-dubois-portrait.jpg'
 import { HOME_COPY } from '../copy/home.ts'
+import { TESTIMONIALS_COPY } from '../copy/testimonials.ts'
 import { FAMILIES, familyCount, type Family } from '../data/catalog.ts'
 import { CONTACT } from '../data/contact.ts'
 import { LEGAL } from '../data/legal.ts'
 import { HOME_BAND, numberById, numberText } from '../data/numbers.ts'
 import { PROFILE } from '../data/profile.ts'
 import { enabledServices, FORMATS, leadService } from '../data/services.ts'
+import { homeSlots } from '../data/testimonials.ts'
 import { DOORS } from '../data/topics.ts'
 import { homeValues, valueHome } from '../data/values.ts'
 import { formatMonth, formatNumber, type Lang } from '../i18n/lang.ts'
@@ -23,6 +25,7 @@ import { trackEvent } from '../lib/events.ts'
 import NetworkBackground from './NetworkBackground.astro'
 import NetworkPause from './NetworkPause.astro'
 import NumberStat from './NumberStat.astro'
+import TestimonialCard from './TestimonialCard.astro'
 
 interface Props {
     lang: Lang
@@ -40,6 +43,8 @@ const count = (family: Family): string => {
     const number = numberById(family.count.id)
     return numberText(number, lang)
 }
+const quotes = TESTIMONIALS_COPY[lang].home
+const slots = homeSlots()
 const years = numberById('years-in-it').value
 const pad = (index: number): string => String(index + 1).padStart(2, '0')
 ---
@@ -192,6 +197,31 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
     </div>
 </section>
 
+<section class="section" aria-labelledby="quotes-title" data-quotes>
+    <div class="wrap">
+        <div class="section-head">
+            <span class="eyebrow">{quotes.eyebrow}</span>
+            <h2 class="display" id="quotes-title">{quotes.title}</h2>
+            <p>{quotes.lead}</p>
+        </div>
+        <ul class="quote-slots">
+            {
+                slots.map((slot) => (
+                    <li class="quote-slot" data-slot>
+                        {slot.map((testimonial, index) => (
+                            <TestimonialCard testimonial={testimonial} lang={lang} off={index > 0} />
+                        ))}
+                    </li>
+                ))
+            }
+        </ul>
+        <div class="actions quote-actions">
+            <a class="button-quiet" href={pathOf('testimonials', lang)}>{quotes.more}</a>
+            <button class="button-quiet" type="button" data-shuffle hidden>{quotes.shuffle}</button>
+        </div>
+    </div>
+</section>
+
 <section class="section" aria-labelledby="about-title">
     <div class="wrap about-short">
         <div>
@@ -227,3 +257,7 @@ const pad = (index: number): string => String(index + 1).padStart(2, '0')
         </div>
     </div>
 </section>
+
+<script>
+    import '../scripts/testimonials.ts'
+</script>

@@ -12,9 +12,10 @@ import {
     PLUGIN_LIST_URL,
     RETRY_DELAY_MS,
     STORE_FEED_URL,
+    TESTIMONIALS_URL,
     USER_AGENT
 } from './config.ts'
-import { parseGitHubUser, parseNotesLlms, parsePluginList, parseStoreFeed, SourceError, type Snapshot } from './parse.ts'
+import { parseGitHubUser, parseNotesLlms, parsePluginList, parseStoreFeed, parseTestimonials, SourceError, type Snapshot } from './parse.ts'
 
 export type Fetch = (input: string, init: RequestInit) => Promise<Response>
 
@@ -140,18 +141,23 @@ export async function fetchSources(options: FetchOptions = {}): Promise<Snapshot
                 parse: (body) => parseNotesLlms(String(body))
             },
             options
+        ),
+        fetchSource(
+            { label: 'The testimonials feed', url: TESTIMONIALS_URL, headers: { accept: 'application/json' }, read: json, parse: parseTestimonials },
+            options
         )
     ])
     const problems = results.flatMap((result) =>
         result.status === 'rejected' ? [result.reason instanceof Error ? result.reason.message : String(result.reason)] : []
     )
-    const [store, plugins, github, notes] = results
+    const [store, plugins, github, notes, testimonials] = results
     if (
         problems.length > 0 ||
         store.status !== 'fulfilled' ||
         plugins.status !== 'fulfilled' ||
         github.status !== 'fulfilled' ||
-        notes.status !== 'fulfilled'
+        notes.status !== 'fulfilled' ||
+        testimonials.status !== 'fulfilled'
     ) {
         throw new SourceError(problems.join('\n'))
     }
@@ -160,6 +166,7 @@ export async function fetchSources(options: FetchOptions = {}): Promise<Snapshot
         store: store.value,
         plugins: plugins.value,
         githubPublicRepos: github.value,
-        publicNotes: notes.value
+        publicNotes: notes.value,
+        testimonials: testimonials.value
     }
 }

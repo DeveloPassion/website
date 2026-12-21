@@ -85,6 +85,7 @@ const PAGES: readonly PageId[] = [
     'services',
     'what-i-make',
     'about',
+    'testimonials',
     'contact',
     'media-kit',
     'support',

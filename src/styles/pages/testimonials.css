@@ -1,0 +1,125 @@
+/* Testimonials: the page, and the block of the home page. Tokens only. */
+@layer components {
+    .quote {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 1rem;
+        margin: 0;
+        padding: var(--card-pad, 1.5rem);
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--r-card);
+        box-shadow: var(--shadow-card);
+    }
+    .quote blockquote {
+        margin: 0;
+    }
+    .quote blockquote p {
+        font-size: 1rem;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+    .quote figcaption {
+        display: grid;
+        gap: 0.25rem;
+        font-size: 0.9375rem;
+    }
+    .quote-author {
+        font-weight: 700;
+    }
+    .quote-who {
+        color: var(--muted);
+        font-size: 0.875rem;
+    }
+    .quote-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0 1.5rem;
+    }
+    .quote-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        font-weight: 600;
+        overflow-wrap: anywhere;
+    }
+
+    /* The page: the jump list, then a group for each product. */
+    .jump ul {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        margin: 0 0 2.5rem;
+        padding: 0;
+    }
+    .quote-group {
+        margin-top: 3rem;
+        scroll-margin-top: 6rem;
+    }
+    .quote-group:first-of-type {
+        margin-top: 0;
+    }
+    .quote-group-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.25rem 1.5rem;
+        margin-bottom: 1.25rem;
+    }
+    .quote-group-head a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        font-weight: 600;
+    }
+    .quote-list {
+        columns: 1;
+        column-gap: 1.5rem;
+    }
+    .quote-list .quote {
+        break-inside: avoid;
+        margin-bottom: 1.5rem;
+    }
+    @media (min-width: 48rem) {
+        .quote-list {
+            columns: 2;
+        }
+    }
+    @media (min-width: 75rem) {
+        .quote-list {
+            columns: 3;
+        }
+    }
+
+    /* The home block: three slots; a slot is one grid cell that holds its quotes. */
+    .quote-slots {
+        display: grid;
+        gap: 1.5rem;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+    @media (min-width: 48rem) {
+        .quote-slots {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+    .quote-slot {
+        display: grid;
+    }
+    .quote-slot .quote {
+        grid-area: 1 / 1;
+        opacity: 1;
+        transition: opacity var(--quick) var(--ease);
+    }
+    .quote-slot .quote[data-off] {
+        visibility: hidden;
+        opacity: 0;
+    }
+    .quote-actions {
+        margin-top: 2rem;
+    }
+}

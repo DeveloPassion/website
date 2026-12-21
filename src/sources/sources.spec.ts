@@ -4,10 +4,10 @@
 import { describe, expect, test } from 'bun:test'
 import { readFileSync } from 'node:fs'
 import { sourceProblems, type CatalogEntry } from '../data/catalog.ts'
-import { GITHUB_USER_URL, NOTES_LLMS_URL, PLUGIN_LIST_URL, STORE_FEED_URL } from './config.ts'
+import { GITHUB_USER_URL, NOTES_LLMS_URL, PLUGIN_LIST_URL, STORE_FEED_URL, TESTIMONIALS_URL } from './config.ts'
 import { fetchSources, type Fetch } from './fetch.ts'
 import { mergeCatalog } from './merge.ts'
-import { parseGitHubUser, parseNotesLlms, parsePluginList, parseSnapshot, parseStoreFeed, SourceError } from './parse.ts'
+import { parseGitHubUser, parseNotesLlms, parsePluginList, parseSnapshot, parseStoreFeed, parseTestimonials, SourceError } from './parse.ts'
 import { SNAPSHOT, SNAPSHOT_PROBLEM } from './snapshot.ts'
 
 const fixture = (name: string): string => readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8')
@@ -36,6 +36,55 @@ const ENTRIES: readonly CatalogEntry[] = [
 
 const plugins = parsePluginList(json('community-plugins.json'))
 const store = parseStoreFeed(json('store-feed.json'))
+const testimonials = parseTestimonials(json('testimonials.json'))
+
+describe('the testimonials feed', () => {
+    const feed = (entry: Record<string, unknown>): unknown => ({
+        testimonials: [{ ...(json('testimonials.json') as { testimonials: Record<string, unknown>[] }).testimonials[0], ...entry }]
+    })
+
+    test('gives the product, the author, the quote and the flags, on one line', () => {
+        expect(testimonials).toHaveLength(3)
+        expect(testimonials[0]).toEqual({
+            productId: 'starter-kit',
+            productName: 'Starter Kit',
+            productUrl: 'https://store.dsebastien.net/product/starter-kit',
+            author: 'Ada',
+            role: 'Engineer',
+            company: null,
+            quote: 'It works for me.',
+            featured: true,
+            sourceUrl: 'https://example.com/post'
+        })
+        expect(testimonials[2]?.role).toBeNull()
+    })
+
+    test('a wrong shape is an error', () => {
+        expect(() => parseTestimonials({})).toThrow('no "testimonials" list')
+        expect(() => parseTestimonials({ testimonials: [] })).toThrow('empty')
+        expect(() => parseTestimonials({ count: 2, testimonials: [1] })).toThrow('"count": 2')
+        expect(() => parseTestimonials(feed({ quote: ' ' }))).toThrow('no "quote"')
+        expect(() => parseTestimonials(feed({ author: 3 }))).toThrow('no "author"')
+        expect(() => parseTestimonials(feed({ featured: 'yes' }))).toThrow('"featured"')
+        expect(() => parseTestimonials(feed({ productId: 'A B' }))).toThrow('"productId"')
+    })
+
+    test('the links are checked: the product on the store, the source a plain https link', () => {
+        expect(() => parseTestimonials(feed({ productUrl: 'https://evil.example/p' }))).toThrow('"productUrl"')
+        expect(() => parseTestimonials(feed({ sourceUrl: 'http://example.com/a' }))).toThrow('"sourceUrl"')
+        expect(() => parseTestimonials(feed({ sourceUrl: 'https://user@example.com/a' }))).toThrow('"sourceUrl"')
+    })
+
+    test('a feed with no featured quote is an error: the home page needs some', () => {
+        expect(() => parseTestimonials(feed({ featured: false }))).toThrow('no featured testimonial')
+    })
+
+    test('the feed is an input of the snapshot, and the committed one has featured quotes', () => {
+        expect(SNAPSHOT.testimonials.length).toBeGreaterThan(3)
+        expect(SNAPSHOT.testimonials.some((testimonial) => testimonial.featured)).toBe(true)
+        expect(() => parseSnapshot({ ...SNAPSHOT, testimonials: undefined })).toThrow('testimonials')
+    })
+})
 
 describe('parsers', () => {
     test('the store feed gives the id, the name, the link and the category of each product, and no price', () => {
@@ -303,7 +352,8 @@ const LIVE = {
     [STORE_FEED_URL]: ok(fixture('store-feed.json')),
     [PLUGIN_LIST_URL]: ok(fixture('community-plugins.json')),
     [GITHUB_USER_URL]: ok(fixture('github-user.json')),
-    [NOTES_LLMS_URL]: ok(fixture('notes-llms.txt'), 'text/plain')
+    [NOTES_LLMS_URL]: ok(fixture('notes-llms.txt'), 'text/plain'),
+    [TESTIMONIALS_URL]: ok(fixture('testimonials.json'))
 }
 
 /** The error that a run ends with ('' when it ends well). */
@@ -319,8 +369,8 @@ describe('fetch', () => {
     test('every source answers: the snapshot of the day', async () => {
         const net = network(LIVE)
         const snapshot = await fetchSources({ ...fast, fetch: net.fetch })
-        expect(snapshot).toEqual({ fetchedAt: '2026-12-18', store, plugins, githubPublicRepos: 212, publicNotes: 2866 })
-        expect(net.calls).toHaveLength(4)
+        expect(snapshot).toEqual({ fetchedAt: '2026-12-18', store, plugins, githubPublicRepos: 212, publicNotes: 2866, testimonials })
+        expect(net.calls).toHaveLength(5)
     })
 
     test('a source that fails once is asked again, one time', async () => {

@@ -42,6 +42,7 @@ Rules for all pages:
 | 4 | Services | `/services/` | `/fr/services/` |
 | 5 | About | `/about/` | `/fr/a-propos/` |
 | 6 | What I make | `/what-i-make/` | `/fr/ce-que-je-cree/` |
+| 6b | Testimonials | `/testimonials/` | `/fr/temoignages/` |
 | 7 | Contact and booking | `/contact/` | `/fr/contact/` |
 | 8 | Customer support | `/support/` | `/fr/assistance/` |
 | 9 | Legal | `/legal/` | `/fr/mentions-legales/` |
@@ -244,6 +245,20 @@ Main action: write to me, or book a 60-minute call.
 | 4 | Pointer to the support page for customers. | `support` |
 
 The email address is on every page (in the footer). `contact@developassion.be` stays an alias and is not shown. Clicks on the address and on the booking link are tracked as events in Plausible.
+
+### 3.7b Testimonials
+
+Goal: let a visitor see what people say about the products, in their own words.
+Visitor: anyone who has not decided yet.
+Main action: read, then follow the link to a product.
+
+| # | Block | Source |
+|---|---|---|
+| 1 | Page head. | `testimonials` |
+| 2 | A list of links to the products (no script). | testimonials feed |
+| 3 | One group for each product, with its quotes, its authors and, for two of them, the link to the source. The quotes are in English on both pages (`lang="en"` on the French page). | testimonials feed, catalog |
+
+The home page has a block of three featured quotes (short ones, at most 260 characters) between "What I make" and "About". The page holds, for each of the three slots, a group of quotes and shows the first of each with no script; a small script shows a random one of each group and a button shows other ones. The link to the page is in the footer, group "This site", and in the command palette. The feed is read at each build (`https://www.store.dsebastien.net/testimonials.json`, built from the store catalog).
 
 ### 3.8 Customer support
 

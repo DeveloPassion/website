@@ -20,6 +20,7 @@ const en = {
     pages: {
         home: 'Home',
         'media-kit': 'Media kit',
+        testimonials: 'Testimonials',
         support: 'Support',
         legal: 'Legal',
         privacy: 'Privacy policy',
@@ -145,6 +146,7 @@ const fr: UiLabels = {
     pages: {
         home: 'Accueil',
         'media-kit': 'Kit presse',
+        testimonials: 'Témoignages',
         support: 'Assistance',
         legal: 'Mentions légales',
         privacy: 'Politique de confidentialité',

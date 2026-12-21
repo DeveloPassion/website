@@ -1,0 +1,63 @@
+---
+// The testimonials page: every testimonial of the store, grouped by product,
+// with a list of links to jump to a product. No script.
+import { TESTIMONIALS_COPY } from '../copy/testimonials.ts'
+import { testimonialGroups } from '../data/testimonials.ts'
+import type { Lang } from '../i18n/lang.ts'
+import { fill } from '../i18n/ui.ts'
+import TestimonialCard from './TestimonialCard.astro'
+
+interface Props {
+    lang: Lang
+}
+
+const { lang } = Astro.props
+const copy = TESTIMONIALS_COPY[lang]
+const groups = testimonialGroups()
+---
+
+<section class="page-head" aria-labelledby="page-title">
+    <div class="wrap">
+        <span class="eyebrow">{copy.head.eyebrow}</span>
+        <h1 class="display" id="page-title">{copy.head.title}</h1>
+        <p class="lead">{copy.head.lead}</p>
+    </div>
+</section>
+
+<div class="section section-tight">
+    <div class="wrap">
+        <nav class="jump" aria-label={copy.jump.label}>
+            <ul>
+                {
+                    groups.map((group) => (
+                        <li>
+                            <a class="button-quiet" href={`#product-${group.id}`}>
+                                {group.name}
+                            </a>
+                        </li>
+                    ))
+                }
+            </ul>
+        </nav>
+
+        {
+            groups.map((group) => (
+                <section class="quote-group" id={`product-${group.id}`} aria-labelledby={`${group.id}-title`}>
+                    <div class="quote-group-head">
+                        <h2 class="card-title" id={`${group.id}-title`}>
+                            {fill(copy.group.label, { product: group.name })}
+                        </h2>
+                        <a class="link arrow" href={group.href} aria-label={fill(copy.group.productLabel, { product: group.name })}>
+                            {copy.group.product}
+                        </a>
+                    </div>
+                    <div class="quote-list">
+                        {group.testimonials.map((testimonial) => (
+                            <TestimonialCard testimonial={testimonial} lang={lang} showProduct={false} />
+                        ))}
+                    </div>
+                </section>
+            ))
+        }
+    </div>
+</div>

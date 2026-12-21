@@ -140,6 +140,7 @@ Some names, links and numbers come from other sites, read once at each build (se
 | Source | What the site takes from it |
 |---|---|
 | The store feed, `https://www.store.dsebastien.net/products-light.json` | The name and the link of each store item, by id. No price is read. |
+| The testimonials feed, `https://www.store.dsebastien.net/testimonials.json` | Every testimonial of the store (product, author, role, company, quote, `featured`, source link), matched to the catalog by product id. The quotes stay in English. The feed must have at least one featured quote. |
 | The Obsidian community plugin list (`community-plugins.json` of `obsidianmd/obsidian-releases`) | The name and the link of each plugin whose repository owner is `dsebastien` or `knowii-oss` (by `owner/repository`; the free-text `author` field never counts), and the count of plugins. |
 | The GitHub API, `https://api.github.com/users/dsebastien` | The count of public repositories. One request for each build, with a plain `User-Agent`, and the token of the job in GitHub Actions (`GITHUB_TOKEN`) when there is one. |
 | `https://notes.dsebastien.net/llms.txt` | The count of public notes: the sum of its indexes by note type. |
