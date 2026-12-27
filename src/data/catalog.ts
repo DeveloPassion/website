@@ -105,8 +105,8 @@ export const FAMILIES: readonly Family[] = [
         id: 'newsletter',
         name: { en: 'Newsletter', fr: 'Newsletter' },
         blurb: {
-            en: 'Knowledge management, AI and knowledge work.',
-            fr: 'Gestion des connaissances, IA et travail intellectuel.'
+            en: 'AI, knowledge management and knowledge work.',
+            fr: 'IA, gestion des connaissances et travail intellectuel.'
         },
         count: { from: 'number', id: 'newsletter-readers' }
     },

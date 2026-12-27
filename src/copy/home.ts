@@ -13,7 +13,7 @@ const en = {
         titleStart: "I'm Sébastien Dubois, an ",
         titleAccent: 'AI expert, knowledge management expert',
         titleEnd: ' and software architect.',
-        lead: 'DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.',
+        lead: 'My company, DeveloPassion, runs on AI, and my knowledge base is why it works so well. Bring me into your organization, feature me, sponsor my work, or build something with me.',
         primary: 'Work with me',
         secondary: 'See what I make',
         since: 'since {month}',
@@ -52,7 +52,7 @@ const en = {
     },
     about: {
         eyebrow: 'About',
-        title: '{years} years in IT, and a lot of notes',
+        title: '{years} years in IT, AI every day, and a lot of notes',
         more: 'More about me'
     },
     contact: {
@@ -70,7 +70,7 @@ const fr: HomeCopy = {
         titleStart: 'Je suis Sébastien Dubois, ',
         titleAccent: 'expert en IA, expert en gestion des connaissances',
         titleEnd: ' et architecte logiciel.',
-        lead: "DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.",
+        lead: "L'IA fait tourner mon entreprise, DeveloPassion, et c'est grâce à ma base de connaissances qu'elle le fait si bien. Faites-moi intervenir dans votre organisation, invitez-moi, sponsorisez mon travail ou montons un projet ensemble.",
         primary: 'Travailler avec moi',
         secondary: 'Voir ce que je crée',
         since: 'depuis {month}',
@@ -109,7 +109,7 @@ const fr: HomeCopy = {
     },
     about: {
         eyebrow: 'À propos',
-        title: "{years} ans d'informatique, et beaucoup de notes",
+        title: "{years} ans d'informatique, l'IA au quotidien et beaucoup de notes",
         more: 'En savoir plus sur moi'
     },
     contact: {

@@ -41,7 +41,7 @@ const en = {
     },
     ai: {
         title: 'How I work with AI',
-        p1: 'I use AI heavily, every day, and I keep learning. I also build with it: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the AI Ghostwriter Guide, and Knowii Voice AI, a privacy-focused voice-to-text app.',
+        p1: 'My company runs on AI. Agents draft my content, watch my sales, maintain my notes and help me ship software. It works because they can read my knowledge base: what I know, how I work, and what I want to do next. I also build with AI: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the AI Ghostwriter Guide, and Knowii Voice AI, a privacy-focused voice-to-text app.',
         p2: 'And I write a LOT about AI and knowledge management: AI agents, AI assistants, AI ghostwriting, and what I learn about using AI in knowledge work.'
     },
     values: {
@@ -98,7 +98,7 @@ const fr: AboutCopy = {
     },
     ai: {
         title: "Comment je travaille avec l'IA",
-        p1: "J'utilise l'IA intensivement, chaque jour, et je continue d'apprendre. Je construis aussi avec elle\u202F: des skills et des agents d'IA, avec leur mémoire, pour l'Obsidian Starter Kit, l'AI Ghostwriter Guide, et Knowii Voice AI, une app de dictée vocale respectueuse de la vie privée.",
+        p1: "L'IA fait tourner mon entreprise. Des agents préparent mes contenus, suivent mes ventes, entretiennent mes notes et m'aident à livrer des logiciels. Ça marche parce qu'ils peuvent lire ma base de connaissances\u202F: ce que je sais, ma façon de travailler et ce que je veux faire ensuite. Je construis aussi avec l'IA\u202F: des skills et des agents, avec leur mémoire, pour l'Obsidian Starter Kit, l'AI Ghostwriter Guide, et Knowii Voice AI, une app de dictée vocale respectueuse de la vie privée.",
         p2: "Et j'écris BEAUCOUP sur l'IA et la gestion des connaissances\u202F: agents et assistants d'IA, IA prête-plume, et ce que j'apprends de l'IA dans le travail intellectuel."
     },
     values: {

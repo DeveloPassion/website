@@ -18,7 +18,7 @@ const en = {
     families: {
         products: {
             count: 'products in my store',
-            intro: 'What I sell, for people who want a knowledge system that works, with AI built in. Knowii is my product family, and the {community} is at its center.',
+            intro: 'What I sell, for people who want AI that works from their own knowledge. Knowii is my product family, and the {community} is at its center.',
             link: 'Open the store'
         },
         'free-resources': {
@@ -41,7 +41,7 @@ const en = {
         },
         newsletter: {
             count: 'readers',
-            intro: "I write about knowledge management, knowledge work, AI and personal organization. It's free.",
+            intro: "I write about AI, knowledge management, knowledge work and personal organization. It's free.",
             audioVideo: 'Audio and video'
         },
         community: {
@@ -91,7 +91,7 @@ const fr: WhatIMakeCopy = {
     families: {
         products: {
             count: 'produits dans ma boutique',
-            intro: "Ce que je vends, pour ceux qui veulent un système de connaissances qui fonctionne, avec l'IA intégrée. Knowii est ma famille de produits, et la {community} est au centre.",
+            intro: "Ce que je vends, pour ceux qui veulent une IA qui travaille à partir de leurs propres connaissances. Knowii est ma famille de produits, et la {community} est au centre.",
             link: 'Ouvrir la boutique'
         },
         'free-resources': {
@@ -114,7 +114,7 @@ const fr: WhatIMakeCopy = {
         },
         newsletter: {
             count: 'lecteurs',
-            intro: "J'y écris sur la gestion des connaissances, le travail intellectuel, l'IA et l'organisation personnelle. En anglais, et gratuitement.",
+            intro: "J'y écris sur l'IA, la gestion des connaissances, le travail intellectuel et l'organisation personnelle. En anglais, et gratuitement.",
             audioVideo: 'Audio et vidéo'
         },
         community: {

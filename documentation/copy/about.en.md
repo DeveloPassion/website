@@ -54,7 +54,7 @@ Page: `/about/`. Mockup: `documentation/design/mockups/src/about.html`. Same lab
 ## ai
 
 - ai.title: How I work with AI
-- ai.p1: I use AI heavily, every day, and I keep learning. I also build with it: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the AI Ghostwriter Guide, and Knowii Voice AI, a privacy-focused voice-to-text app.
+- ai.p1: My company runs on AI. Agents draft my content, watch my sales, maintain my notes and help me ship software. It works because they can read my knowledge base: what I know, how I work, and what I want to do next. I also build with AI: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the AI Ghostwriter Guide, and Knowii Voice AI, a privacy-focused voice-to-text app.
 - ai.p2: And I write a LOT about AI and knowledge management: AI agents, AI assistants, AI ghostwriting, and what I learn about using AI in knowledge work.
 
 ## values

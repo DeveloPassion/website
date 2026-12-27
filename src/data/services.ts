@@ -70,12 +70,12 @@ export const SERVICES: readonly Service[] = [
         audience: { en: 'For organizations and schools', fr: 'Pour les organisations et les écoles' },
         name: { en: 'AI adoption for organizations', fr: "Adoption de l'IA dans les organisations" },
         short: {
-            en: 'I help organizations adopt AI: the rules, the ways of working and the tools. The first step is a workshop or a training.',
-            fr: "J'aide les organisations à adopter l'IA : les règles, les façons de travailler et les outils. La première étape est un atelier ou une formation."
+            en: 'I help organizations adopt AI: the rules, the ways of working, the tools, and the internal knowledge that AI needs to give useful answers. The first step is a workshop or a training.',
+            fr: "J'aide les organisations à adopter l'IA : les règles, les façons de travailler, les outils, et les connaissances internes sans lesquelles l'IA répond à côté. La première étape est un atelier ou une formation."
         },
         summary: {
-            en: 'I help organizations adopt AI in a way that lasts: the rules, the ways of working and the tools. It starts with a workshop or a training, so your people see what AI can do in their own work.',
-            fr: "J'aide les organisations à adopter l'IA de façon durable : les règles, les façons de travailler et les outils. Tout commence par un atelier ou une formation, pour que vos équipes voient ce que l'IA peut faire dans leur propre travail."
+            en: 'I help organizations adopt AI in a way that lasts: the rules, the ways of working, the tools, and the internal knowledge that AI needs to give useful answers. It starts with a workshop or a training, so your people see what AI can do in their own work.',
+            fr: "J'aide les organisations à adopter l'IA de façon durable : les règles, les façons de travailler, les outils, et les connaissances internes sans lesquelles l'IA répond à côté. Tout commence par un atelier ou une formation, pour que vos équipes voient ce que l'IA peut faire dans leur propre travail."
         },
         points: [
             { en: 'AI governance', fr: "Gouvernance de l'IA" },

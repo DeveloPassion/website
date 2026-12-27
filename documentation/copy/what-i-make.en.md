@@ -34,7 +34,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - family-1.title: Products
 - family-1.count.value: 25 (data)
 - family-1.count.label: products in my store
-- family-1.intro: What I sell, for people who want a knowledge system that works, with AI built in. Knowii is my product family, and the Knowii Community is at its center.
+- family-1.intro: What I sell, for people who want AI that works from their own knowledge. Knowii is my product family, and the Knowii Community is at its center.
 - item.knowii-community: The Knowii Community, with courses and tools to master information and AI.
 - item.obsidian-starter-kit: A ready-made Obsidian vault with templates, automation and an AI assistant.
 - item.knowii-voice-ai: A desktop voice-to-text app. The AI runs on your own machine.
@@ -115,7 +115,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - family-6.count.value: 6,000+ (data)
 - family-6.count.label: readers
 - family-6.count.date: · 20 Dec 2026 (data)
-- family-6.intro: I write about knowledge management, knowledge work, AI and personal organization. It's free.
+- family-6.intro: I write about AI, knowledge management, knowledge work and personal organization. It's free.
 - item.newsletter: Read it and subscribe on my main site, or with the form at the bottom of this page.
 - item.newsletter-linkedin: The same issues, for LinkedIn readers.
 - item.pkm-journal: My Medium publication about personal knowledge management.

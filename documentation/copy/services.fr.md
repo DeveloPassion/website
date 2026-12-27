@@ -25,7 +25,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 
 - ai.tag: Pour les organisations et les écoles
 - ai.title: Adoption de l'IA dans les organisations
-- ai.text: J'aide les organisations à adopter l'IA de façon durable : les règles, les façons de travailler et les outils. Tout commence par un atelier ou une formation, pour que vos équipes voient ce que l'IA peut faire dans leur propre travail.
+- ai.text: J'aide les organisations à adopter l'IA de façon durable : les règles, les façons de travailler, les outils, et les connaissances internes sans lesquelles l'IA répond à côté. Tout commence par un atelier ou une formation, pour que vos équipes voient ce que l'IA peut faire dans leur propre travail.
 - ai.item-1: Gouvernance de l'IA
 - ai.item-2: L'IA dans le cycle de développement logiciel (AI SDLC)
 - ai.item-3: Mise en place d'une marketplace IA interne
@@ -50,7 +50,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - proof-1.text: Je travaille dans l'informatique depuis 20 ans : développeur, responsable technique, architecte logiciel, de solutions et d'infrastructure, chef d'équipe, expert en sécurité informatique et architecte DevSecOps. Aujourd'hui, je travaille aussi à mi-temps comme architecte de solutions informatiques pour une grande organisation financière belge.
 - proof-1.link: En savoir plus sur moi
 - proof-2.title: Mon propre travail avec l'IA
-- proof-2.text: J'utilise beaucoup l'IA, et je continue d'apprendre. Je m'en sers aussi pour construire : des skills, des agents d'IA et une mémoire d'agent pour l'Obsidian Starter Kit, le guide Build Your AI Ghostwriter et Knowii Voice AI. Et j'écris BEAUCOUP sur l'IA et la gestion des connaissances.
+- proof-2.text: Des agents d'IA travaillent dans ma propre entreprise : ils préparent mes contenus, suivent mes ventes, entretiennent mes notes et m'aident à livrer des logiciels, à partir de ma base de connaissances. Je construis aussi avec l'IA : des skills, des agents et une mémoire d'agent pour l'Obsidian Starter Kit, le guide Build Your AI Ghostwriter et Knowii Voice AI. Et j'écris BEAUCOUP sur l'IA et la gestion des connaissances.
 - proof-2.link: Lire mes articles (en anglais)
 - proof-3.tag: En français
 - proof-3.title: Un atelier que j'ai donné

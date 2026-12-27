@@ -51,8 +51,8 @@ export const PROFILE: Profile = {
                 fr: "Sébastien Dubois est expert en IA, expert en gestion des connaissances et architecte logiciel. Il vit en Belgique et travaille dans l'informatique depuis 20 ans, comme développeur, responsable technique, architecte, chef d'équipe et expert en sécurité informatique. Il écrit du code depuis plus de 30 ans."
             },
             {
-                en: 'In January 2019, he founded DeveloPassion. Since 2020, he has helped people get out of information overload with knowledge management systems that work, and today most of his work is about AI.',
-                fr: "En janvier 2019, il a fondé DeveloPassion. Depuis 2020, il aide les gens à sortir de la surcharge d'information avec des systèmes de gestion des connaissances qui fonctionnent, et aujourd'hui, l'essentiel de son travail porte sur l'IA."
+                en: 'In January 2019, he founded DeveloPassion. Since 2020, he has helped people get out of information overload with knowledge management systems that work. Today, his company runs on AI: agents draft his content, watch his sales, maintain his notes and help him ship software, all from his own knowledge base. He teaches others to do the same.',
+                fr: "En janvier 2019, il a fondé DeveloPassion. Depuis 2020, il aide les gens à sortir de la surcharge d'information avec des systèmes de gestion des connaissances qui fonctionnent. Aujourd'hui, l'IA fait tourner son entreprise\u202F: des agents préparent ses contenus, suivent ses ventes, entretiennent ses notes et l'aident à livrer des logiciels, à partir de sa propre base de connaissances. Il apprend aux autres à faire de même."
             },
             {
                 en: 'He created the Obsidian Starter Kit, bought by more than 1,000 people, and the Knowii Community. His four books include The Obsidian Search Handbook, and about 20,000 of his notes are public. He also builds tools: more than 20 Obsidian plugins on the community site, plus closed source ones for himself and his customers. His newsletter has more than 6,000 readers.',

@@ -13,7 +13,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 
 - hero.eyebrow: DeveloPassion
 - hero.title: Je suis Sébastien Dubois, *expert en IA, expert en gestion des connaissances* et architecte logiciel.
-- hero.lead: DeveloPassion est mon entreprise. C'est ici que vous pouvez m'inviter, sponsoriser mon travail, construire un projet avec moi ou me faire intervenir dans votre organisation.
+- hero.lead: L'IA fait tourner mon entreprise, DeveloPassion, et c'est grâce à ma base de connaissances qu'elle le fait si bien. Faites-moi intervenir dans votre organisation, invitez-moi, sponsorisez mon travail ou montons un projet ensemble.
 - hero.action-primary: Travailler avec moi
 - hero.action-secondary: Voir ce que je crée
 - hero.meta: DeveloPassion SRL · Belgique · depuis janvier 2019
@@ -69,7 +69,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - services.title: Pour les organisations et pour les particuliers
 - lead-service.tag: Pour les organisations
 - lead-service.title: Adoption de l'IA dans les organisations
-- lead-service.text: J'aide les organisations à adopter l'IA : les règles, les façons de travailler et les outils. La première étape est un atelier ou une formation.
+- lead-service.text: J'aide les organisations à adopter l'IA : les règles, les façons de travailler, les outils, et les connaissances internes sans lesquelles l'IA répond à côté. La première étape est un atelier ou une formation.
 - lead-service.item-1: Gouvernance de l'IA
 - lead-service.item-2: L'IA dans le cycle de développement logiciel
 - lead-service.item-3: Mise en place d'une marketplace IA interne
@@ -113,7 +113,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-5.text: Mes sites de notes, de concepts et d'outils, et la boutique.
 - tile-5.count: 9 (data)
 - tile-6.title: Newsletter
-- tile-6.text: Gestion des connaissances, IA et travail intellectuel.
+- tile-6.text: IA, gestion des connaissances et travail intellectuel.
 - tile-6.count: 6 000+ (data)
 - tile-7.title: Communauté
 - tile-7.text: La Knowii Community.
@@ -129,7 +129,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 
 - about.portrait.alt: Portrait de Sébastien Dubois
 - about.eyebrow: À propos
-- about.title: 20 ans d'informatique, et beaucoup de notes
+- about.title: 20 ans d'informatique, l'IA au quotidien et beaucoup de notes
 - about.lead: J'ai été développeur, architecte, chef d'équipe et expert en sécurité informatique. Depuis 2020, j'aide les gens à sortir de la surcharge d'information avec des systèmes qui fonctionnent. Aujourd'hui, l'essentiel de mon travail porte sur l'IA et la gestion des connaissances.
 - value-1.title: Partager ce que j'apprends
 - value-1.text: Plus de {publicNotesPlain} de mes notes sont publiques.

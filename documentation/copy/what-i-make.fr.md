@@ -34,7 +34,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - family-1.title: Produits
 - family-1.count.value: 25 (data)
 - family-1.count.label: produits dans ma boutique
-- family-1.intro: Ce que je vends, pour ceux qui veulent un système de connaissances qui fonctionne, avec l'IA intégrée. Knowii est ma famille de produits, et la Knowii Community est au centre.
+- family-1.intro: Ce que je vends, pour ceux qui veulent une IA qui travaille à partir de leurs propres connaissances. Knowii est ma famille de produits, et la Knowii Community est au centre.
 - item.knowii-community: La Knowii Community, avec des formations et des outils pour maîtriser l'information et l'IA.
 - item.obsidian-starter-kit: Un coffre Obsidian prêt à l'emploi, avec des modèles, des automatisations et un assistant IA.
 - item.knowii-voice-ai: Une application de bureau qui transforme la voix en texte. L'IA tourne sur votre propre machine.
@@ -115,7 +115,7 @@ Conventions: a line marked "(data)" comes from a data file or a source at build 
 - family-6.count.value: 6 000+ (data)
 - family-6.count.label: lecteurs
 - family-6.count.date: · 20 déc. 2026 (data)
-- family-6.intro: J'y écris sur la gestion des connaissances, le travail intellectuel, l'IA et l'organisation personnelle. En anglais, et gratuitement.
+- family-6.intro: J'y écris sur l'IA, la gestion des connaissances, le travail intellectuel et l'organisation personnelle. En anglais, et gratuitement.
 - item.newsletter: Lisez-la et abonnez-vous sur mon site principal, ou avec le formulaire en bas de cette page.
 - item.newsletter-linkedin: Les mêmes numéros, pour les lecteurs de LinkedIn.
 - item.pkm-journal: Ma publication Medium sur la gestion des connaissances personnelles.
