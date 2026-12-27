@@ -38,7 +38,7 @@ const en = {
         },
         aiWork: {
             title: 'My own AI work',
-            text: 'I use AI heavily, and I keep learning. I build with it too: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the Build Your AI Ghostwriter guide, and Knowii Voice AI. And I write a LOT about AI and knowledge management.',
+            text: 'AI agents work in my own company: they draft my content, watch my sales, maintain my notes and help me ship software, all from my own knowledge base. I build with AI too: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the Build Your AI Ghostwriter guide, and Knowii Voice AI. And I write a LOT about AI and knowledge management.',
             link: 'Read my articles'
         },
         workshop: {
@@ -125,7 +125,7 @@ const fr: ServicesCopy = {
         },
         aiWork: {
             title: 'Mon propre travail avec l\'IA',
-            text: "J'utilise beaucoup l'IA, et je continue d'apprendre. Je m'en sers aussi pour construire : des skills, des agents d'IA et une mémoire d'agent pour l'Obsidian Starter Kit, le guide Build Your AI Ghostwriter et Knowii Voice AI. Et j'écris BEAUCOUP sur l'IA et la gestion des connaissances.",
+            text: "Des agents d'IA travaillent dans ma propre entreprise : ils préparent mes contenus, suivent mes ventes, entretiennent mes notes et m'aident à livrer des logiciels, à partir de ma base de connaissances. Je construis aussi avec l'IA : des skills, des agents et une mémoire d'agent pour l'Obsidian Starter Kit, le guide Build Your AI Ghostwriter et Knowii Voice AI. Et j'écris BEAUCOUP sur l'IA et la gestion des connaissances.",
             link: 'Lire mes articles (en anglais)'
         },
         workshop: {

@@ -25,7 +25,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 
 - ai.tag: For organizations and schools
 - ai.title: AI adoption for organizations
-- ai.text: I help organizations adopt AI in a way that lasts: the rules, the ways of working and the tools. It starts with a workshop or a training, so your people see what AI can do in their own work.
+- ai.text: I help organizations adopt AI in a way that lasts: the rules, the ways of working, the tools, and the internal knowledge that AI needs to give useful answers. It starts with a workshop or a training, so your people see what AI can do in their own work.
 - ai.item-1: AI governance
 - ai.item-2: AI in the software development life cycle (AI SDLC)
 - ai.item-3: Setting up an internal AI marketplace
@@ -50,7 +50,7 @@ Conventions: a line marked "(data)" comes from a data file at build time; the va
 - proof-1.text: I've worked in IT for 20 years: developer, technical lead, software, solution and infrastructure architect, team leader, IT security expert and DevSecOps architect. Today, I also work half time as an IT solution architect for a large financial organization in Belgium.
 - proof-1.link: More about me
 - proof-2.title: My own AI work
-- proof-2.text: I use AI heavily, and I keep learning. I build with it too: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the Build Your AI Ghostwriter guide, and Knowii Voice AI. And I write a LOT about AI and knowledge management.
+- proof-2.text: AI agents work in my own company: they draft my content, watch my sales, maintain my notes and help me ship software, all from my own knowledge base. I build with AI too: AI skills, AI agents and agent memory for the Obsidian Starter Kit, the Build Your AI Ghostwriter guide, and Knowii Voice AI. And I write a LOT about AI and knowledge management.
 - proof-2.link: Read my articles
 - proof-3.tag: In French
 - proof-3.title: A workshop I gave

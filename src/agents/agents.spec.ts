@@ -148,13 +148,13 @@ describe('Markdown form of a page', () => {
         const nnbsp = '\u202F'
         const expected = {
             en: {
-                home: ['**6,000+** people read my newsletter (20 Dec 2026)', '(6,000+): Knowledge management'],
+                home: ['**6,000+** people read my newsletter (20 Dec 2026)', '(6,000+): AI, knowledge management'],
                 about: ['**Newsletter**: More than 6,000 readers (20 Dec 2026)', 'more than 6,000 people read my newsletter (20 Dec 2026)'],
                 'what-i-make': ['**6,000+** readers (20 Dec 2026)'],
                 'work-with-me': ['**6,000+** newsletter readers, by email and on LinkedIn, Medium, Substack and more (20 Dec 2026)']
             },
             fr: {
-                home: [`**6${nnbsp}000+** personnes lisent ma newsletter (20 déc. 2026)`, `(6${nnbsp}000+): Gestion des connaissances`],
+                home: [`**6${nnbsp}000+** personnes lisent ma newsletter (20 déc. 2026)`, `(6${nnbsp}000+): IA, gestion des connaissances`],
                 about: [`**Newsletter**: Plus de 6${nnbsp}000 lecteurs (20 déc. 2026)`, `plus de 6${nnbsp}000 personnes lisent ma newsletter (20 déc. 2026)`],
                 'what-i-make': [`**6${nnbsp}000+** lecteurs (20 déc. 2026)`],
                 'work-with-me': [`**6${nnbsp}000+** lecteurs de ma newsletter, par e-mail et sur LinkedIn, Medium, Substack et ailleurs (20 déc. 2026)`]

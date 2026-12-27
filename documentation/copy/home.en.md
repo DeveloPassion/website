@@ -13,7 +13,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 
 - hero.eyebrow: DeveloPassion
 - hero.title: I'm Sébastien Dubois, an *AI expert, knowledge management expert* and software architect.
-- hero.lead: DeveloPassion is my company. This is where you work with me: feature me, sponsor my work, build something with me, or bring me into your organization.
+- hero.lead: My company, DeveloPassion, runs on AI, and my knowledge base is why it works so well. Bring me into your organization, feature me, sponsor my work, or build something with me.
 - hero.action-primary: Work with me
 - hero.action-secondary: See what I make
 - hero.meta: DeveloPassion SRL · Belgium · since January 2019
@@ -69,7 +69,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - services.title: For organizations and for individuals
 - lead-service.tag: For organizations
 - lead-service.title: AI adoption for organizations
-- lead-service.text: I help organizations adopt AI: the rules, the ways of working and the tools. The first step is a workshop or a training.
+- lead-service.text: I help organizations adopt AI: the rules, the ways of working, the tools, and the internal knowledge that AI needs to give useful answers. The first step is a workshop or a training.
 - lead-service.item-1: AI governance
 - lead-service.item-2: AI in the software development life cycle
 - lead-service.item-3: Setup of an internal AI marketplace
@@ -113,7 +113,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 - tile-5.text: My notes, concepts and tools websites, and the store.
 - tile-5.count: 9 (data)
 - tile-6.title: Newsletter
-- tile-6.text: Knowledge management, AI and knowledge work.
+- tile-6.text: AI, knowledge management and knowledge work.
 - tile-6.count: 6,000+ (data)
 - tile-7.title: Community
 - tile-7.text: The Knowii Community.
@@ -129,7 +129,7 @@ Conventions: text between `*` is the `<em>` of the title. A line marked "(data)"
 
 - about.portrait.alt: Portrait of Sébastien Dubois
 - about.eyebrow: About
-- about.title: 20 years in IT, and a lot of notes
+- about.title: 20 years in IT, AI every day, and a lot of notes
 - about.lead: I've been a developer, an architect, a team leader and an IT security expert. Since 2020, I've helped people get out of information overload with systems that work. Today, most of my work is about AI and knowledge management.
 - value-1.title: Sharing what I learn
 - value-1.text: I've made {publicNotes} of my notes public.

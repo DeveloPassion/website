@@ -55,7 +55,7 @@ Page : `/fr/a-propos/`. Maquette : `documentation/design/mockups/src/about.html`
 ## ai
 
 - ai.title: Comment je travaille avec l'IA
-- ai.p1: J'utilise l'IA intensivement, chaque jour, et je continue d'apprendre. Je construis aussi avec elle : des skills et des agents d'IA, avec leur mémoire, pour l'Obsidian Starter Kit, l'AI Ghostwriter Guide, et Knowii Voice AI, une app de dictée vocale respectueuse de la vie privée.
+- ai.p1: L'IA fait tourner mon entreprise. Des agents préparent mes contenus, suivent mes ventes, entretiennent mes notes et m'aident à livrer des logiciels. Ça marche parce qu'ils peuvent lire ma base de connaissances : ce que je sais, ma façon de travailler et ce que je veux faire ensuite. Je construis aussi avec l'IA : des skills et des agents, avec leur mémoire, pour l'Obsidian Starter Kit, l'AI Ghostwriter Guide, et Knowii Voice AI, une app de dictée vocale respectueuse de la vie privée.
 - ai.p2: Et j'écris BEAUCOUP sur l'IA et la gestion des connaissances : agents et assistants d'IA, IA prête-plume, et ce que j'apprends de l'IA dans le travail intellectuel.
 
 ## values
