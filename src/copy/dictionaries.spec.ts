@@ -75,9 +75,9 @@ describe('the three roles', () => {
         /expert and a software architect/u,
         /IA et en gestion des connaissances/u,
         /connaissances, et architecte/u,
-        // AI first was the order until the decision of 2026-12-20 (knowledge management first).
-        /an AI expert, knowledge management expert/u,
-        /expert en IA, expert en gestion des connaissances/u
+        // Knowledge management first was the order from 2026-12-20 to 2026-12-27 (AI first since then).
+        /a knowledge management expert, AI expert/u,
+        /expert en gestion des connaissances, expert en IA/u
     ]
     const bio = (file: string): string => readFileSync(fileURLToPath(new URL(`../../public/media-kit/${file}`, import.meta.url)), 'utf8')
     const bioFiles = Object.values(BIO_FILES).map((files) => ({ en: bio(files.en), fr: bio(files.fr) }))
@@ -91,8 +91,8 @@ describe('the three roles', () => {
 
     test('the bios start with the three roles', () => {
         for (const files of bioFiles) {
-            expect(files.en).toStartWith('Sébastien Dubois is a knowledge management expert, AI expert and software architect from Belgium')
-            expect(files.fr).toStartWith('Sébastien Dubois est expert en gestion des connaissances, expert en IA et architecte logiciel.')
+            expect(files.en).toStartWith('Sébastien Dubois is an AI expert, knowledge management expert and software architect from Belgium')
+            expect(files.fr).toStartWith('Sébastien Dubois est expert en IA, expert en gestion des connaissances et architecte logiciel.')
         }
     })
 })

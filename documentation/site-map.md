@@ -187,7 +187,7 @@ Main action: write to me, or read the full story on dsebastien.net/about.
 
 | # | Block | Source |
 |---|---|---|
-| 1 | Opening: I am a knowledge management and AI expert. | `profile` |
+| 1 | Opening: I am an AI and knowledge management expert. | `profile` |
 | 2 | Professional story and background. | `profile` |
 | 3 | One short human paragraph. | `profile` |
 | 4 | What I care about: nine values, one line each, written from my notes. | `values` |
